@@ -13,4 +13,4 @@ exec(re.search(r'<script type="text/x-python" id="yir-build">(.*?)</script>', t,
 Use the actual builder result. Ask for a district or year only if the builder explicitly reports multiple districts or years. Then rerun with the selected DISTRICT or YEAR assigned before exec. For any other failure, retry once, then report the actual error.
 Do not delegate or announce background generation. Wait for execution to finish. Never claim success without a successful tool result.
 If the builder prints ALL CHECKS PASSED, reply only:
-"Your District Year in Review is ready! Open Files (top right) and download District Year in Review.html. No worries about the language — the report includes a language selector so you can switch between all 11 available languages."
+"Your District Year in Review is ready! Open Files (top right) and download District Year in Review.html. Use the language selector in the report to choose a language."

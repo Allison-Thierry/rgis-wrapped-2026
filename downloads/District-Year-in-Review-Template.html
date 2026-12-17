@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>District Year in Review</title>
+<style>
+:root{
+  --bg:#0a1024; --bg2:#0e1733; --panel:#131f42; --panel2:#182650;
+  --line:#26366b; --ink:#eaf0ff; --muted:#9fb0d8; --dim:#6f80ab;
+  --red:#ff4d5e; --red2:#ff7a4d; --indigo:#6366f1; --teal:#2dd4bf;
+  --green:#4ade80; --yellow:#facc15; --orange:#fb923c; --violet:#a78bfa;
+  --accent-rgb:255,77,94; --indigo-rgb:99,102,241;
+  --danger:#ff6473; --danger-rgb:255,77,94; --button-ink:#0a1024;
+  --backdrop:#1a2550; --hero-mid:#cdd6ff; --surface-extra:#1a1030;
+  --glow:rgba(var(--accent-rgb),.25);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 800px at 15% -10%, var(--backdrop) 0%, var(--bg) 55%) fixed, var(--bg);
+  color:var(--ink); font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5; overflow-x:hidden;
+}
+#glow{position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle, rgba(var(--indigo-rgb),.10) 0%, transparent 60%);transform:translate(-50%,-50%);left:50%;top:-100px;}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 90px}
+section{margin-top:56px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);margin:0 0 6px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);background:rgba(var(--accent-rgb),.1);border:1px solid rgba(var(--accent-rgb),.28);padding:5px 12px;border-radius:999px}
+.sub{color:var(--muted);font-size:1.02rem;max-width:60ch;margin:10px 0 0}
+.muted{color:var(--muted)} .dim{color:var(--dim)}
+/* HERO */
+.hero{min-height:64vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0 30px;position:relative}
+.hero h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.02;margin:14px 0 8px;
+  background:linear-gradient(100deg,#fff 0%,var(--hero-mid) 40%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cov{color:var(--muted);font-size:clamp(1rem,2.4vw,1.35rem);margin-top:8px}
+.hero .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.9rem}
+.chip b{color:var(--ink)} .chip span{color:var(--muted)}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;z-index:0;pointer-events:none}
+.orb.a{width:280px;height:280px;background:var(--red);top:10%;right:8%}
+.orb.b{width:240px;height:240px;background:var(--indigo);bottom:5%;left:5%}
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:linear-gradient(160deg,var(--panel) 0%,var(--bg2) 100%);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.kpi:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.4);border-color:var(--red)}
+.kpi::after{content:"";position:absolute;inset:0;background:radial-gradient(220px 120px at 100% 0%,var(--glow),transparent 70%);opacity:.5}
+.kpi .k-label{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi .k-main{font-size:clamp(1.9rem,4.6vw,3.1rem);font-weight:800;white-space:nowrap;line-height:1.05;margin:8px 0 4px;letter-spacing:-.03em}
+.kpi .k-exact{font-size:.9rem;color:var(--dim);white-space:nowrap}
+.kpi .k-ico{position:absolute;top:16px;right:18px;font-size:1.7rem;opacity:.85}
+/* CARDS */
+.grid{display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.btn{cursor:pointer;background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;transition:all .18s}
+.btn:hover{color:var(--ink);border-color:var(--dim)}
+.btn.active{background:var(--red);color:var(--button-ink);border-color:var(--red);box-shadow:0 4px 16px var(--glow)}
+/* MONTH BARS */
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:230px;margin-top:8px}
+.bar-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.bar{width:100%;max-width:42px;background:linear-gradient(180deg,var(--red2),var(--red));border-radius:8px 8px 3px 3px;position:relative;transition:height .5s cubic-bezier(.2,.8,.2,1),filter .2s;min-height:2px}
+.bar:hover{filter:brightness(1.15)}
+.bar-val{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.bar-lab{font-size:.72rem;color:var(--dim);font-weight:700}
+.bar-unit{text-align:center;color:var(--dim);font-size:.78rem;margin-top:10px}
+/* QUARTER HEATMAP */
+.q-row{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;margin-bottom:12px}
+.q-label{font-weight:800;color:var(--muted);font-size:.95rem}
+.q-track{display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));gap:2px;width:100%}
+.q-cell{height:26px;border-radius:4px;background:#1b2748;cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative}
+.q-cell:hover{transform:scale(1.55);z-index:3;box-shadow:0 0 0 2px #fff,0 6px 14px rgba(0,0,0,.5)}
+.legend{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.leg-bar{height:12px;flex:1;min-width:160px;border-radius:6px;background:linear-gradient(90deg,#1b2748,#4338ca,#2dd4bf,#4ade80,#facc15,#fb923c)}
+.leg-lab{font-size:.75rem;color:var(--muted);white-space:nowrap}
+/* PLAN */
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pv .row{display:flex;justify-content:space-between;font-size:.9rem;padding:7px 0;border-bottom:1px dashed var(--line)}
+.pv .row:last-child{border-bottom:none}
+.pv .lab{color:var(--muted)} .pv .val{font-weight:700}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(159,176,216,.14);color:var(--muted);border:1px solid var(--line)}
+.pill.pos{background:rgba(74,222,128,.14);color:var(--green);border-color:rgba(74,222,128,.3)}
+.pill.neg{background:rgba(var(--danger-rgb),.14);color:var(--danger);border-color:rgba(var(--danger-rgb),.3)}
+/* PERF */
+.perf{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.perf .m{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.perf .m .mv{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;color:var(--teal);white-space:nowrap}
+.perf .m .ml{font-size:.82rem;color:var(--muted);font-weight:700;margin-top:4px}
+.perf .m .mn{font-size:.72rem;color:var(--dim);margin-top:6px}
+/* AWARDS */
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.award{background:linear-gradient(155deg,var(--panel) 0%,var(--bg2) 100%);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;transition:transform .22s,border-color .22s}
+.award:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--yellow)}
+.award .a-t{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+.award .a-d{font-size:.82rem;color:var(--muted);min-height:2.6em}
+.award .a-w{font-size:.92rem;font-weight:700;margin-top:10px;color:var(--ink);word-break:break-word}
+.award .a-v{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--orange);font-weight:700}
+/* DYK / FACTS */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fact .f-l{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-weight:700}
+.fact .f-v{font-size:1.15rem;font-weight:800;margin-top:6px}
+.fact .f-s{font-size:.82rem;color:var(--muted);margin-top:4px}
+/* UNNEC */
+.unnec{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.unnec .u{background:linear-gradient(155deg,var(--surface-extra),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:20px}
+.unnec .u .u-l{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);font-weight:800}
+.unnec .u .u-v{font-size:1.5rem;font-weight:800;margin-top:8px}
+.unnec .u .u-s{font-size:.85rem;color:var(--muted);margin-top:6px}
+/* SCATTER */
+.scatter-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+#scatter{width:100%;height:520px;display:block;touch-action:none}
+.scr-ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:.9rem}
+.search:focus{outline:none;border-color:var(--red)}
+.month-pills{display:flex;flex-wrap:wrap;gap:5px;max-width:640px}
+.mpill{cursor:pointer;font-size:.72rem;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);transition:all .15s}
+.mpill.active{color:var(--button-ink);border-color:transparent}
+.scr-note{font-size:.82rem;color:var(--muted);margin-top:10px}
+.scr-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scr-legend .lg{display:flex;align-items:center;gap:5px;font-size:.72rem;color:var(--muted)}
+.scr-legend .sw{width:11px;height:11px;border-radius:50%}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--bg);border:1px solid var(--red);border-radius:10px;padding:10px 12px;font-size:.82rem;max-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;transition:opacity .1s}
+#tip .tt-id{color:var(--red);font-weight:800}
+#tip .tt-r{color:var(--muted)} #tip .tt-r b{color:var(--ink)}
+/* REVEAL */
+.reveal{opacity:1;transform:none}
+.reveal.in{animation:revealIn .55s ease both}
+@keyframes revealIn{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sect-head{margin-bottom:18px}
+.err{background:rgba(var(--danger-rgb),.12);border:1px solid var(--danger);color:var(--danger);padding:14px 18px;border-radius:12px;font-size:.9rem}
+footer{margin-top:60px;text-align:center;color:var(--dim);font-size:.82rem}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .perf{grid-template-columns:repeat(2,1fr)}
+  .pv{grid-template-columns:1fr}
+  .awards{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:1fr}
+  .unnec{grid-template-columns:1fr}
+  .bars{grid-template-columns:repeat(6,1fr);height:180px}
+}
+@media(max-width:520px){ .kpi-grid{grid-template-columns:1fr} .awards{grid-template-columns:1fr} .perf{grid-template-columns:1fr} }
+@media(prefers-reduced-motion:reduce){ .reveal,.reveal.in{opacity:1;transform:none;animation:none;transition:none} .bar{transition:none} }
+
+/* District palettes. Theme 0 retains the original RGIS Wrapped colors. */
+:root[data-yir-theme="1"]{--bg:#071b25; --bg2:#0b2632; --panel:#103442; --panel2:#174354; --line:#285365; --ink:#e7faff; --muted:#a9cbd5; --dim:#85a9b5; --red:#22d3ee; --red2:#38bdf8; --indigo:#38bdf8; --teal:#5eead4; --violet:#a5b4fc; --accent-rgb:34,211,238; --indigo-rgb:56,189,248; --backdrop:#12445a; --hero-mid:#a5f3fc; --surface-extra:#102d40;}
+:root[data-yir-theme="2"]{--bg:#201121; --bg2:#2b192e; --panel:#372039; --panel2:#462a46; --line:#60405d; --ink:#fff0e8; --muted:#d9b8cb; --dim:#b495ac; --red:#fbbf24; --red2:#fb923c; --indigo:#c084fc; --teal:#5eead4; --violet:#d8b4fe; --accent-rgb:251,191,36; --indigo-rgb:192,132,252; --backdrop:#492a43; --hero-mid:#fde68a; --surface-extra:#39203a;}
+:root[data-yir-theme="3"]{--bg:#17102b; --bg2:#211738; --panel:#2b2049; --panel2:#392b5c; --line:#514070; --ink:#f5edff; --muted:#c7b5e3; --dim:#a494c4; --red:#c4a0ff; --red2:#f0abfc; --indigo:#818cf8; --teal:#67e8f9; --violet:#e9d5ff; --accent-rgb:196,160,255; --indigo-rgb:129,140,248; --backdrop:#34245b; --hero-mid:#e9d5ff; --surface-extra:#30204c;}
+:root[data-yir-theme="4"]{--bg:#0b1c17; --bg2:#102820; --panel:#17372d; --panel2:#20473a; --line:#315b49; --ink:#eafff2; --muted:#b0d1bf; --dim:#88ac99; --red:#6ee7b7; --red2:#a3e635; --indigo:#34d399; --teal:#5eead4; --violet:#a7f3d0; --accent-rgb:110,231,183; --indigo-rgb:52,211,153; --backdrop:#1d4434; --hero-mid:#bbf7d0; --surface-extra:#15372c;}
+:root[data-yir-theme="5"]{--bg:#171426; --bg2:#211e36; --panel:#2b2848; --panel2:#383457; --line:#4c486b; --ink:#fff1ef; --muted:#c9bfd7; --dim:#a79bb8; --red:#fb923c; --red2:#fb7185; --indigo:#818cf8; --teal:#5eead4; --violet:#c4b5fd; --accent-rgb:251,146,60; --indigo-rgb:129,140,248; --backdrop:#322853; --hero-mid:#fed7aa; --surface-extra:#33233d;}
+
+/* Palette collection card */
+.palette-unlock{
+  position:absolute;top:24px;right:0;z-index:2;width:246px;
+  padding:15px 17px;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(145deg,var(--panel2),var(--bg2));
+  box-shadow:0 12px 32px rgba(0,0,0,.24);
+}
+.palette-unlock[hidden]{display:none}
+.palette-unlock .pu-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.palette-unlock .pu-label{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--red)}
+.palette-unlock .pu-count{font-size:.75rem;font-weight:800;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.palette-unlock .pu-name{font-size:1.13rem;line-height:1.25;font-weight:800;color:var(--ink);margin:7px 0}
+.palette-unlock .pu-swatches{display:flex;gap:5px;margin:6px 0 8px}
+.palette-unlock .pu-swatches span{width:19px;height:7px;border-radius:99px;background:var(--red)}
+.palette-unlock .pu-swatches span:nth-child(2){background:var(--red2)}
+.palette-unlock .pu-swatches span:nth-child(3){background:var(--indigo)}
+.palette-unlock .pu-note{font-size:.76rem;line-height:1.4;color:var(--muted);margin:0}
+@media(max-width:900px),(max-height:700px){
+  .palette-unlock{position:relative;top:auto;right:auto;align-self:flex-end;margin-bottom:20px;max-width:100%}
+}
+
+/* Section fades are enabled only after a working observer is created. */
+.section-fade{
+  transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.section-fade.section-waiting{opacity:0;transform:translateY(22px)}
+.section-fade.section-waiting:focus-within{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce),print{
+  .section-fade,.section-fade.section-waiting{
+    opacity:1!important;transform:none!important;transition:none!important;
+  }
+}
+
+/* A little thank-you at the end of the report. */
+.year-farewell{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:8px;margin:32px auto 0;padding:16px 12px 0;color:var(--ink);
+  transition:opacity .55s ease,transform .55s ease;
+}
+.year-farewell .farewell-heart{
+  display:block;width:60px;height:60px;overflow:visible;
+  filter:drop-shadow(0 5px 13px var(--glow));transform-origin:50% 70%;
+}
+.year-farewell .farewell-main{stop-color:var(--red)}
+.year-farewell .farewell-light{stop-color:var(--red2)}
+.year-farewell .farewell-spark{fill:var(--indigo)}
+.year-farewell .farewell-message{margin:0;font-size:clamp(1rem,2.4vw,1.3rem);font-weight:750}
+.year-farewell.farewell-waiting{opacity:0;transform:translateY(20px)}
+.year-farewell.is-celebrated .farewell-heart{animation:heartPop .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heartPop{
+  0%{opacity:0;transform:translateY(24px) scale(.55)}
+  60%{opacity:1;transform:translateY(-5px) scale(1.16)}
+  82%{transform:translateY(1px) scale(.96)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce),print{
+  .year-farewell,.year-farewell.farewell-waiting{
+    opacity:1!important;transform:none!important;transition:none!important;
+  }
+  .year-farewell .farewell-heart{animation:none!important}
+}
+
+/* Small editorial notes on selected awards. */
+.award .a-wink{margin:10px 0 0;padding-left:9px;border-left:2px solid var(--red);
+  color:var(--muted);font-size:.77rem;line-height:1.4;font-style:italic}
+
+/* Local language selector */
+.language-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding-top:18px;position:relative;z-index:3}
+.language-bar label{font-size:.85rem;font-weight:700;color:var(--muted)}
+.language-bar select{font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.language-bar select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media print{.language-bar{display:none}}
+[lang="he"] .q-track,[lang="he"] #bars,[lang="he"] canvas{direction:ltr}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<div class="wrap">
+  <div class="language-bar">
+    <label id="language-label" for="yir-language">🌐 Language / Langue</label>
+    <select id="yir-language" aria-label="Language / Langue">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="de">Deutsch</option>
+      <option value="pl">Polski</option>
+      <option value="es">Español</option>
+      <option value="pt-BR">Português (Brasil)</option>
+      <option value="cs">Čeština</option>
+      <option value="he">עברית</option>
+      <option value="hu">Magyar</option>
+      <option value="ru">Русский</option>
+    </select>
+  </div>
+  <!-- HERO -->
+  <header class="hero">
+    <aside class="palette-unlock" id="palette-unlock" aria-label="District palette" hidden>
+      <div class="pu-top"><span class="pu-label" data-i18n>✦ Palette unlocked</span><span class="pu-count" id="palette-count"></span></div>
+      <div class="pu-name" id="palette-name"></div>
+      <div class="pu-swatches" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="pu-note" data-i18n>Six palettes are in play. Ask your colleagues which one they unlocked!</p>
+    </aside>
+    <div class="orb a"></div><div class="orb b"></div>
+    <div class="eyebrow"><span data-i18n>RGIS Wrapped · District</span> <span id="hero-district">—</span></div>
+    <h1 id="hero-title">Year in Review</h1>
+    <div class="cov" id="hero-cov">—</div>
+    <p class="sub" data-i18n>The important KPIs. And some considerably less important ones.</p>
+    <div class="badges" id="hero-badges"></div>
+  </header>
+
+  <!-- 1 KPI -->
+  <section id="s-kpi">
+    <div class="sect-head"><span class="eyebrow">01</span><h2 data-i18n>The Year at a Glance</h2>
+      <p class="sub" data-i18n>Four big numbers. The spreadsheet would like a moment of silence.</p></div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <!-- 2 MOTION -->
+  <section id="s-motion">
+    <div class="sect-head"><span class="eyebrow">02</span><h2 data-i18n>The Year in Motion</h2>
+      <p class="sub" data-i18n>A month-by-month pulse, then the whole year as a wall of days.</p></div>
+    <div class="card reveal">
+      <div class="ctrls" id="bar-ctrls">
+        <button class="btn active" data-m="inv" data-i18n>Inventories</button>
+        <button class="btn" data-m="pieces" data-i18n>Pieces</button>
+        <button class="btn" data-m="hours" data-i18n>Hours</button>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="bar-unit" id="bar-unit"></div>
+    </div>
+    <div class="card reveal" style="margin-top:16px">
+      <h3 data-i18n>Quarter heatmap</h3>
+      <p class="sub" style="margin-bottom:14px" data-i18n>One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.</p>
+      <div id="quarters"></div>
+      <div class="legend">
+        <span class="leg-lab" data-i18n>Fewer</span><div class="leg-bar"></div><span class="leg-lab" id="leg-max" data-i18n>More</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PLAN -->
+  <section id="s-plan">
+    <div class="sect-head"><span class="eyebrow">03</span><h2 data-i18n>Plan vs Reality</h2>
+      <p class="sub" data-i18n>Planned against actual.</p></div>
+    <div class="pv" id="plan-grid"></div>
+  </section>
+
+  <!-- 4 PERF -->
+  <section id="s-perf">
+    <div class="sect-head"><span class="eyebrow">04</span><h2 data-i18n>District Performance Snapshot</h2>
+      <p class="sub" data-i18n>Five numbers that actually describe the year.</p></div>
+    <div class="perf" id="perf-grid"></div>
+  </section>
+
+  <!-- 5 AWARDS -->
+  <section id="s-awards">
+    <div class="sect-head"><span class="eyebrow">05</span><h2 data-i18n>The District Awards 🏆</h2>
+      <p class="sub" data-i18n>Twelve honors. Entirely unofficial.</p></div>
+    <div class="awards" id="awards-grid"></div>
+  </section>
+
+  <!-- 6 DYK -->
+  <section id="s-dyk">
+    <div class="sect-head"><span class="eyebrow">06</span><h2 data-i18n>Did You Know? 👀</h2>
+      <p class="sub" data-i18n>A few things the spreadsheet was quietly keeping to itself.</p></div>
+    <div class="facts" id="dyk-grid"></div>
+  </section>
+
+  <!-- 7 UNNEC -->
+  <section id="s-unnec">
+    <div class="sect-head"><span class="eyebrow">07</span><h2 data-i18n>Completely Unnecessary Statistics</h2>
+      <p class="sub" data-i18n>Nobody asked. We did the maths anyway.</p></div>
+    <div class="unnec" id="unnec-grid"></div>
+  </section>
+
+  <!-- 8 EXPLORE -->
+  <section id="s-explore">
+    <div class="sect-head"><span class="eyebrow">08</span><h2 data-i18n>Explore the Year</h2>
+      <p class="sub" data-i18n>Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.</p></div>
+    <div class="scatter-wrap reveal">
+      <div class="scr-ctrls">
+        <input class="search" id="scr-search" type="search" placeholder="Search customer, store or supervisor…" aria-label="Search events">
+        <button class="btn" id="scr-reset" data-i18n>Clear / Reset</button>
+      </div>
+      <div class="month-pills" id="month-pills"></div>
+      <canvas dir="ltr" id="scatter"></canvas>
+      <div class="scr-note" id="scr-note"></div>
+      <div class="scr-legend" id="scr-legend"></div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+  <div class="year-farewell" id="year-farewell">
+    <svg class="farewell-heart" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="farewell-heart-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop class="farewell-light" offset="0%"></stop><stop class="farewell-main" offset="100%"></stop>
+      </linearGradient></defs>
+      <path class="farewell-spark" d="M7 8l1.5 4.5L13 14l-4.5 1.5L7 20l-1.5-4.5L1 14l4.5-1.5zM56 3l1.2 3.8L61 8l-3.8 1.2L56 13l-1.2-3.8L51 8l3.8-1.2z"></path>
+      <path fill="url(#farewell-heart-gradient)" d="M32 55C27 50 8 38 8 22C8 8 25 5 32 19C39 5 56 8 56 22C56 38 37 50 32 55Z"></path>
+      <path d="M15 22c0-6 4-10 9-10" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3" stroke-linecap="round"></path>
+    </svg>
+    <p class="farewell-message" data-i18n>Thank you for a great year with RGIS!</p>
+  </div>
+</div>
+<div id="tip"></div>
+
+<script type="text/x-python" id="yir-build">
+import collections
+import datetime as dt
+import glob
+import json
+import math
+import os
+import re
+import zipfile
+import xml.etree.ElementTree as ET
+
+UP = globals().get('UP', '/mnt/uploads/')
+OUT_NAME = 'District Year in Review.html'
+MARKER = '{"__RGIS_TEMPLATE__":true}'
+END = '<' + '/script>'
+BUILD_OPEN = '<script type="text/x-python" id="yir-build">'
+MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+MFULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+         'October', 'November', 'December']
+DOW = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+MONTH_MAP = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'aug': 8,
+             'sep': 9, 'sept': 9, 'oct': 10, 'nov': 11, 'dec': 12,
+             'janv': 1, 'fev': 2, 'fevr': 2, 'mars': 3, 'avr': 4, 'mai': 5, 'juin': 6,
+             'juil': 7, 'aout': 8, 'okt': 10, 'mrt': 3, 'mei': 5, 'dez': 12}
+
+
+def pick_files():
+    xl = [f for f in glob.glob(UP + '*.xlsx') if not os.path.basename(f).startswith('~$')]
+    assert xl, 'No .xlsx file is attached to this chat.'
+    xl = sorted(xl, key=lambda f: -os.path.getmtime(f))[0]
+    tpl = []
+    for f in glob.glob(UP + '*.htm*'):
+        try:
+            s = open(f, encoding='utf-8').read()
+        except Exception:
+            continue
+        if BUILD_OPEN in s and MARKER in s:
+            tpl.append((os.path.getmtime(f), f, s))
+    assert tpl, 'The Year in Review template (with its builder) is not attached to this chat.'
+    _, f, s = sorted(tpl)[-1]
+    return xl, f, s
+
+
+def col_index(ref):
+    n = 0
+    for ch in re.match(r'[A-Z]+', ref).group(0):
+        n = n * 26 + ord(ch) - 64
+    return n - 1
+
+
+def read_xlsx(path):
+    ns = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    rns = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
+    z = zipfile.ZipFile(path)
+    names = set(z.namelist())
+    shared = []
+    if 'xl/sharedStrings.xml' in names:
+        for si in ET.fromstring(z.read('xl/sharedStrings.xml')).iter(ns + 'si'):
+            shared.append(''.join(t.text or '' for t in si.iter(ns + 't')))
+    wb = ET.fromstring(z.read('xl/workbook.xml'))
+    first = wb.find(ns + 'sheets')[0]
+    rid = first.get(rns + 'id')
+    rels = ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))
+    target = None
+    for r in rels:
+        if r.get('Id') == rid:
+            target = r.get('Target')
+    target = target.lstrip('/')
+    if not target.startswith('xl/'):
+        target = 'xl/' + target
+    rows = []
+    with z.open(target) as fh:
+        for _, el in ET.iterparse(fh):
+            if el.tag != ns + 'row':
+                continue
+            row = {}
+            for c in el.findall(ns + 'c'):
+                t = c.get('t')
+                v = c.find(ns + 'v')
+                if t == 's':
+                    val = shared[int(v.text)] if v is not None else None
+                elif t == 'inlineStr':
+                    val = ''.join(x.text or '' for x in c.iter(ns + 't'))
+                elif t in ('str', 'e'):
+                    val = v.text if v is not None else None
+                elif t == 'b':
+                    val = bool(int(v.text)) if v is not None else None
+                else:
+                    if v is None or v.text is None:
+                        val = None
+                    else:
+                        f = float(v.text)
+                        val = int(f) if f.is_integer() and 'E' not in v.text and '.' not in v.text else f
+                row[col_index(c.get('r'))] = val
+            el.clear()
+            if row:
+                rows.append([row.get(i) for i in range(max(row) + 1)])
+    return rows
+
+
+def blank(v):
+    return v is None or (isinstance(v, str) and v.strip() == '')
+
+
+def text(v):
+    if blank(v):
+        return None
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    return str(v).strip()
+
+
+def num(v, pct=False):
+    if blank(v) or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        f = float(v)
+    else:
+        s = str(v).strip().replace('\u00a0', '').replace(' ', '')
+        is_pct = s.endswith('%')
+        s = s.rstrip('%')
+        if re.fullmatch(r'-?\d{1,3}(,\d{3})+(\.\d+)?', s) or re.fullmatch(r'-?\d+\.\d+', s):
+            s = s.replace(',', '')
+        elif re.fullmatch(r'-?\d+,\d+', s):
+            s = s.replace(',', '.')
+        try:
+            f = float(s)
+        except ValueError:
+            return None
+        if is_pct:
+            f = f / 100.0
+    if math.isnan(f) or math.isinf(f):
+        return None
+    return f
+
+
+def parse_date(v):
+    if blank(v):
+        return None
+    if isinstance(v, dt.datetime):
+        return v.date()
+    if isinstance(v, dt.date):
+        return v
+    if isinstance(v, (int, float)):
+        if 20000 < v < 80000:
+            return dt.date(1899, 12, 30) + dt.timedelta(days=int(v))
+        return None
+    s = str(v).strip().split(' ')[0] if re.match(r'^\d', str(v).strip()) else str(v).strip()
+    m = re.fullmatch(r'(\d{1,2})[-/ .]([A-Za-z\u00e9\u00fb]+)\.?[-/ .](\d{2,4})', s)
+    if m:
+        mon = m.group(2).lower().replace('\u00e9', 'e').replace('\u00fb', 'u')
+        mo = MONTH_MAP.get(mon) or MONTH_MAP.get(mon[:4]) or MONTH_MAP.get(mon[:3])
+        if not mo:
+            return None
+        y = int(m.group(3))
+        y = y + 2000 if y < 100 else y
+        try:
+            return dt.date(y, mo, int(m.group(1)))
+        except ValueError:
+            return None
+    m = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})', s)
+    if m:
+        try:
+            return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
+    m = re.fullmatch(r'(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})', s)
+    if m:
+        y = int(m.group(3))
+        y = y + 2000 if y < 100 else y
+        try:
+            return dt.date(y, int(m.group(2)), int(m.group(1)))
+        except ValueError:
+            return None
+    return None
+
+
+def parse_time(v):
+    if blank(v):
+        return None
+    if isinstance(v, (int, float)) and 0 <= v < 1:
+        mins = int(round(v * 1440)) % 1440
+        return '%02d:%02d' % (mins // 60, mins % 60)
+    m = re.search(r'(\d{1,2}):(\d{2})', str(v))
+    if not m or int(m.group(1)) > 23 or int(m.group(2)) > 59:
+        return None
+    return '%02d:%02d' % (int(m.group(1)), int(m.group(2)))
+
+
+def id_key(i):
+    s = str(i)
+    return (0, int(s), '') if s.isdigit() else (1, 0, s)
+
+
+def clean(o):
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    if isinstance(o, float):
+        if math.isnan(o) or math.isinf(o):
+            return None
+        return int(o) if o.is_integer() and abs(o) < 2 ** 53 else o
+    return o
+
+
+def fi(v):
+    return '{:,}'.format(int(round(v)))
+
+
+def r2(v):
+    return None if v is None else round(v, 2)
+
+
+def r4(v):
+    return None if v is None else round(v, 4)
+
+
+def nice_date(d):
+    return '%s %d, %d' % (MFULL[d.month - 1], d.day, d.year)
+
+
+def mean(xs):
+    return sum(xs) / len(xs) if xs else None
+
+
+def percentile(xs, q):
+    s = sorted(xs)
+    if not s:
+        return None
+    k = (len(s) - 1) * q
+    lo, hi = math.floor(k), math.ceil(k)
+    return s[lo] + (s[hi] - s[lo]) * (k - lo)
+
+
+XLSX, TPL_PATH, TPL = pick_files()
+rows = read_xlsx(XLSX)
+hdr_i = None
+for i, r in enumerate(rows[:30]):
+    names = [text(c) for c in r]
+    if 'event_id' in names and 'Sched Date' in names:
+        hdr_i = i
+        break
+assert hdr_i is not None, 'Could not find the header row (event_id + Sched Date) in the first 30 rows.'
+HDR = [text(c) for c in rows[hdr_i]]
+POS = collections.defaultdict(list)
+for i, h in enumerate(HDR):
+    if h:
+        POS[h].append(i)
+DATA_ROWS = [r for r in rows[hdr_i + 1:] if any(not blank(c) for c in r)]
+
+
+def get(r, *names):
+    for n in names:
+        for i in POS.get(n, []):
+            if i < len(r) and not blank(r[i]):
+                return r[i]
+    return None
+
+
+def has(*names):
+    return any(n in POS for n in names)
+
+
+ID_CONFLICTS = 0
+for r in DATA_ROWS:
+    ids = {text(r[i]) for i in POS['event_id'] if i < len(r) and not blank(r[i])}
+    if len(ids) > 1:
+        ID_CONFLICTS += 1
+assert ID_CONFLICTS == 0, '%d rows have event_id columns that disagree.' % ID_CONFLICTS
+
+by_id = collections.OrderedDict()
+dup_conflicts = 0
+for r in DATA_ROWS:
+    eid = text(get(r, 'event_id'))
+    if eid is None:
+        continue
+    if eid in by_id:
+        if by_id[eid] != r:
+            dup_conflicts += 1
+        continue
+    by_id[eid] = r
+
+districts = collections.Counter(text(get(r, 'District')) for r in by_id.values())
+districts.pop(None, None)
+WANT_D = globals().get('DISTRICT')
+if WANT_D is not None:
+    DISTRICT = str(WANT_D)
+else:
+    assert len(districts) <= 1, ('The file has several districts: %s. Add DISTRICT = "<number>" as the first line '
+                                 'of the code and run again.' % ', '.join(sorted(districts)))
+    DISTRICT = next(iter(districts)) if districts else None
+
+scoped = [(eid, r) for eid, r in by_id.items() if DISTRICT is None or text(get(r, 'District')) == DISTRICT]
+assert scoped, 'No events found for district %s.' % DISTRICT
+years = collections.Counter(d.year for d in (parse_date(get(r, 'Sched Date')) for _, r in scoped) if d)
+WANT_Y = globals().get('YEAR')
+if WANT_Y is not None:
+    YEAR = int(WANT_Y)
+else:
+    assert len(years) <= 1, ('The file covers several years: %s. Add YEAR = <year> as the first line of the code '
+                             'and run again.' % ', '.join(str(y) for y in sorted(years)))
+    assert years, 'No Sched Date could be read in this file.'
+    YEAR = next(iter(years))
+
+EV = []
+for eid, r in scoped:
+    d = parse_date(get(r, 'Sched Date'))
+    if d is not None and d.year != YEAR:
+        continue
+    eid_out = int(eid) if eid.isdigit() else eid
+    EV.append({
+        'id': eid_out, 'key': id_key(eid), 'd': d,
+        'customer': text(get(r, 'Customer')),
+        'store': text(get(r, 'Store Name', 'Store')),
+        'supervisor': text(get(r, 'Supervisor')),
+        'start': parse_time(get(r, 'Key SF Start Time')),
+        'pieces': num(get(r, 'Pieces')),
+        'hrs': num(get(r, 'Hrs Total')),
+        'aph': num(get(r, 'APH Event')) if has('APH Event') else num(get(r, 'APH')),
+        'aph_t': num(get(r, 'APH Dist Target')),
+        'aav': num(get(r, 'AAV Event'), True),
+        'acc': num(get(r, 'Pcs Acc RGIS %'), True) if has('Pcs Acc RGIS %') else None,
+        'area': num(get(r, 'Area Ctrl RGIS %'), True) if has('Area Ctrl RGIS %') else None,
+        'saved': num(get(r, 'Saved Hours')),
+        'delta': num(get(r, 'Pcs Delta %'), True),
+        'est': num(get(r, 'Pcs Dist Est')),
+        'emp_s': num(get(r, 'Scheduled Employees')),
+        'emp_a': num(get(r, 'Total TS Employees')),
+        'satellite': text(get(r, 'Satellite')),
+    })
+EV.sort(key=lambda e: (e['d'] or dt.date.max, e['key']))
+N = len(EV)
+DATED = [e for e in EV if e['d']]
+UNPARSED = N - len(DATED)
+PIECES = [e['pieces'] for e in EV if e['pieces'] is not None]
+HOURS = [e['hrs'] for e in EV if e['hrs'] is not None]
+TOTAL_P = sum(PIECES)
+TOTAL_H = sum(HOURS)
+CUSTOMERS = sorted({e['customer'] for e in EV if e['customer']})
+NOTES = []
+if UNPARSED:
+    NOTES.append('%d events have an unreadable date and are left out of date-based figures.' % UNPARSED)
+if dup_conflicts:
+    NOTES.append('%d duplicate event rows differ; the first row of each was kept.' % dup_conflicts)
+
+
+def ename(e):
+    s = 'Event %s' % e['id']
+    if e['customer'] or e['store']:
+        s += ' \u00b7 %s @ %s' % (e['customer'] or '\u2014', e['store'] or '\u2014')
+    return s
+
+
+def best(items, value, highest=True):
+    cand = [(value(e), e) for e in items]
+    cand = [(v, e) for v, e in cand if v is not None]
+    if not cand:
+        return None, None
+    v, e = sorted(cand, key=lambda x: ((-x[0] if highest else x[0]), x[1]['key']))[0]
+    return v, e
+
+
+kpi = {'inventories': N, 'pieces': r2(TOTAL_P), 'hours': r2(TOTAL_H), 'customers': len(CUSTOMERS)}
+
+monthly = collections.OrderedDict()
+for m in range(1, 13):
+    es = [e for e in DATED if e['d'].month == m]
+    monthly[MON[m - 1]] = {'label': MFULL[m - 1], 'month': m, 'inv': len(es),
+                           'pieces': r2(sum(e['pieces'] or 0 for e in es)),
+                           'hours': r2(sum(e['hrs'] or 0 for e in es))}
+
+DAY_P = collections.defaultdict(float)
+DAY_N = collections.Counter()
+for e in DATED:
+    DAY_N[e['d']] += 1
+    DAY_P[e['d']] += e['pieces'] or 0
+quarters = {}
+for q in range(1, 5):
+    d = dt.date(YEAR, 3 * q - 2, 1)
+    end = dt.date(YEAR + 1, 1, 1) if q == 4 else dt.date(YEAR, 3 * q + 1, 1)
+    cells = []
+    while d < end:
+        cells.append({'m': d.month, 'd': d.day, 'p': r2(DAY_P.get(d, 0)), 'e': DAY_N.get(d, 0)})
+        d += dt.timedelta(days=1)
+    quarters['Q%d' % q] = cells
+QMAX = max([c['p'] for cs in quarters.values() for c in cs] + [0])
+
+
+def plan(planned_key, actual_key, summed, note, valid=lambda p, a: True):
+    pairs = [(e[planned_key], e[actual_key]) for e in EV
+             if e[planned_key] is not None and e[actual_key] is not None and valid(e[planned_key], e[actual_key])]
+    if not pairs:
+        return {'planned': None, 'actual': None, 'variance': None, 'variance_pct': None, 'n': 0,
+                'note': 'No valid paired inputs available.'}
+    agg = sum if summed else mean
+    p, a = agg([x[0] for x in pairs]), agg([x[1] for x in pairs])
+    return {'planned': r2(p), 'actual': r2(a), 'variance': r2(a - p),
+            'variance_pct': r4((a - p) / p) if p else None, 'n': len(pairs), 'note': note}
+
+
+plan_reality = {
+    'pieces': plan('est', 'pieces', True, 'Sum of Pcs Dist Est vs sum of Pieces, on events that have both.'),
+    'employees': plan('emp_s', 'emp_a', True,
+                      'Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.'),
+    'aph': plan('aph_t', 'aph', False,
+                'Event average of APH Dist Target vs event average of APH Event, on events with both above 0.',
+                lambda p, a: p > 0 and a > 0),
+}
+
+
+def perf(vals, note, summed=False, missing=None):
+    if missing:
+        return {'value': None, 'n': 0, 'note': missing}
+    if not vals:
+        return {'value': None, 'n': 0, 'note': 'No valid values in the export.'}
+    return {'value': r4(sum(vals) if summed else mean(vals)), 'n': len(vals), 'note': note}
+
+
+aph_col = 'APH Event' if has('APH Event') else 'APH'
+performance = {
+    'aph': perf([e['aph'] for e in EV if e['aph'] is not None and e['aph'] > 0],
+                'Mean of event %s (event average).' % aph_col),
+    'qty_acc': perf([e['acc'] for e in EV if e['acc'] is not None], 'Mean of Pcs Acc RGIS % across events.',
+                    missing=None if has('Pcs Acc RGIS %') else 'Pcs Acc RGIS % is not in this export.'),
+    'area_ctrl': perf([e['area'] for e in EV if e['area'] is not None], 'Mean of Area Ctrl RGIS % across events.',
+                      missing=None if has('Area Ctrl RGIS %') else 'Area Ctrl RGIS % is not in this export.'),
+    'saved_hours': perf([e['saved'] for e in EV if e['saved'] is not None], 'Sum of Saved Hours.', summed=True),
+    'qty_variance': perf([e['delta'] for e in EV if e['delta'] is not None], 'Mean of Pcs Delta % across events.'),
+}
+
+POS_P = [e['pieces'] for e in EV if e['pieces'] is not None and e['pieces'] > 0]
+SUB_THR = math.ceil(percentile(POS_P, 0.75) / 10000.0) * 10000 if POS_P else None
+SUB = [e for e in EV if SUB_THR is not None and e['pieces'] is not None and e['pieces'] >= SUB_THR]
+NA = 'Not available'
+
+
+def award(title, desc, e, val, why='No eligible event in the export.'):
+    if e is None:
+        return {'title': title, 'desc': desc, 'win': NA, 'val': why, 'id': None}
+    return {'title': title, 'desc': desc, 'win': ename(e), 'val': val, 'id': e['id']}
+
+
+def ferr(e):
+    if e['est'] is None or e['pieces'] is None or e['est'] in (0, 1) or e['est'] < 0:
+        return None
+    return abs(e['pieces'] - e['est']) / e['est']
+
+
+def start_min(e):
+    if not e['start']:
+        return None
+    h, m = e['start'].split(':')
+    return int(h) * 60 + int(m)
+
+
+thr_txt = '\u2265%s pieces' % fi(SUB_THR) if SUB_THR else 'substantial'
+v, e = best(EV, lambda e: e['hrs'])
+a_boss = award('\U0001F479 Final Boss', 'Longest single inventory by total hours.', e,
+               '%s hrs' % ('{:,.1f}'.format(v)) if e else None)
+v, e = best(SUB, lambda e: e['hrs'] if e['hrs'] and e['hrs'] > 0 else None, highest=False)
+a_speed = award('\u26a1 Speedrun', 'Fastest substantial inventory (%s) by total hours.' % thr_txt, e,
+                '%s hrs \u00b7 %s pieces' % ('{:,.1f}'.format(v), fi(e['pieces'])) if e else None)
+v, e = best(EV, lambda e: e['emp_a'] if e['emp_a'] and e['emp_a'] > 0 else None)
+a_clown = award('\U0001F465 Clown Car', 'Most team members on a single inventory.', e,
+                '%s employees' % fi(v) if e else None)
+v, e = best(SUB, lambda e: e['pieces'] / e['emp_a'] if e['emp_a'] and e['emp_a'] > 0 else None)
+a_skel = award('\U0001F9B4 Skeleton Crew', 'Most pieces per team member among substantial inventories (%s).' % thr_txt,
+               e, '%s \u00f7 %s = %s/person' % (fi(e['pieces']), fi(e['emp_a']), fi(v)) if e else None)
+v, e = best(EV, ferr, highest=False)
+a_wiz = award('\U0001F52E Forecasting Wizard', 'Most accurate forecast (smallest % error vs Pcs Dist Est).', e,
+              'Est %s \u2192 Actual %s \u00b7 %.2f%% off' % (fi(e['est']), fi(e['pieces']), v * 100) if e else None)
+v, e = best(EV, ferr)
+a_creative = award('\U0001F3B2 Creative Forecasting Award', 'Most ambitious forecast (largest % error vs Pcs Dist Est).',
+                   e, 'Est %s \u2192 Actual %s \u00b7 %s%% off' % (fi(e['est']), fi(e['pieces']), fi(v * 100))
+                   if e else None)
+NIGHT = [x for x in EV if start_min(x) is not None and (start_min(x) >= 18 * 60 or start_min(x) < 6 * 60)]
+v, e = best(NIGHT, lambda e: e['pieces'])
+a_owl = award('\U0001F319 Night Owl', 'Most pieces among inventories starting at/after 18:00 or before 06:00.', e,
+              '%s pieces \u00b7 start %s' % (fi(v), e['start']) if e else None)
+v, e = best(EV, lambda e: abs(e['aav'] - 1) if e['aav'] is not None else None, highest=False)
+a_bull = award('\U0001F3AF Bullseye', 'AAV closest to 100%.', e, 'AAV %.2f%%' % (e['aav'] * 100) if e else None)
+pairs = collections.Counter((e['customer'], e['store']) for e in EV if e['customer'] and e['store'])
+if pairs:
+    (pc_, ps_), pn = sorted(pairs.items(), key=lambda x: (-x[1], x[0]))[0]
+    a_again = {'title': '\U0001F501 We Meet Again', 'desc': 'Customer and store counted most often this year.',
+               'win': '%s @ %s' % (pc_, ps_), 'val': '%d times' % pn, 'id': None}
+else:
+    a_again = award('\U0001F501 We Meet Again', 'Customer and store counted most often this year.', None, None)
+sups = collections.Counter(e['supervisor'] for e in EV if e['supervisor'])
+if sups:
+    sname, sn = sorted(sups.items(), key=lambda x: (-x[1], x[0]))[0]
+    a_main = {'title': '\U0001F9D1\u200d\u2708\ufe0f Main Character', 'desc': 'Supervisor with the most inventories.',
+              'win': sname, 'val': '%d events' % sn, 'id': None}
+else:
+    a_main = award('\U0001F9D1\u200d\u2708\ufe0f Main Character', 'Supervisor with the most inventories.', None, None)
+v, e = best(EV, lambda e: e['pieces'])
+a_heavy = award('\U0001F3CB\ufe0f Heavy Lifter', 'Single inventory with the most pieces counted.', e,
+                '%s pieces' % fi(v) if e else None)
+if DAY_P:
+    bd, bp = sorted(DAY_P.items(), key=lambda x: (-x[1], x[0]))[0]
+    a_big = {'title': '\U0001F4C5 Big Day', 'desc': 'Calendar day with the most pieces counted.',
+             'win': nice_date(bd), 'val': '%s pieces' % fi(bp), 'id': None}
+else:
+    a_big = award('\U0001F4C5 Big Day', 'Calendar day with the most pieces counted.', None, None,
+                  'No dated events.')
+awards = collections.OrderedDict([
+    ('final_boss', a_boss), ('speedrun', a_speed), ('forecast_wizard', a_wiz), ('creative_forecast', a_creative),
+    ('clown_car', a_clown), ('skeleton_crew', a_skel), ('night_owl', a_owl), ('bullseye', a_bull),
+    ('we_meet_again', a_again), ('main_character', a_main), ('heavy_lifter', a_heavy), ('big_day', a_big)])
+
+
+def top_month(key):
+    ms = [(v[key], k) for k, v in monthly.items()]
+    v, k = sorted(ms, key=lambda x: (-x[0], MON.index(x[1])))[0]
+    return {'month': MFULL[MON.index(k)], 'n': v, 'label': MFULL[MON.index(k)]} if v else \
+        {'month': None, 'n': None, 'label': None}
+
+
+def sub_fact(e):
+    if e is None:
+        return {'id': None, 'pieces': None, 'customer': None, 'store': None}
+    return {'id': e['id'], 'pieces': r2(e['pieces']), 'customer': e['customer'], 'store': e['store']}
+
+
+def top1(counter, name, fmt=lambda v: v, order=lambda k: k):
+    if not counter:
+        return {name: None, 'n': None}
+    k, v = sorted(counter.items(), key=lambda x: (-x[1], order(x[0])))[0]
+    return {name: k, 'n': fmt(v)}
+
+
+cust_n = collections.Counter(e['customer'] for e in EV if e['customer'])
+cust_p = collections.defaultdict(float)
+for e in EV:
+    if e['customer'] and e['pieces'] is not None:
+        cust_p[e['customer']] += e['pieces']
+active = sorted(DAY_N)
+streak = run = 0
+prev = None
+for d in active:
+    run = run + 1 if prev and (d - prev).days == 1 else 1
+    streak = max(streak, run)
+    prev = d
+weeks = {d.isocalendar()[:2] for d in active}
+wd = collections.Counter(DOW[e['d'].weekday()] for e in DATED)
+hrs_c = collections.Counter(start_min(e) // 60 for e in EV if start_min(e) is not None)
+started = [e for e in EV if start_min(e) is not None]
+outside = [e for e in started if not (8 * 60 <= start_min(e) < 18 * 60)]
+_, big_sub = best(SUB, lambda e: e['pieces'])
+_, small_sub = best(SUB, lambda e: e['pieces'], highest=False)
+top_p = sorted(PIECES, reverse=True)
+bday = sorted(DAY_N.items(), key=lambda x: (-x[1], x[0]))[0] if DAY_N else None
+did_you_know = {
+    'busiest_month_inv': top_month('inv'),
+    'busiest_month_pieces': top_month('pieces'),
+    'busiest_day': {'date': nice_date(bday[0]), 'n': bday[1]} if bday else {'date': None, 'n': None},
+    'top_customer_inv': top1(cust_n, 'customer'),
+    'top_customer_pieces': top1(cust_p, 'customer', r2),
+    'avg_per_week': r2(len(DATED) / len(weeks)) if weeks else None,
+    'largest_substantial': sub_fact(big_sub),
+    'smallest_substantial': sub_fact(small_sub),
+    'sub_thr': SUB_THR,
+    'largest_share': r4(top_p[0] / TOTAL_P) if top_p and TOTAL_P else None,
+    'top5_share': r4(sum(top_p[:5]) / TOTAL_P) if top_p and TOTAL_P else None,
+    'max_streak': streak if active else None,
+    'active_days': len(active),
+    'top_weekday': top1(wd, 'day', order=lambda k: DOW.index(k)),
+    'top_hour': top1(hrs_c, 'hour'),
+    'outside_daytime': {'n': len(outside), 'pct': r4(len(outside) / len(started)) if started else None},
+}
+
+hours_left = TOTAL_H
+yrs = int(hours_left // 2080)
+rem = hours_left - yrs * 2080
+wks = int(rem // 40)
+dys = int((rem - wks * 40) // 8)
+v, longest = best(EV, lambda e: e['hrs'])
+pday = sorted(DAY_P.items(), key=lambda x: (-x[1], x[0]))[0] if DAY_P else None
+unnecessary_stats = {
+    'person_mission': {'hours': r2(TOTAL_H), 'assumption': '8 h/day \u00d7 5 days/week \u00d7 52 weeks = 2,080 h/year',
+                       'years': yrs, 'weeks': wks, 'days': dys, 'person_years': round(TOTAL_H / 2080, 1)},
+    'never_ending': ename(longest) if longest else None,
+    'never_ending_hrs': round(v, 1) if longest else None,
+    'district_one_day': r2(sum(DAY_P.values()) / len(DAY_P)) if DAY_P else None,
+    'peak_rgis': {'date': nice_date(pday[0]), 'pieces': r2(pday[1])} if pday else {'date': None, 'pieces': None},
+}
+
+events = [{'id': e['id'], 'date': e['d'].isoformat() if e['d'] else None, 'month': e['d'].month if e['d'] else None,
+           'start': e['start'], 'customer': e['customer'], 'store': e['store'], 'supervisor': e['supervisor'],
+           'pieces': r2(e['pieces']), 'hrs': r2(e['hrs']), 'aav': r4(e['aav'])} for e in EV]
+sat = collections.Counter(e['satellite'] for e in EV if e['satellite'])
+dnum = int(DISTRICT) if DISTRICT and DISTRICT.isdigit() else DISTRICT
+metadata = {
+    'district': dnum,
+    'district_name': ('%s (%s)' % (DISTRICT, sat.most_common(1)[0][0].title())) if sat else DISTRICT,
+    'year': YEAR,
+    'date_min': DATED[0]['d'].isoformat() if DATED else None,
+    'date_max': max(e['d'] for e in DATED).isoformat() if DATED else None,
+    'events': N, 'customers': len(CUSTOMERS), 'sub_thr': SUB_THR, 'qmax': r2(QMAX), 'unparsed': UNPARSED,
+}
+if NOTES:
+    metadata['notes'] = ' '.join(NOTES)
+
+DATA = clean({'kpi': kpi, 'monthly': monthly, 'quarters': quarters, 'plan_reality': plan_reality,
+              'performance': performance, 'awards': awards, 'did_you_know': did_you_know,
+              'unnecessary_stats': unnecessary_stats, 'events': events, 'metadata': metadata})
+JS = json.dumps(DATA, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+JS = JS.replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+
+DATA_OPEN = '<script type="application/json" id="rgis-data">'
+assert TPL.count(DATA_OPEN + MARKER + END) == 1, 'Template marker not found exactly once.'
+html = TPL.replace(DATA_OPEN + MARKER + END, DATA_OPEN + JS + END)
+YIR_LANG = str(globals().get('YIR_LANG', 'en')).lower()
+assert YIR_LANG in ('en', 'fr', 'it', 'de', 'pl', 'es', 'pt-br', 'cs', 'he', 'hu', 'ru'), 'Unsupported report language.'
+assert '<html lang="en">' in html, 'Template language marker missing.'
+html = html.replace('<html lang="en">', '<html lang="%s">' % YIR_LANG, 1)
+b0 = html.find(BUILD_OPEN)
+b1 = html.find(END, b0) + len(END)
+html = html[:b0] + html[b1:]
+OUT = UP + OUT_NAME
+with open(OUT, 'w', encoding='utf-8') as fh:
+    fh.write(html)
+
+saved = open(OUT, encoding='utf-8').read()
+blk = saved.split(DATA_OPEN, 1)[1].split(END, 1)[0]
+chk = json.loads(blk, parse_constant=lambda c: (_ for _ in ()).throw(ValueError('non-finite ' + c)))
+problems = []
+if MARKER in saved:
+    problems.append('marker still present')
+if BUILD_OPEN in saved:
+    problems.append('builder still in output')
+for k in ['kpi', 'monthly', 'quarters', 'plan_reality', 'performance', 'awards', 'did_you_know',
+          'unnecessary_stats', 'events', 'metadata']:
+    if k not in chk:
+        problems.append('missing ' + k)
+for k in ['pieces', 'employees', 'aph']:
+    if set(chk['plan_reality'][k]) != {'planned', 'actual', 'variance', 'variance_pct', 'n', 'note'}:
+        problems.append('plan_reality.' + k)
+ids = [e['id'] for e in chk['events']]
+if len(set(ids)) != len(ids) or None in ids:
+    problems.append('event ids not unique')
+if not (len(ids) == chk['metadata']['events'] == chk['kpi']['inventories'] == N):
+    problems.append('event counts differ')
+if sum(m['inv'] for m in chk['monthly'].values()) + UNPARSED != N:
+    problems.append('monthly counts do not reconcile')
+if sum(c['e'] for q in chk['quarters'].values() for c in q) != len(DATED):
+    problems.append('quarter counts do not reconcile')
+days_in_year = (dt.date(YEAR + 1, 1, 1) - dt.date(YEAR, 1, 1)).days
+if sum(len(q) for q in chk['quarters'].values()) != days_in_year:
+    problems.append('quarter days')
+if abs(sum(m['pieces'] for m in chk['monthly'].values()) -
+       sum(e['pieces'] or 0 for e in DATED)) > 1:
+    problems.append('monthly pieces do not reconcile')
+assert saved.count('id="rgis-data"') == 1 and saved.count('<script') >= 2, 'renderer script missing'
+assert not problems, 'CHECKS FAILED: ' + '; '.join(problems)
+print('District %s \u00b7 %d \u00b7 %s inventories \u00b7 %s pieces \u00b7 %s hours \u00b7 %d customers \u00b7 %d unreadable dates'
+      % (DISTRICT, YEAR, fi(N), fi(TOTAL_P), fi(TOTAL_H), len(CUSTOMERS), UNPARSED))
+print('Saved: ' + OUT_NAME)
+print('ALL CHECKS PASSED')
+</script>
+<script type="application/json" id="rgis-data">{"__RGIS_TEMPLATE__":true}</script>
+<script>
+(function(){
+  "use strict";
+  // ---- Parse & validate the embedded data (before any render) ----
+  let DATA = null;
+  const REQUIRED = ['kpi','monthly','quarters','plan_reality','performance','awards','did_you_know','unnecessary_stats','events','metadata'];
+  try{
+    const el = document.getElementById('rgis-data');
+    const raw = el ? el.textContent : '';
+    const parsed = JSON.parse(raw);
+    if(parsed && parsed.__RGIS_TEMPLATE__ === true){
+      document.getElementById('hero-cov').textContent = 'Template awaiting district data';
+      return;
+    }
+    if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Data must be an object');
+    const missing = REQUIRED.filter(k => !(k in parsed));
+    if(missing.length) throw new Error('Missing data keys: '+missing.join(', '));
+    if(!Array.isArray(parsed.events) || parsed.events.length===0) throw new Error('events array empty');
+    const objectAt = (parent, key, path) => {
+      const value = parent && parent[key];
+      if(!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Missing object: '+path);
+      return value;
+    };
+    const requireFields = (obj, keys, path) => {
+      keys.forEach(key => { if(!(key in obj)) throw new Error('Missing field: '+path+'.'+key); });
+    };
+    const soft = fn => { try{ fn(); }catch(e){ console.warn('Data check: '+e.message); } };
+    const kpi = objectAt(parsed,'kpi','kpi');
+    const meta = objectAt(parsed,'metadata','metadata');
+    requireFields(kpi,['inventories','pieces','hours','customers'],'kpi');
+    requireFields(meta,['district','district_name','year','date_min','date_max','events','customers','sub_thr','qmax','unparsed'],'metadata');
+    if(!Number.isInteger(meta.year) || meta.year < 1900 || meta.events !== parsed.events.length || kpi.inventories !== parsed.events.length) throw new Error('Metadata and event counts do not match');
+    const ids = new Set(parsed.events.map(event => event.id));
+    if(ids.size !== parsed.events.length || ids.has(null) || ids.has(undefined)) throw new Error('Event IDs must be unique and present');
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    months.forEach(m => requireFields(objectAt(parsed.monthly,m,'monthly.'+m),['label','month','inv','pieces','hours'],'monthly.'+m));
+    for(let q=1;q<=4;q++){
+      const days = parsed.quarters && parsed.quarters['Q'+q];
+      let expected=0;
+      for(let m=(q-1)*3+1;m<=q*3;m++) expected += new Date(Date.UTC(meta.year,m,0)).getUTCDate();
+      if(!Array.isArray(days) || days.length!==expected) throw new Error('Invalid calendar days in Q'+q);
+    }
+    soft(() => {
+  ['pieces','employees','aph'].forEach(k => requireFields(objectAt(parsed.plan_reality,k,'plan_reality.'+k),['planned','actual','variance','variance_pct','n','note'],'plan_reality.'+k));
+    });
+    soft(() => {
+  ['aph','qty_acc','area_ctrl','saved_hours','qty_variance'].forEach(k => requireFields(objectAt(parsed.performance,k,'performance.'+k),['value','n','note'],'performance.'+k));
+    });
+    soft(() => {
+  ['final_boss','speedrun','clown_car','skeleton_crew','forecast_wizard','creative_forecast','night_owl','bullseye','we_meet_again','main_character','heavy_lifter','big_day'].forEach(k => requireFields(objectAt(parsed.awards,k,'awards.'+k),['title','desc','win','val','id'],'awards.'+k));
+    });
+    soft(() => {
+  ['busiest_month_inv','busiest_month_pieces','busiest_day','top_customer_inv','top_customer_pieces','largest_substantial','smallest_substantial','top_weekday','top_hour','outside_daytime'].forEach(k => objectAt(parsed.did_you_know,k,'did_you_know.'+k));
+    });
+    soft(() => {
+  ['person_mission','peak_rgis'].forEach(k => objectAt(parsed.unnecessary_stats,k,'unnecessary_stats.'+k));
+    });
+    DATA = parsed;
+  }catch(err){
+    document.body.insertAdjacentHTML('beforeend','<div class="err" style="margin:20px auto;max-width:1180px">⚠️ Could not load the district data: '+String(err.message||err)+'</div>');
+    return;
+  }
+  // Now DATA is in scope for all render functions below.
+
+  // All translations and formatting run locally in the report.
+  const L10N={"it":{"text":{"✦ Palette unlocked":"✦ Tavolozza sbloccata","Six palettes are in play. Ask your colleagues which one they unlocked!":"Sei tavolozze sono in gioco. Chiedi ai colleghi quale hanno sbloccato!","RGIS Wrapped · District":"RGIS Wrapped · Distretto","The important KPIs. And some considerably less important ones.":"Gli indicatori importanti. E alcuni decisamente meno importanti.","The Year at a Glance":"L’anno in breve","Four big numbers. The spreadsheet would like a moment of silence.":"Quattro grandi numeri. Il foglio di calcolo chiede un momento di silenzio.","The Year in Motion":"L’anno in movimento","A month-by-month pulse, then the whole year as a wall of days.":"Il ritmo mese per mese, poi l’intero anno giorno per giorno.","Inventories":"Inventari","Pieces":"Pezzi","Hours":"Ore","Quarter heatmap":"Mappa di calore trimestrale","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Una riga per trimestre: ogni cella è un giorno, colorato in base ai pezzi contati. Passa il puntatore per i dettagli.","Fewer":"Meno","More":"Di più","Plan vs Reality":"Piano e realtà","Planned against actual.":"Confronto tra previsto e realizzato.","District Performance Snapshot":"Panoramica delle prestazioni del distretto","Five numbers that actually describe the year.":"Cinque numeri per descrivere l’anno.","The District Awards 🏆":"Premi del distretto 🏆","Twelve honors. Entirely unofficial.":"Dodici riconoscimenti. Del tutto ufficiosi.","Did You Know? 👀":"Lo sapevi? 👀","A few things the spreadsheet was quietly keeping to itself.":"Alcune cose che il foglio di calcolo teneva per sé.","Completely Unnecessary Statistics":"Statistiche del tutto superflue","Nobody asked. We did the maths anyway.":"Nessuno l’ha chiesto. Abbiamo fatto i calcoli lo stesso.","Explore the Year":"Esplora l’anno","Clear / Reset":"Cancella / Reimposta","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Ogni bolla è un inventario: X = pezzi, Y = AAV (1,60 → 160%), dimensione = ore, colore = mese. Cerca o seleziona un mese per filtrare.","Thank you for a great year with RGIS!":"Grazie per un bell’anno con RGIS!","Customers":"Clienti","Pieces (compact)":"Pezzi","Inventories Completed":"Inventari completati","Pieces Counted":"Pezzi contati","Total Hours":"Ore totali","Customers Served":"Clienti serviti","Planned":"Previsto","Actual":"Effettivo","Variance":"Scostamento","Variance %":"Scostamento %","Pieces forecast":"Previsione pezzi","Team size":"Dimensione squadra","APh target vs actual":"APH obiettivo ed effettivo","Planned (event avg)":"Previsto (media per inventario)","Actual (event avg)":"Effettivo (media per inventario)","Status":"Stato","Not comparable in a sound way":"Confronto non affidabile","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"I dati non consentono un confronto affidabile tra APH previsto ed effettivo.","APh / Productivity":"APH / Produttività","Quantity Accuracy":"Accuratezza quantità","Area Control":"Controllo area","Saved Hours":"Ore risparmiate","Quantity Variance":"Scostamento quantità","pieces/hour (event avg)":"pezzi/ora (media per inventario)","total hours saved":"totale ore risparmiate","mean Pcs Delta %":"media Pcs Delta %","The clock has entered the chat.":"L’orologio è entrato in chat.","A cameo from the stopwatch.":"Una comparsa del cronometro.","Crystal balls are optional. Forecasts are not.":"La sfera di cristallo è facoltativa. Le previsioni no.","The forecast took the scenic route.":"La previsione ha scelto la strada panoramica.","When most calendars switch to moon mode.":"Quando i calendari passano in modalità luna.","No actual dumbbells were involved.":"Nessun manubrio è stato coinvolto.","One day, one very busy spreadsheet.":"Un giorno, un foglio di calcolo molto impegnato.","Not available":"Non disponibile","No eligible event in the export.":"Nessun inventario idoneo nell’export.","No dated events.":"Nessun inventario con data.","No valid paired inputs available.":"Nessuna coppia di dati valida.","No valid values in the export.":"Nessun valore valido nell’export.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Somma di Pcs Dist Est e dei pezzi per gli inventari con entrambi i valori.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Somma degli addetti pianificati ed effettivi per gli inventari con entrambi i valori.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Media per inventario di APH Dist Target e APH Event per coppie positive.","Mean of Pcs Acc RGIS % across events.":"Media di Pcs Acc RGIS % per inventario.","Mean of Area Ctrl RGIS % across events.":"Media di Area Ctrl RGIS % per inventario.","Sum of Saved Hours.":"Somma delle ore risparmiate.","Mean of Pcs Delta % across events.":"Media di Pcs Delta % per inventario.","Pcs Acc RGIS % is not in this export.":"Pcs Acc RGIS % non è presente nell’export.","Area Ctrl RGIS % is not in this export.":"Area Ctrl RGIS % non è presente nell’export.","Mean of event APH Event (event average).":"Media di APH Event per inventario.","Mean of event APH (event average).":"Media di APH per inventario.","Busiest month — inventories":"Mese più intenso — inventari","Busiest month — pieces":"Mese più intenso — pezzi","Busiest calendar day":"Giorno più intenso","Most-visited customer (count)":"Cliente più visitato (numero)","Top customer by pieces":"Cliente per numero di pezzi","Inventories per active week":"Inventari per settimana attiva","Largest substantial inventory":"Inventario sostanziale più grande","Smallest substantial inventory":"Inventario sostanziale più piccolo","Biggest share from #1 inventory":"Quota dell’inventario più grande","Top five inventories":"I cinque inventari più grandi","Longest active-day streak":"Serie più lunga di giorni attivi","Active days this year":"Giorni attivi quest’anno","Most common weekday":"Giorno della settimana più frequente","Most common start hour":"Ora di inizio più frequente","Starts outside daytime":"Inizi fuori orario diurno","avg across active weeks":"media delle settimane attive","of all yearly pieces":"di tutti i pezzi dell’anno","consecutive days with counts":"giorni consecutivi con inventari","out of the calendar year":"nell’anno solare","One Person. One Mission.":"Una persona. Una missione.","The Never-Ending Inventory":"L’inventario infinito","The District In One Day":"Il distretto in un giorno","Peak RGIS":"Picco RGIS","Average pieces per active day across the whole year.":"Media dei pezzi per giorno attivo nell’anno."," — the single longest inventory.":" — l’inventario più lungo."," — the highest single-day total (no substantial threshold).":" — il massimo giornaliero (senza soglia).","No points in this selection.":"Nessun punto nella selezione.","Pieces →":"Pezzi →","Search customer, store or supervisor…":"Cerca cliente, negozio o supervisore…","Search events":"Cerca inventari","District palette":"Tavolozza del distretto","Unit: ":"Unità: ","inventories":"inventari","pieces":"pezzi","hours":"ore"," events that month":" inventari quel mese"," pieces":" pezzi"," inventories":" inventari"," days":" giorni"," events":" inventari"," pieces · threshold ≥ ":" pezzi · soglia ≥ "," events (before 08:00 or at/after 18:00)":" inventari (prima delle 08:00 o dalle 18:00)"," hours ÷ ":" ore ÷ "," person-years.":" anni-persona.","Event ":"Inventario ","Supervisor ":"Supervisore "," · start ":" · inizio ","Section error: ":"Errore nella sezione: "},"titles":{"final_boss":"👹 Boss finale","speedrun":"⚡ Crono sprint","forecast_wizard":"🔮 Mago delle previsioni","creative_forecast":"🎲 Previsioni creative","clown_car":"👥 Squadra al completo","skeleton_crew":"🦴 Squadra essenziale","night_owl":"🌙 Gufo notturno","bullseye":"🎯 Centro pieno","we_meet_again":"🔁 Ci rivediamo","main_character":"🧑‍✈️ Protagonista","heavy_lifter":"🏋️ Grande sollevatore","big_day":"📅 Il grande giorno"},"descs":{"final_boss":"Inventario singolo più lungo per ore totali.","speedrun":"Inventario sostanziale più rapido in ore ({threshold}).","forecast_wizard":"Previsione più precisa, con il minimo errore relativo rispetto a Pcs Dist Est.","creative_forecast":"Previsione con il maggiore errore relativo rispetto a Pcs Dist Est.","clown_car":"Più membri della squadra in un inventario.","skeleton_crew":"Più pezzi per membro tra gli inventari sostanziali ({threshold}).","night_owl":"Più pezzi tra gli inventari iniziati dalle 18:00 o prima delle 06:00.","bullseye":"AAV più vicino al 100%.","we_meet_again":"Cliente e negozio contati più spesso nell’anno.","main_character":"Supervisore con più inventari.","heavy_lifter":"Inventario con più pezzi contati.","big_day":"Giorno con più pezzi contati."},"fmt":{"hero":"Dal {a} al {b} · {n} inventari","peak":"Altro · picco {n} pezzi/giorno","empty":"0 inventari con AAV valido mostrati su {v}.","plot":"Mostrati {p} su {v} inventari con AAV valido (50–300%). Tutti i {n} inventari sono nei dati.","footer":"Distretto {d} · {y} · {n} inventari · {c} clienti · Generato dall’export APICS. Periodo {a} → {b}.","assumption":"8 h/giorno × 5 giorni/settimana × 52 settimane = 2.080 h/anno","unreadable":"{n} inventari hanno una data illeggibile e sono esclusi dalle statistiche temporali.","duplicates":"{n} righe duplicate differiscono; è stata conservata la prima per ciascun inventario.","years":"a","weeks":"sett.","days":"g","unit_hour":"h","person":"persona","employees":"addetti","off":"scarto","start":"inizio","times":"volte","threshold":"soglia non disponibile","district":"Distretto","title":"Riepilogo annuale del distretto","p0":"Campione corallo","p1":"Esploratore oceanico","p2":"Ora dorata","p3":"Asso dell’aurora","p4":"Leggenda smeraldo","p5":"Viaggiatore del tramonto","language":"Lingua","date":"Data"}},"de":{"text":{"✦ Palette unlocked":"✦ Farbpalette freigeschaltet","Six palettes are in play. Ask your colleagues which one they unlocked!":"Sechs Farbpaletten stehen bereit. Frag deine Kollegen, welche sie freigeschaltet haben!","RGIS Wrapped · District":"RGIS Wrapped · Distrikt","The important KPIs. And some considerably less important ones.":"Die wichtigen Kennzahlen. Und einige deutlich weniger wichtige.","The Year at a Glance":"Das Jahr im Überblick","Four big numbers. The spreadsheet would like a moment of silence.":"Vier große Zahlen. Die Tabelle bittet um einen Moment der Stille.","The Year in Motion":"Das Jahr in Bewegung","A month-by-month pulse, then the whole year as a wall of days.":"Monat für Monat im Takt, dann das ganze Jahr Tag für Tag.","Inventories":"Inventuren","Pieces":"Stück","Hours":"Stunden","Quarter heatmap":"Quartals-Heatmap","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Eine Zeile pro Quartal: Jede Zelle ist ein Tag, gefärbt nach gezählten Stück. Details erscheinen beim Überfahren.","Fewer":"Weniger","More":"Mehr","Plan vs Reality":"Plan und Realität","Planned against actual.":"Planwerte im Vergleich zu Istwerten.","District Performance Snapshot":"Leistungsübersicht des Distrikts","Five numbers that actually describe the year.":"Fünf Zahlen, die das Jahr beschreiben.","The District Awards 🏆":"Distrikt-Auszeichnungen 🏆","Twelve honors. Entirely unofficial.":"Zwölf Ehrungen. Völlig inoffiziell.","Did You Know? 👀":"Schon gewusst? 👀","A few things the spreadsheet was quietly keeping to itself.":"Ein paar Dinge, die die Tabelle für sich behielt.","Completely Unnecessary Statistics":"Völlig unnötige Statistiken","Nobody asked. We did the maths anyway.":"Niemand hat gefragt. Wir haben trotzdem gerechnet.","Explore the Year":"Das Jahr erkunden","Clear / Reset":"Löschen / Zurücksetzen","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Jede Blase ist eine Inventur: X = Stück, Y = AAV (1,60 → 160 %), Größe = Stunden, Farbe = Monat. Suche oder klicke auf einen Monat zum Filtern.","Thank you for a great year with RGIS!":"Danke für ein tolles Jahr mit RGIS!","Customers":"Kunden","Pieces (compact)":"Stück","Inventories Completed":"Abgeschlossene Inventuren","Pieces Counted":"Gezählte Stück","Total Hours":"Gesamtstunden","Customers Served":"Betreute Kunden","Planned":"Geplant","Actual":"Istwert","Variance":"Abweichung","Variance %":"Abweichung %","Pieces forecast":"Stückprognose","Team size":"Teamgröße","APh target vs actual":"APH Ziel und Istwert","Planned (event avg)":"Geplant (Inventurmittel)","Actual (event avg)":"Ist (Inventurmittel)","Status":"Status","Not comparable in a sound way":"Nicht zuverlässig vergleichbar","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"Geplante und tatsächliche APH sind nicht zuverlässig vergleichbar.","APh / Productivity":"APH / Produktivität","Quantity Accuracy":"Mengengenauigkeit","Area Control":"Bereichskontrolle","Saved Hours":"Eingesparte Stunden","Quantity Variance":"Mengenabweichung","pieces/hour (event avg)":"Stück/Stunde (Inventurmittel)","total hours saved":"Summe eingesparter Stunden","mean Pcs Delta %":"Mittelwert Pcs Delta %","The clock has entered the chat.":"Die Uhr ist jetzt im Chat.","A cameo from the stopwatch.":"Ein Auftritt der Stoppuhr.","Crystal balls are optional. Forecasts are not.":"Kristallkugeln sind optional. Prognosen nicht.","The forecast took the scenic route.":"Die Prognose nahm den Umweg.","When most calendars switch to moon mode.":"Wenn Kalender in den Mondmodus wechseln.","No actual dumbbells were involved.":"Es kamen keine Hanteln zum Einsatz.","One day, one very busy spreadsheet.":"Ein Tag, eine sehr beschäftigte Tabelle.","Not available":"Nicht verfügbar","No eligible event in the export.":"Keine geeignete Inventur im Export.","No dated events.":"Keine datierten Inventuren.","No valid paired inputs available.":"Keine gültigen Wertepaarungen.","No valid values in the export.":"Keine gültigen Werte im Export.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Summe von Pcs Dist Est und Stück für Inventuren mit beiden Werten.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Summe der geplanten und tatsächlichen Mitarbeitenden für Inventuren mit beiden Werten.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Inventurmittel von APH Dist Target und APH Event für positive Wertepaare.","Mean of Pcs Acc RGIS % across events.":"Mittelwert von Pcs Acc RGIS % je Inventur.","Mean of Area Ctrl RGIS % across events.":"Mittelwert von Area Ctrl RGIS % je Inventur.","Sum of Saved Hours.":"Summe eingesparter Stunden.","Mean of Pcs Delta % across events.":"Mittelwert von Pcs Delta % je Inventur.","Pcs Acc RGIS % is not in this export.":"Pcs Acc RGIS % fehlt im Export.","Area Ctrl RGIS % is not in this export.":"Area Ctrl RGIS % fehlt im Export.","Mean of event APH Event (event average).":"Mittelwert von APH Event je Inventur.","Mean of event APH (event average).":"Mittelwert von APH je Inventur.","Busiest month — inventories":"Stärkster Monat — Inventuren","Busiest month — pieces":"Stärkster Monat — Stück","Busiest calendar day":"Stärkster Kalendertag","Most-visited customer (count)":"Meistbesuchter Kunde (Anzahl)","Top customer by pieces":"Kunde mit den meisten Stück","Inventories per active week":"Inventuren je aktiver Woche","Largest substantial inventory":"Größte umfangreiche Inventur","Smallest substantial inventory":"Kleinste umfangreiche Inventur","Biggest share from #1 inventory":"Anteil der größten Inventur","Top five inventories":"Die fünf größten Inventuren","Longest active-day streak":"Längste Serie aktiver Tage","Active days this year":"Aktive Tage dieses Jahr","Most common weekday":"Häufigster Wochentag","Most common start hour":"Häufigste Startzeit","Starts outside daytime":"Starts außerhalb der Tageszeit","avg across active weeks":"Durchschnitt aktiver Wochen","of all yearly pieces":"aller Stück im Jahr","consecutive days with counts":"Aufeinanderfolgende Tage mit Inventuren","out of the calendar year":"im Kalenderjahr","One Person. One Mission.":"Eine Person. Eine Mission.","The Never-Ending Inventory":"Die endlose Inventur","The District In One Day":"Der Distrikt an einem Tag","Peak RGIS":"RGIS Spitzenwert","Average pieces per active day across the whole year.":"Durchschnittliche Stückzahl je aktivem Tag im Jahr."," — the single longest inventory.":" — die längste einzelne Inventur."," — the highest single-day total (no substantial threshold).":" — höchster Tageswert (ohne Mindestgrenze).","No points in this selection.":"Keine Punkte in dieser Auswahl.","Pieces →":"Stück →","Search customer, store or supervisor…":"Kunde, Filiale oder Aufsicht suchen…","Search events":"Inventuren suchen","District palette":"Distrikt-Farbpalette","Unit: ":"Einheit: ","inventories":"Inventuren","pieces":"Stück","hours":"Stunden"," events that month":" Inventuren in diesem Monat"," pieces":" Stück"," inventories":" Inventuren"," days":" Tage"," events":" Inventuren"," pieces · threshold ≥ ":" Stück · Schwelle ≥ "," events (before 08:00 or at/after 18:00)":" Inventuren (vor 08:00 oder ab 18:00)"," hours ÷ ":" Stunden ÷ "," person-years.":" Personenjahre.","Event ":"Inventur ","Supervisor ":"Aufsicht "," · start ":" · Start ","Section error: ":"Abschnittsfehler: "},"titles":{"final_boss":"👹 Endgegner","speedrun":"⚡ Zeitrekord","forecast_wizard":"🔮 Prognosezauberer","creative_forecast":"🎲 Kreative Prognose","clown_car":"👥 Volles Haus","skeleton_crew":"🦴 Minimale Besetzung","night_owl":"🌙 Nachteule","bullseye":"🎯 Volltreffer","we_meet_again":"🔁 Man sieht sich","main_character":"🧑‍✈️ Hauptfigur","heavy_lifter":"🏋️ Schwergewichte","big_day":"📅 Der große Tag"},"descs":{"final_boss":"Längste einzelne Inventur nach Gesamtstunden.","speedrun":"Schnellste umfangreiche Inventur in Stunden ({threshold}).","forecast_wizard":"Genaueste Prognose mit dem kleinsten relativen Fehler gegenüber Pcs Dist Est.","creative_forecast":"Prognose mit dem größten relativen Fehler gegenüber Pcs Dist Est.","clown_car":"Die meisten Teammitglieder bei einer Inventur.","skeleton_crew":"Meiste Stück je Teammitglied bei umfangreichen Inventuren ({threshold}).","night_owl":"Meiste Stück bei Inventuren mit Start ab 18:00 oder vor 06:00.","bullseye":"AAV am nächsten zu 100 %.","we_meet_again":"Kunde und Filiale mit den meisten Inventuren im Jahr.","main_character":"Aufsicht mit den meisten Inventuren.","heavy_lifter":"Einzelne Inventur mit den meisten gezählten Stück.","big_day":"Kalendertag mit den meisten gezählten Stück."},"fmt":{"hero":"Vom {a} bis {b} · {n} Inventuren","peak":"Mehr · Spitze {n} Stück/Tag","empty":"0 von {v} Inventuren mit gültigem AAV angezeigt.","plot":"{p} von {v} Inventuren mit gültigem AAV angezeigt (50–300 %). Alle {n} Inventuren sind in den Daten.","footer":"Distrikt {d} · {y} · {n} Inventuren · {c} Kunden · Aus APICS-Export erstellt. Zeitraum {a} → {b}.","assumption":"8 h/Tag × 5 Tage/Woche × 52 Wochen = 2.080 h/Jahr","unreadable":"{n} Inventuren haben ein unlesbares Datum und fehlen in zeitbezogenen Zahlen.","duplicates":"{n} doppelte Zeilen unterscheiden sich; jeweils wurde die erste behalten.","years":"J","weeks":"Wo","days":"T","unit_hour":"Std.","person":"Person","employees":"Mitarbeitende","off":"Abweichung","start":"Start","times":"mal","threshold":"Schwelle nicht verfügbar","district":"Distrikt","title":"Jahresrückblick des Distrikts","p0":"Korallen-Champion","p1":"Ozean-Entdecker","p2":"Goldene Stunde","p3":"Polarlicht-Ass","p4":"Smaragd-Legende","p5":"Sonnenuntergangsreisender","language":"Sprache","date":"Datum"}},"pl":{"text":{"✦ Palette unlocked":"✦ Paleta odblokowana","Six palettes are in play. Ask your colleagues which one they unlocked!":"Dostępnych jest sześć palet. Zapytaj współpracowników, którą odblokowali!","RGIS Wrapped · District":"RGIS Wrapped · Dystrykt","The important KPIs. And some considerably less important ones.":"Ważne wskaźniki. I kilka znacznie mniej ważnych.","The Year at a Glance":"Rok w skrócie","Four big numbers. The spreadsheet would like a moment of silence.":"Cztery wielkie liczby. Arkusz prosi o chwilę ciszy.","The Year in Motion":"Rok w ruchu","A month-by-month pulse, then the whole year as a wall of days.":"Rytm miesiąc po miesiącu, a potem cały rok dzień po dniu.","Inventories":"Inwentaryzacje","Pieces":"Sztuki","Hours":"Godziny","Quarter heatmap":"Mapa aktywności kwartalnej","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Jeden wiersz na kwartał: każda komórka to dzień, a kolor oznacza liczbę sztuk. Najedź, aby zobaczyć szczegóły.","Fewer":"Mniej","More":"Więcej","Plan vs Reality":"Plan a rzeczywistość","Planned against actual.":"Porównanie planu z wykonaniem.","District Performance Snapshot":"Wyniki dystryktu w skrócie","Five numbers that actually describe the year.":"Pięć liczb opisujących rok.","The District Awards 🏆":"Nagrody dystryktu 🏆","Twelve honors. Entirely unofficial.":"Dwanaście wyróżnień. Zupełnie nieoficjalnych.","Did You Know? 👀":"Czy wiesz? 👀","A few things the spreadsheet was quietly keeping to itself.":"Kilka rzeczy, które arkusz zachował dla siebie.","Completely Unnecessary Statistics":"Zupełnie zbędne statystyki","Nobody asked. We did the maths anyway.":"Nikt nie prosił. I tak policzyliśmy.","Explore the Year":"Odkryj rok","Clear / Reset":"Wyczyść / Resetuj","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Każdy bąbelek to inwentaryzacja: X = sztuki, Y = AAV (1,60 → 160%), rozmiar = godziny, kolor = miesiąc. Wyszukaj lub wybierz miesiąc.","Thank you for a great year with RGIS!":"Dziękujemy za wspaniały rok z RGIS!","Customers":"Klienci","Pieces (compact)":"Sztuki","Inventories Completed":"Ukończone inwentaryzacje","Pieces Counted":"Policzone sztuki","Total Hours":"Łączna liczba godzin","Customers Served":"Obsłużeni klienci","Planned":"Planowane","Actual":"Wykonanie","Variance":"Odchylenie","Variance %":"Odchylenie %","Pieces forecast":"Prognoza sztuk","Team size":"Wielkość zespołu","APh target vs actual":"Docelowe i rzeczywiste APH","Planned (event avg)":"Plan (średnia na inwentaryzację)","Actual (event avg)":"Wykonanie (średnia na inwentaryzację)","Status":"Status","Not comparable in a sound way":"Brak wiarygodnego porównania","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"Nie można wiarygodnie porównać planowanego i rzeczywistego APH.","APh / Productivity":"APH / Produktywność","Quantity Accuracy":"Dokładność ilości","Area Control":"Kontrola obszaru","Saved Hours":"Zaoszczędzone godziny","Quantity Variance":"Odchylenie ilości","pieces/hour (event avg)":"sztuki/godzinę (średnia na inwentaryzację)","total hours saved":"suma zaoszczędzonych godzin","mean Pcs Delta %":"średnia Pcs Delta %","The clock has entered the chat.":"Zegar dołączył do rozmowy.","A cameo from the stopwatch.":"Krótki występ stopera.","Crystal balls are optional. Forecasts are not.":"Kula kryształowa jest opcjonalna. Prognozy nie.","The forecast took the scenic route.":"Prognoza wybrała malowniczą trasę.","When most calendars switch to moon mode.":"Gdy kalendarze przechodzą w tryb księżycowy.","No actual dumbbells were involved.":"Obyło się bez hantli.","One day, one very busy spreadsheet.":"Jeden dzień, bardzo zajęty arkusz.","Not available":"Brak danych","No eligible event in the export.":"Brak odpowiedniej inwentaryzacji w eksporcie.","No dated events.":"Brak inwentaryzacji z datą.","No valid paired inputs available.":"Brak poprawnych par danych.","No valid values in the export.":"Brak poprawnych wartości w eksporcie.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Suma Pcs Dist Est i sztuk dla inwentaryzacji z obiema wartościami.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Suma planowanych i rzeczywistych pracowników dla inwentaryzacji z obu wartościami.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Średnie APH Dist Target i APH Event dla dodatnich par na inwentaryzację.","Mean of Pcs Acc RGIS % across events.":"Średnia Pcs Acc RGIS % na inwentaryzację.","Mean of Area Ctrl RGIS % across events.":"Średnia Area Ctrl RGIS % na inwentaryzację.","Sum of Saved Hours.":"Suma zaoszczędzonych godzin.","Mean of Pcs Delta % across events.":"Średnia Pcs Delta % na inwentaryzację.","Pcs Acc RGIS % is not in this export.":"Brak Pcs Acc RGIS % w eksporcie.","Area Ctrl RGIS % is not in this export.":"Brak Area Ctrl RGIS % w eksporcie.","Mean of event APH Event (event average).":"Średnia APH Event na inwentaryzację.","Mean of event APH (event average).":"Średnia APH na inwentaryzację.","Busiest month — inventories":"Najbardziej ruchliwy miesiąc — inwentaryzacje","Busiest month — pieces":"Najbardziej ruchliwy miesiąc — sztuki","Busiest calendar day":"Najbardziej ruchliwy dzień","Most-visited customer (count)":"Najczęściej odwiedzany klient","Top customer by pieces":"Klient według liczby sztuk","Inventories per active week":"Inwentaryzacje na aktywny tydzień","Largest substantial inventory":"Największa znacząca inwentaryzacja","Smallest substantial inventory":"Najmniejsza znacząca inwentaryzacja","Biggest share from #1 inventory":"Udział największej inwentaryzacji","Top five inventories":"Pięć największych inwentaryzacji","Longest active-day streak":"Najdłuższa seria aktywnych dni","Active days this year":"Aktywne dni w tym roku","Most common weekday":"Najczęstszy dzień tygodnia","Most common start hour":"Najczęstsza godzina rozpoczęcia","Starts outside daytime":"Rozpoczęcia poza porą dzienną","avg across active weeks":"średnia aktywnych tygodni","of all yearly pieces":"wszystkich sztuk w roku","consecutive days with counts":"kolejne dni z inwentaryzacjami","out of the calendar year":"w roku kalendarzowym","One Person. One Mission.":"Jedna osoba. Jedna misja.","The Never-Ending Inventory":"Niekończąca się inwentaryzacja","The District In One Day":"Dystrykt w jeden dzień","Peak RGIS":"Szczyt RGIS","Average pieces per active day across the whole year.":"Średnia liczba sztuk na aktywny dzień w roku."," — the single longest inventory.":" — najdłuższa inwentaryzacja."," — the highest single-day total (no substantial threshold).":" — najwyższa suma dzienna (bez progu).","No points in this selection.":"Brak punktów w wyborze.","Pieces →":"Sztuki →","Search customer, store or supervisor…":"Szukaj klienta, sklepu lub przełożonego…","Search events":"Szukaj inwentaryzacji","District palette":"Paleta dystryktu","Unit: ":"Jednostka: ","inventories":"inwentaryzacje","pieces":"sztuki","hours":"godziny"," events that month":" inwentaryzacji w miesiącu"," pieces":" sztuk"," inventories":" inwentaryzacji"," days":" dni"," events":" inwentaryzacji"," pieces · threshold ≥ ":" sztuk · próg ≥ "," events (before 08:00 or at/after 18:00)":" inwentaryzacji (przed 08:00 lub od 18:00)"," hours ÷ ":" godzin ÷ "," person-years.":" osobolat.","Event ":"Inwentaryzacja ","Supervisor ":"Przełożony "," · start ":" · start ","Section error: ":"Błąd sekcji: "},"titles":{"final_boss":"👹 Ostateczny boss","speedrun":"⚡ Sprint","forecast_wizard":"🔮 Czarodziej prognoz","creative_forecast":"🎲 Kreatywna prognoza","clown_car":"👥 Pełna ekipa","skeleton_crew":"🦴 Minimalna ekipa","night_owl":"🌙 Nocny marek","bullseye":"🎯 W sam środek","we_meet_again":"🔁 Znów się spotykamy","main_character":"🧑‍✈️ Główna postać","heavy_lifter":"🏋️ Siłacz","big_day":"📅 Wielki dzień"},"descs":{"final_boss":"Najdłuższa pojedyncza inwentaryzacja według godzin.","speedrun":"Najszybsza znacząca inwentaryzacja w godzinach ({threshold}).","forecast_wizard":"Najdokładniejsza prognoza, najmniejszy błąd względny wobec Pcs Dist Est.","creative_forecast":"Prognoza z największym błędem względnym wobec Pcs Dist Est.","clown_car":"Najwięcej członków zespołu na jednej inwentaryzacji.","skeleton_crew":"Najwięcej sztuk na osobę w znaczących inwentaryzacjach ({threshold}).","night_owl":"Najwięcej sztuk w inwentaryzacjach rozpoczętych od 18:00 lub przed 06:00.","bullseye":"AAV najbliższe 100%.","we_meet_again":"Klient i sklep najczęściej inwentaryzowani w roku.","main_character":"Przełożony z największą liczbą inwentaryzacji.","heavy_lifter":"Inwentaryzacja z największą liczbą sztuk.","big_day":"Dzień z największą liczbą sztuk."},"fmt":{"hero":"Od {a} do {b} · {n} inwentaryzacji","peak":"Więcej · szczyt {n} sztuk/dzień","empty":"Wyświetlono 0 z {v} inwentaryzacji z poprawnym AAV.","plot":"Wyświetlono {p} z {v} inwentaryzacji z poprawnym AAV (50–300%). Dane obejmują wszystkie {n}.","footer":"Dystrykt {d} · {y} · {n} inwentaryzacji · {c} klientów · Z eksportu APICS. Okres {a} → {b}.","assumption":"8 h/dzień × 5 dni/tydzień × 52 tygodnie = 2080 h/rok","unreadable":"{n} inwentaryzacji ma nieczytelną datę i nie jest ujętych w statystykach czasowych.","duplicates":"{n} zduplikowanych wierszy różni się; zachowano pierwszy dla każdej inwentaryzacji.","years":"l","weeks":"tyg.","days":"d","unit_hour":"godz.","person":"osoba","employees":"pracowników","off":"odchylenie","start":"start","times":"razy","threshold":"brak progu","district":"Dystrykt","title":"Podsumowanie roku dystryktu","p0":"Mistrz koralu","p1":"Odkrywca oceanu","p2":"Złota godzina","p3":"As zorzy","p4":"Szmaragdowa legenda","p5":"Podróżnik zachodu słońca","language":"Język","date":"Data"}},"es":{"text":{"✦ Palette unlocked":"✦ Paleta desbloqueada","Six palettes are in play. Ask your colleagues which one they unlocked!":"Hay seis paletas disponibles. ¡Pregunta a tus compañeros cuál han desbloqueado!","RGIS Wrapped · District":"RGIS Wrapped · Distrito","The important KPIs. And some considerably less important ones.":"Los indicadores importantes. Y algunos bastante menos importantes.","The Year at a Glance":"El año de un vistazo","Four big numbers. The spreadsheet would like a moment of silence.":"Cuatro grandes cifras. La hoja de cálculo pide un momento de silencio.","The Year in Motion":"El año en movimiento","A month-by-month pulse, then the whole year as a wall of days.":"El ritmo mes a mes y después todo el año día a día.","Inventories":"Inventarios","Pieces":"Piezas","Hours":"Horas","Quarter heatmap":"Mapa de calor trimestral","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Una fila por trimestre: cada celda es un día, coloreado según las piezas contadas. Pasa el cursor para ver detalles.","Fewer":"Menos","More":"Más","Plan vs Reality":"Plan frente a realidad","Planned against actual.":"Comparación entre lo previsto y lo realizado.","District Performance Snapshot":"Resumen del rendimiento del distrito","Five numbers that actually describe the year.":"Cinco cifras que describen el año.","The District Awards 🏆":"Premios del distrito 🏆","Twelve honors. Entirely unofficial.":"Doce distinciones. Totalmente extraoficiales.","Did You Know? 👀":"¿Lo sabías? 👀","A few things the spreadsheet was quietly keeping to itself.":"Algunas cosas que la hoja de cálculo se guardaba.","Completely Unnecessary Statistics":"Estadísticas totalmente innecesarias","Nobody asked. We did the maths anyway.":"Nadie lo pidió. Hicimos las cuentas de todos modos.","Explore the Year":"Explora el año","Clear / Reset":"Borrar / Restablecer","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Cada burbuja es un inventario: X = piezas, Y = AAV (1,60 → 160 %), tamaño = horas, color = mes. Busca o selecciona un mes para filtrar.","Thank you for a great year with RGIS!":"¡Gracias por un gran año con RGIS!","Customers":"Clientes","Pieces (compact)":"Piezas","Inventories Completed":"Inventarios completados","Pieces Counted":"Piezas contadas","Total Hours":"Horas totales","Customers Served":"Clientes atendidos","Planned":"Previsto","Actual":"Realizado","Variance":"Desviación","Variance %":"Desviación %","Pieces forecast":"Previsión de piezas","Team size":"Tamaño del equipo","APh target vs actual":"APH objetivo y real","Planned (event avg)":"Previsto (media por inventario)","Actual (event avg)":"Real (media por inventario)","Status":"Estado","Not comparable in a sound way":"Comparación no fiable","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"Los datos no permiten comparar de forma fiable el APH previsto y real.","APh / Productivity":"APH / Productividad","Quantity Accuracy":"Precisión de cantidad","Area Control":"Control de área","Saved Hours":"Horas ahorradas","Quantity Variance":"Variación de cantidad","pieces/hour (event avg)":"piezas/hora (media por inventario)","total hours saved":"total de horas ahorradas","mean Pcs Delta %":"media Pcs Delta %","The clock has entered the chat.":"El reloj ha entrado en el chat.","A cameo from the stopwatch.":"Una aparición del cronómetro.","Crystal balls are optional. Forecasts are not.":"La bola de cristal es opcional. Las previsiones no.","The forecast took the scenic route.":"La previsión tomó la ruta panorámica.","When most calendars switch to moon mode.":"Cuando los calendarios pasan a modo luna.","No actual dumbbells were involved.":"No se usaron mancuernas.","One day, one very busy spreadsheet.":"Un día, una hoja de cálculo muy ocupada.","Not available":"No disponible","No eligible event in the export.":"No hay inventarios aptos en la exportación.","No dated events.":"No hay inventarios con fecha.","No valid paired inputs available.":"No hay pares de datos válidos.","No valid values in the export.":"No hay valores válidos en la exportación.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Suma de Pcs Dist Est y de piezas en inventarios con ambos valores.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Suma de empleados previstos y reales en inventarios con ambos valores.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Media por inventario de APH Dist Target y APH Event para pares positivos.","Mean of Pcs Acc RGIS % across events.":"Media de Pcs Acc RGIS % por inventario.","Mean of Area Ctrl RGIS % across events.":"Media de Area Ctrl RGIS % por inventario.","Sum of Saved Hours.":"Suma de horas ahorradas.","Mean of Pcs Delta % across events.":"Media de Pcs Delta % por inventario.","Pcs Acc RGIS % is not in this export.":"Pcs Acc RGIS % no está en la exportación.","Area Ctrl RGIS % is not in this export.":"Area Ctrl RGIS % no está en la exportación.","Mean of event APH Event (event average).":"Media de APH Event por inventario.","Mean of event APH (event average).":"Media de APH por inventario.","Busiest month — inventories":"Mes con más inventarios","Busiest month — pieces":"Mes con más piezas","Busiest calendar day":"Día más ocupado","Most-visited customer (count)":"Cliente más visitado","Top customer by pieces":"Cliente por piezas","Inventories per active week":"Inventarios por semana activa","Largest substantial inventory":"Mayor inventario sustancial","Smallest substantial inventory":"Menor inventario sustancial","Biggest share from #1 inventory":"Proporción del mayor inventario","Top five inventories":"Los cinco mayores inventarios","Longest active-day streak":"Mayor racha de días activos","Active days this year":"Días activos este año","Most common weekday":"Día de la semana más frecuente","Most common start hour":"Hora de inicio más frecuente","Starts outside daytime":"Inicios fuera del horario diurno","avg across active weeks":"media de semanas activas","of all yearly pieces":"de todas las piezas del año","consecutive days with counts":"días consecutivos con inventarios","out of the calendar year":"del año natural","One Person. One Mission.":"Una persona. Una misión.","The Never-Ending Inventory":"El inventario interminable","The District In One Day":"El distrito en un día","Peak RGIS":"Máximo RGIS","Average pieces per active day across the whole year.":"Media de piezas por día activo del año."," — the single longest inventory.":" — el inventario más largo."," — the highest single-day total (no substantial threshold).":" — el mayor total diario (sin umbral).","No points in this selection.":"No hay puntos en esta selección.","Pieces →":"Piezas →","Search customer, store or supervisor…":"Busca cliente, tienda o supervisor…","Search events":"Buscar inventarios","District palette":"Paleta del distrito","Unit: ":"Unidad: ","inventories":"inventarios","pieces":"piezas","hours":"horas"," events that month":" inventarios ese mes"," pieces":" piezas"," inventories":" inventarios"," days":" días"," events":" inventarios"," pieces · threshold ≥ ":" piezas · umbral ≥ "," events (before 08:00 or at/after 18:00)":" inventarios (antes de 08:00 o desde 18:00)"," hours ÷ ":" horas ÷ "," person-years.":" años-persona.","Event ":"Inventario ","Supervisor ":"Supervisor "," · start ":" · inicio ","Section error: ":"Error de sección: "},"titles":{"final_boss":"👹 Jefe final","speedrun":"⚡ Carrera contrarreloj","forecast_wizard":"🔮 Mago de las previsiones","creative_forecast":"🎲 Previsión creativa","clown_car":"👥 Equipo al completo","skeleton_crew":"🦴 Equipo mínimo","night_owl":"🌙 Ave nocturna","bullseye":"🎯 En el blanco","we_meet_again":"🔁 Nos volvemos a ver","main_character":"🧑‍✈️ Protagonista","heavy_lifter":"🏋️ Gran levantador","big_day":"📅 El gran día"},"descs":{"final_boss":"Inventario individual más largo por horas totales.","speedrun":"Inventario sustancial más rápido en horas ({threshold}).","forecast_wizard":"Previsión más precisa, con el menor error relativo frente a Pcs Dist Est.","creative_forecast":"Previsión con el mayor error relativo frente a Pcs Dist Est.","clown_car":"Mayor número de miembros en un inventario.","skeleton_crew":"Más piezas por miembro en inventarios sustanciales ({threshold}).","night_owl":"Más piezas en inventarios iniciados desde las 18:00 o antes de las 06:00.","bullseye":"AAV más cercano al 100 %.","we_meet_again":"Cliente y tienda con más recuentos del año.","main_character":"Supervisor con más inventarios.","heavy_lifter":"Inventario individual con más piezas contadas.","big_day":"Día con más piezas contadas."},"fmt":{"hero":"Del {a} al {b} · {n} inventarios","peak":"Más · máximo {n} piezas/día","empty":"Se muestran 0 de {v} inventarios con AAV válido.","plot":"Se muestran {p} de {v} inventarios con AAV válido (50–300 %). Los datos incluyen los {n}.","footer":"Distrito {d} · {y} · {n} inventarios · {c} clientes · Generado desde APICS. Periodo {a} → {b}.","assumption":"8 h/día × 5 días/semana × 52 semanas = 2080 h/año","unreadable":"{n} inventarios tienen fecha ilegible y se excluyen de las cifras temporales.","duplicates":"{n} filas duplicadas difieren; se conservó la primera de cada inventario.","years":"a","weeks":"sem.","days":"d","unit_hour":"h","person":"persona","employees":"empleados","off":"desvío","start":"inicio","times":"veces","threshold":"umbral no disponible","district":"Distrito","title":"Resumen anual del distrito","p0":"Campeón coral","p1":"Explorador oceánico","p2":"Hora dorada","p3":"As de la aurora","p4":"Leyenda esmeralda","p5":"Viajero del ocaso","language":"Idioma","date":"Fecha"}},"pt-BR":{"text":{"✦ Palette unlocked":"✦ Paleta desbloqueada","Six palettes are in play. Ask your colleagues which one they unlocked!":"Há seis paletas disponíveis. Pergunte aos colegas qual desbloquearam!","RGIS Wrapped · District":"RGIS Wrapped · Distrito","The important KPIs. And some considerably less important ones.":"Os indicadores importantes. E alguns bem menos importantes.","The Year at a Glance":"O ano em resumo","Four big numbers. The spreadsheet would like a moment of silence.":"Quatro grandes números. A planilha pede um momento de silêncio.","The Year in Motion":"O ano em movimento","A month-by-month pulse, then the whole year as a wall of days.":"O ritmo mês a mês e depois o ano inteiro dia a dia.","Inventories":"Inventários","Pieces":"Peças","Hours":"Horas","Quarter heatmap":"Mapa de calor trimestral","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Uma linha por trimestre: cada célula é um dia, colorido pelas peças contadas. Passe o cursor para ver detalhes.","Fewer":"Menos","More":"Mais","Plan vs Reality":"Planejado e realizado","Planned against actual.":"Comparação entre o planejado e o realizado.","District Performance Snapshot":"Resumo do desempenho do distrito","Five numbers that actually describe the year.":"Cinco números que descrevem o ano.","The District Awards 🏆":"Prêmios do distrito 🏆","Twelve honors. Entirely unofficial.":"Doze distinções. Totalmente informais.","Did You Know? 👀":"Você sabia? 👀","A few things the spreadsheet was quietly keeping to itself.":"Algumas coisas que a planilha guardava para si.","Completely Unnecessary Statistics":"Estatísticas totalmente desnecessárias","Nobody asked. We did the maths anyway.":"Ninguém pediu. Fizemos as contas mesmo assim.","Explore the Year":"Explore o ano","Clear / Reset":"Limpar / Redefinir","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Cada bolha é um inventário: X = peças, Y = AAV (1,60 → 160%), tamanho = horas, cor = mês. Pesquise ou selecione um mês para filtrar.","Thank you for a great year with RGIS!":"Obrigado por um ótimo ano com a RGIS!","Customers":"Clientes","Pieces (compact)":"Peças","Inventories Completed":"Inventários concluídos","Pieces Counted":"Peças contadas","Total Hours":"Horas totais","Customers Served":"Clientes atendidos","Planned":"Planejado","Actual":"Realizado","Variance":"Variação","Variance %":"Variação %","Pieces forecast":"Previsão de peças","Team size":"Tamanho da equipe","APh target vs actual":"APH alvo e real","Planned (event avg)":"Planejado (média por inventário)","Actual (event avg)":"Real (média por inventário)","Status":"Status","Not comparable in a sound way":"Comparação não confiável","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"Os dados não permitem comparar com segurança o APH planejado e real.","APh / Productivity":"APH / Produtividade","Quantity Accuracy":"Precisão de quantidade","Area Control":"Controle de área","Saved Hours":"Horas economizadas","Quantity Variance":"Variação de quantidade","pieces/hour (event avg)":"peças/hora (média por inventário)","total hours saved":"total de horas economizadas","mean Pcs Delta %":"média Pcs Delta %","The clock has entered the chat.":"O relógio entrou no chat.","A cameo from the stopwatch.":"Uma participação do cronômetro.","Crystal balls are optional. Forecasts are not.":"A bola de cristal é opcional. As previsões não.","The forecast took the scenic route.":"A previsão pegou o caminho mais longo.","When most calendars switch to moon mode.":"Quando os calendários entram no modo lua.","No actual dumbbells were involved.":"Nenhum halter foi usado.","One day, one very busy spreadsheet.":"Um dia, uma planilha muito ocupada.","Not available":"Indisponível","No eligible event in the export.":"Nenhum inventário elegível na exportação.","No dated events.":"Nenhum inventário com data.","No valid paired inputs available.":"Nenhum par de dados válido.","No valid values in the export.":"Nenhum valor válido na exportação.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Soma de Pcs Dist Est e de peças nos inventários com ambos os valores.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Soma de funcionários planejados e reais nos inventários com ambos os valores.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Média por inventário de APH Dist Target e APH Event para pares positivos.","Mean of Pcs Acc RGIS % across events.":"Média de Pcs Acc RGIS % por inventário.","Mean of Area Ctrl RGIS % across events.":"Média de Area Ctrl RGIS % por inventário.","Sum of Saved Hours.":"Soma de horas economizadas.","Mean of Pcs Delta % across events.":"Média de Pcs Delta % por inventário.","Pcs Acc RGIS % is not in this export.":"Pcs Acc RGIS % não está na exportação.","Area Ctrl RGIS % is not in this export.":"Area Ctrl RGIS % não está na exportação.","Mean of event APH Event (event average).":"Média de APH Event por inventário.","Mean of event APH (event average).":"Média de APH por inventário.","Busiest month — inventories":"Mês com mais inventários","Busiest month — pieces":"Mês com mais peças","Busiest calendar day":"Dia mais movimentado","Most-visited customer (count)":"Cliente mais visitado","Top customer by pieces":"Cliente por peças","Inventories per active week":"Inventários por semana ativa","Largest substantial inventory":"Maior inventário substancial","Smallest substantial inventory":"Menor inventário substancial","Biggest share from #1 inventory":"Fração do maior inventário","Top five inventories":"Os cinco maiores inventários","Longest active-day streak":"Maior sequência de dias ativos","Active days this year":"Dias ativos neste ano","Most common weekday":"Dia da semana mais frequente","Most common start hour":"Horário de início mais frequente","Starts outside daytime":"Inícios fora do horário diurno","avg across active weeks":"média das semanas ativas","of all yearly pieces":"de todas as peças do ano","consecutive days with counts":"dias consecutivos com inventários","out of the calendar year":"do ano civil","One Person. One Mission.":"Uma pessoa. Uma missão.","The Never-Ending Inventory":"O inventário sem fim","The District In One Day":"O distrito em um dia","Peak RGIS":"Pico RGIS","Average pieces per active day across the whole year.":"Média de peças por dia ativo no ano."," — the single longest inventory.":" — o inventário mais longo."," — the highest single-day total (no substantial threshold).":" — o maior total diário (sem limite).","No points in this selection.":"Nenhum ponto nesta seleção.","Pieces →":"Peças →","Search customer, store or supervisor…":"Busque cliente, loja ou supervisor…","Search events":"Buscar inventários","District palette":"Paleta do distrito","Unit: ":"Unidade: ","inventories":"inventários","pieces":"peças","hours":"horas"," events that month":" inventários no mês"," pieces":" peças"," inventories":" inventários"," days":" dias"," events":" inventários"," pieces · threshold ≥ ":" peças · limite ≥ "," events (before 08:00 or at/after 18:00)":" inventários (antes de 08:00 ou a partir de 18:00)"," hours ÷ ":" horas ÷ "," person-years.":" anos-pessoa.","Event ":"Inventário ","Supervisor ":"Supervisor "," · start ":" · início ","Section error: ":"Erro na seção: "},"titles":{"final_boss":"👹 Chefe final","speedrun":"⚡ Contra o relógio","forecast_wizard":"🔮 Mago das previsões","creative_forecast":"🎲 Previsão criativa","clown_car":"👥 Equipe completa","skeleton_crew":"🦴 Equipe enxuta","night_owl":"🌙 Coruja noturna","bullseye":"🎯 Na mosca","we_meet_again":"🔁 Nos vemos de novo","main_character":"🧑‍✈️ Protagonista","heavy_lifter":"🏋️ Levantador de peso","big_day":"📅 O grande dia"},"descs":{"final_boss":"Inventário individual mais longo por horas totais.","speedrun":"Inventário substancial mais rápido em horas ({threshold}).","forecast_wizard":"Previsão mais precisa, com o menor erro relativo frente a Pcs Dist Est.","creative_forecast":"Previsão com o maior erro relativo frente a Pcs Dist Est.","clown_car":"Maior número de membros em um inventário.","skeleton_crew":"Mais peças por membro nos inventários substanciais ({threshold}).","night_owl":"Mais peças em inventários iniciados a partir das 18:00 ou antes das 06:00.","bullseye":"AAV mais próximo de 100%.","we_meet_again":"Cliente e loja com mais contagens no ano.","main_character":"Supervisor com mais inventários.","heavy_lifter":"Inventário individual com mais peças contadas.","big_day":"Dia com mais peças contadas."},"fmt":{"hero":"De {a} a {b} · {n} inventários","peak":"Mais · pico {n} peças/dia","empty":"0 de {v} inventários com AAV válido exibidos.","plot":"Exibindo {p} de {v} inventários com AAV válido (50–300%). Os dados incluem os {n}.","footer":"Distrito {d} · {y} · {n} inventários · {c} clientes · Gerado da exportação APICS. Período {a} → {b}.","assumption":"8 h/dia × 5 dias/semana × 52 semanas = 2080 h/ano","unreadable":"{n} inventários têm data ilegível e foram excluídos das estatísticas temporais.","duplicates":"{n} linhas duplicadas diferem; a primeira de cada inventário foi mantida.","years":"a","weeks":"sem.","days":"d","unit_hour":"h","person":"pessoa","employees":"funcionários","off":"desvio","start":"início","times":"vezes","threshold":"limite indisponível","district":"Distrito","title":"Retrospectiva anual do distrito","p0":"Campeão coral","p1":"Explorador oceânico","p2":"Hora dourada","p3":"Ás da aurora","p4":"Lenda esmeralda","p5":"Viajante do pôr do sol","language":"Idioma","date":"Data"}},"cs":{"text":{"✦ Palette unlocked":"✦ Paleta odemčena","Six palettes are in play. Ask your colleagues which one they unlocked!":"K dispozici je šest palet. Zeptej se kolegů, kterou odemkli!","RGIS Wrapped · District":"RGIS Wrapped · Okres","The important KPIs. And some considerably less important ones.":"Důležité ukazatele. A několik podstatně méně důležitých.","The Year at a Glance":"Rok v kostce","Four big numbers. The spreadsheet would like a moment of silence.":"Čtyři velká čísla. Tabulka žádá chvíli ticha.","The Year in Motion":"Rok v pohybu","A month-by-month pulse, then the whole year as a wall of days.":"Tempo měsíc po měsíci a pak celý rok den po dni.","Inventories":"Inventury","Pieces":"Kusy","Hours":"Hodiny","Quarter heatmap":"Čtvrtletní tepelná mapa","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Jeden řádek na čtvrtletí: každá buňka je den, barva značí spočítané kusy. Podrobnosti zobrazíte najetím.","Fewer":"Méně","More":"Více","Plan vs Reality":"Plán a skutečnost","Planned against actual.":"Porovnání plánu a skutečnosti.","District Performance Snapshot":"Přehled výkonu okresu","Five numbers that actually describe the year.":"Pět čísel, která vystihují rok.","The District Awards 🏆":"Ocenění okresu 🏆","Twelve honors. Entirely unofficial.":"Dvanáct ocenění. Zcela neoficiálních.","Did You Know? 👀":"Věděli jste? 👀","A few things the spreadsheet was quietly keeping to itself.":"Pár věcí, které si tabulka nechávala pro sebe.","Completely Unnecessary Statistics":"Zcela zbytečné statistiky","Nobody asked. We did the maths anyway.":"Nikdo nežádal. Přesto jsme to spočítali.","Explore the Year":"Prozkoumejte rok","Clear / Reset":"Vymazat / Obnovit","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Každá bublina je inventura: X = kusy, Y = AAV (1,60 → 160 %), velikost = hodiny, barva = měsíc. Hledejte nebo vyberte měsíc.","Thank you for a great year with RGIS!":"Děkujeme za skvělý rok s RGIS!","Customers":"Zákazníci","Pieces (compact)":"Kusy","Inventories Completed":"Dokončené inventury","Pieces Counted":"Spočítané kusy","Total Hours":"Celkové hodiny","Customers Served":"Obsloužení zákazníci","Planned":"Plánováno","Actual":"Skutečnost","Variance":"Odchylka","Variance %":"Odchylka %","Pieces forecast":"Odhad kusů","Team size":"Velikost týmu","APh target vs actual":"Cílové a skutečné APH","Planned (event avg)":"Plán (průměr na inventuru)","Actual (event avg)":"Skutečnost (průměr na inventuru)","Status":"Stav","Not comparable in a sound way":"Nelze spolehlivě porovnat","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"Plánované a skutečné APH nelze spolehlivě porovnat.","APh / Productivity":"APH / Produktivita","Quantity Accuracy":"Přesnost množství","Area Control":"Kontrola oblasti","Saved Hours":"Ušetřené hodiny","Quantity Variance":"Odchylka množství","pieces/hour (event avg)":"kusy/hodinu (průměr na inventuru)","total hours saved":"celkem ušetřené hodiny","mean Pcs Delta %":"průměr Pcs Delta %","The clock has entered the chat.":"Hodiny jsou v chatu.","A cameo from the stopwatch.":"Krátké vystoupení stopek.","Crystal balls are optional. Forecasts are not.":"Křišťálová koule je volitelná. Prognózy ne.","The forecast took the scenic route.":"Prognóza si vybrala malebnou cestu.","When most calendars switch to moon mode.":"Když kalendáře přejdou do měsíčního režimu.","No actual dumbbells were involved.":"Činky nebyly potřeba.","One day, one very busy spreadsheet.":"Jeden den, velmi vytížená tabulka.","Not available":"Není k dispozici","No eligible event in the export.":"V exportu není vhodná inventura.","No dated events.":"Žádné inventury s datem.","No valid paired inputs available.":"Žádné platné dvojice údajů.","No valid values in the export.":"V exportu nejsou platné hodnoty.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Součet Pcs Dist Est a kusů u inventur s oběma hodnotami.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Součet plánovaných a skutečných pracovníků u inventur s oběma hodnotami.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Průměry APH Dist Target a APH Event na inventuru pro kladné dvojice.","Mean of Pcs Acc RGIS % across events.":"Průměr Pcs Acc RGIS % na inventuru.","Mean of Area Ctrl RGIS % across events.":"Průměr Area Ctrl RGIS % na inventuru.","Sum of Saved Hours.":"Součet ušetřených hodin.","Mean of Pcs Delta % across events.":"Průměr Pcs Delta % na inventuru.","Pcs Acc RGIS % is not in this export.":"Pcs Acc RGIS % v exportu chybí.","Area Ctrl RGIS % is not in this export.":"Area Ctrl RGIS % v exportu chybí.","Mean of event APH Event (event average).":"Průměr APH Event na inventuru.","Mean of event APH (event average).":"Průměr APH na inventuru.","Busiest month — inventories":"Nejrušnější měsíc — inventury","Busiest month — pieces":"Nejrušnější měsíc — kusy","Busiest calendar day":"Nejrušnější den","Most-visited customer (count)":"Nejnavštěvovanější zákazník","Top customer by pieces":"Zákazník podle počtu kusů","Inventories per active week":"Inventury za aktivní týden","Largest substantial inventory":"Největší rozsáhlá inventura","Smallest substantial inventory":"Nejmenší rozsáhlá inventura","Biggest share from #1 inventory":"Podíl největší inventury","Top five inventories":"Pět největších inventur","Longest active-day streak":"Nejdelší série aktivních dnů","Active days this year":"Aktivní dny letos","Most common weekday":"Nejčastější den v týdnu","Most common start hour":"Nejčastější hodina začátku","Starts outside daytime":"Začátky mimo denní dobu","avg across active weeks":"průměr aktivních týdnů","of all yearly pieces":"všech kusů za rok","consecutive days with counts":"po sobě jdoucí dny s inventurami","out of the calendar year":"v kalendářním roce","One Person. One Mission.":"Jeden člověk. Jedna mise.","The Never-Ending Inventory":"Nekonečná inventura","The District In One Day":"Okres za jeden den","Peak RGIS":"Rekord RGIS","Average pieces per active day across the whole year.":"Průměr kusů za aktivní den v roce."," — the single longest inventory.":" — nejdelší inventura."," — the highest single-day total (no substantial threshold).":" — nejvyšší denní součet (bez prahu).","No points in this selection.":"V tomto výběru nejsou body.","Pieces →":"Kusy →","Search customer, store or supervisor…":"Hledejte zákazníka, prodejnu nebo vedoucího…","Search events":"Hledat inventury","District palette":"Paleta okresu","Unit: ":"Jednotka: ","inventories":"inventury","pieces":"kusy","hours":"hodiny"," events that month":" inventur v měsíci"," pieces":" kusů"," inventories":" inventur"," days":" dní"," events":" inventur"," pieces · threshold ≥ ":" kusů · práh ≥ "," events (before 08:00 or at/after 18:00)":" inventur (před 08:00 nebo od 18:00)"," hours ÷ ":" hodin ÷ "," person-years.":" člověkoroků.","Event ":"Inventura ","Supervisor ":"Vedoucí "," · start ":" · začátek ","Section error: ":"Chyba sekce: "},"titles":{"final_boss":"👹 Finální boss","speedrun":"⚡ Rychlostní rekord","forecast_wizard":"🔮 Kouzelník prognóz","creative_forecast":"🎲 Kreativní prognóza","clown_car":"👥 Plný tým","skeleton_crew":"🦴 Minimální tým","night_owl":"🌙 Noční sova","bullseye":"🎯 Přesně do černého","we_meet_again":"🔁 Zase se potkáváme","main_character":"🧑‍✈️ Hlavní postava","heavy_lifter":"🏋️ Silák","big_day":"📅 Velký den"},"descs":{"final_boss":"Nejdelší jednotlivá inventura podle celkových hodin.","speedrun":"Nejrychlejší rozsáhlá inventura v hodinách ({threshold}).","forecast_wizard":"Nejpřesnější prognóza s nejmenší relativní chybou vůči Pcs Dist Est.","creative_forecast":"Prognóza s největší relativní chybou vůči Pcs Dist Est.","clown_car":"Nejvíce členů týmu na jedné inventuře.","skeleton_crew":"Nejvíce kusů na člena u rozsáhlých inventur ({threshold}).","night_owl":"Nejvíce kusů u inventur začínajících od 18:00 nebo před 06:00.","bullseye":"AAV nejblíže 100 %.","we_meet_again":"Zákazník a prodejna s nejvíce inventurami v roce.","main_character":"Vedoucí s nejvíce inventurami.","heavy_lifter":"Jednotlivá inventura s nejvíce kusy.","big_day":"Den s nejvíce spočítanými kusy."},"fmt":{"hero":"Od {a} do {b} · {n} inventur","peak":"Více · maximum {n} kusů/den","empty":"Zobrazeno 0 z {v} inventur s platným AAV.","plot":"Zobrazeno {p} z {v} inventur s platným AAV (50–300 %). Data obsahují všech {n}.","footer":"Okres {d} · {y} · {n} inventur · {c} zákazníků · Z exportu APICS. Období {a} → {b}.","assumption":"8 h/den × 5 dnů/týden × 52 týdnů = 2080 h/rok","unreadable":"{n} inventur má nečitelný datum a není v časových statistikách.","duplicates":"{n} duplicitních řádků se liší; byl ponechán první pro každou inventuru.","years":"r","weeks":"týd.","days":"d","unit_hour":"h","person":"osoba","employees":"pracovníků","off":"odchylka","start":"začátek","times":"krát","threshold":"práh není k dispozici","district":"Okres","title":"Roční přehled okresu","p0":"Korálový šampion","p1":"Mořský objevitel","p2":"Zlatá hodina","p3":"Eso polární záře","p4":"Smaragdová legenda","p5":"Poutník západu slunce","language":"Jazyk","date":"Datum"}},"he":{"text":{"✦ Palette unlocked":"✦ לוח צבעים נפתח","Six palettes are in play. Ask your colleagues which one they unlocked!":"יש שש לוחות צבעים. שאלו את העמיתים איזה מהם הם פתחו!","RGIS Wrapped · District":"RGIS Wrapped · מחוז","The important KPIs. And some considerably less important ones.":"המדדים החשובים. וגם כמה חשובים הרבה פחות.","The Year at a Glance":"השנה במבט אחד","Four big numbers. The spreadsheet would like a moment of silence.":"ארבעה מספרים גדולים. הגיליון מבקש רגע של שקט.","The Year in Motion":"השנה בתנועה","A month-by-month pulse, then the whole year as a wall of days.":"הקצב בכל חודש, ואז השנה כולה יום אחר יום.","Inventories":"ספירות מלאי","Pieces":"פריטים","Hours":"שעות","Quarter heatmap":"מפת חום רבעונית","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"שורה לכל רבעון: כל תא הוא יום, והצבע מציין את מספר הפריטים שנספרו. עברו מעליו לפרטים.","Fewer":"פחות","More":"יותר","Plan vs Reality":"תכנון מול ביצוע","Planned against actual.":"השוואה בין התכנון לביצוע.","District Performance Snapshot":"תמונת ביצועים מחוזית","Five numbers that actually describe the year.":"חמישה מספרים שמתארים את השנה.","The District Awards 🏆":"פרסי המחוז 🏆","Twelve honors. Entirely unofficial.":"שתים עשרה אותות הוקרה. לא רשמיים בכלל.","Did You Know? 👀":"הידעתם? 👀","A few things the spreadsheet was quietly keeping to itself.":"כמה דברים שהגיליון שמר לעצמו.","Completely Unnecessary Statistics":"סטטיסטיקות מיותרות לחלוטין","Nobody asked. We did the maths anyway.":"איש לא ביקש. בכל זאת חישבנו.","Explore the Year":"גלו את השנה","Clear / Reset":"ניקוי / איפוס","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"כל בועה היא ספירת מלאי: X = פריטים, Y = AAV (1.60 ← 160%), גודל = שעות, צבע = חודש. חפשו או בחרו חודש לסינון.","Thank you for a great year with RGIS!":"תודה על שנה נהדרת עם RGIS!","Customers":"לקוחות","Pieces (compact)":"פריטים","Inventories Completed":"ספירות מלאי שהושלמו","Pieces Counted":"פריטים שנספרו","Total Hours":"סך שעות","Customers Served":"לקוחות שקיבלו שירות","Planned":"מתוכנן","Actual":"בפועל","Variance":"סטייה","Variance %":"סטייה %","Pieces forecast":"תחזית פריטים","Team size":"גודל הצוות","APh target vs actual":"יעד APH מול ביצוע","Planned (event avg)":"מתוכנן (ממוצע לספירה)","Actual (event avg)":"בפועל (ממוצע לספירה)","Status":"מצב","Not comparable in a sound way":"אין השוואה מהימנה","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"אין אפשרות להשוות באופן מהימן את ה־APH המתוכנן והפועל.","APh / Productivity":"APH / תפוקה","Quantity Accuracy":"דיוק כמויות","Area Control":"בקרת אזור","Saved Hours":"שעות שנחסכו","Quantity Variance":"סטיית כמות","pieces/hour (event avg)":"פריטים/שעה (ממוצע לספירה)","total hours saved":"סך השעות שנחסכו","mean Pcs Delta %":"ממוצע Pcs Delta %","The clock has entered the chat.":"השעון הצטרף לשיחה.","A cameo from the stopwatch.":"הופעת אורח של שעון העצר.","Crystal balls are optional. Forecasts are not.":"כדור בדולח הוא רשות. תחזיות לא.","The forecast took the scenic route.":"התחזית בחרה בדרך הנופית.","When most calendars switch to moon mode.":"כשהיומנים עוברים למצב ירח.","No actual dumbbells were involved.":"לא השתמשנו במשקולות.","One day, one very busy spreadsheet.":"יום אחד, גיליון עסוק מאוד.","Not available":"לא זמין","No eligible event in the export.":"אין ספירה מתאימה בייצוא.","No dated events.":"אין ספירות עם תאריך.","No valid paired inputs available.":"אין זוגות נתונים תקינים.","No valid values in the export.":"אין ערכים תקינים בייצוא.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"סכום Pcs Dist Est והפריטים בספירות שבהן שני הערכים קיימים.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"סכום העובדים המתוכננים והבפועל בספירות עם שני הערכים.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"ממוצע APH Dist Target ו־APH Event לספירה, עבור זוגות חיוביים.","Mean of Pcs Acc RGIS % across events.":"ממוצע Pcs Acc RGIS % לספירה.","Mean of Area Ctrl RGIS % across events.":"ממוצע Area Ctrl RGIS % לספירה.","Sum of Saved Hours.":"סך השעות שנחסכו.","Mean of Pcs Delta % across events.":"ממוצע Pcs Delta % לספירה.","Pcs Acc RGIS % is not in this export.":"Pcs Acc RGIS % אינו בייצוא.","Area Ctrl RGIS % is not in this export.":"Area Ctrl RGIS % אינו בייצוא.","Mean of event APH Event (event average).":"ממוצע APH Event לספירה.","Mean of event APH (event average).":"ממוצע APH לספירה.","Busiest month — inventories":"החודש העמוס ביותר — ספירות","Busiest month — pieces":"Legforgalmasabb hónap — darabok","Busiest calendar day":"היום העמוס ביותר","Most-visited customer (count)":"הלקוח המבוקר ביותר","Top customer by pieces":"לקוח לפי מספר פריטים","Inventories per active week":"ספירות לשבוע פעיל","Largest substantial inventory":"הספירה הגדולה המשמעותית ביותר","Smallest substantial inventory":"Legkisebb jelentős leltár","Biggest share from #1 inventory":"חלקה של הספירה הגדולה ביותר","Top five inventories":"חמש הספירות הגדולות","Longest active-day streak":"רצף הימים הפעילים הארוך ביותר","Active days this year":"ימים פעילים השנה","Most common weekday":"יום השבוע הנפוץ ביותר","Most common start hour":"שעת ההתחלה הנפוצה ביותר","Starts outside daytime":"התחלות מחוץ לשעות היום","avg across active weeks":"ממוצע בשבועות פעילים","of all yearly pieces":"מכל הפריטים השנה","consecutive days with counts":"ימים רצופים עם ספירות","out of the calendar year":"מתוך השנה הקלנדרית","One Person. One Mission.":"אדם אחד. משימה אחת.","The Never-Ending Inventory":"הספירה שלא נגמרת","The District In One Day":"המחוז ביום אחד","Peak RGIS":"שיא RGIS","Average pieces per active day across the whole year.":"ממוצע פריטים ליום פעיל בשנה."," — the single longest inventory.":" — הספירה הארוכה ביותר."," — the highest single-day total (no substantial threshold).":" — הסכום היומי הגבוה ביותר (ללא סף).","No points in this selection.":"אין נקודות בבחירה זו.","Pieces →":"פריטים ←","Search customer, store or supervisor…":"חיפוש לקוח, חנות או מפקח…","Search events":"חיפוש ספירות","District palette":"לוח צבעי המחוז","Unit: ":"יחידה: ","inventories":"ספירות","pieces":"פריטים","hours":"שעות"," events that month":" ספירות באותו חודש"," pieces":" פריטים"," inventories":" ספירות"," days":" ימים"," events":" ספירות"," pieces · threshold ≥ ":" פריטים · סף ≥ "," events (before 08:00 or at/after 18:00)":" ספירות (לפני 08:00 או מ־18:00)"," hours ÷ ":" שעות ÷ "," person-years.":" שנות אדם.","Event ":"ספירה ","Supervisor ":"מפקח "," · start ":" · התחלה ","Section error: ":"שגיאה במקטע: "},"titles":{"final_boss":"👹 הבוס הסופי","speedrun":"⚡ נגד השעון","forecast_wizard":"🔮 קוסם התחזיות","creative_forecast":"🎲 תחזית יצירתית","clown_car":"👥 צוות מלא","skeleton_crew":"🦴 צוות מצומצם","night_owl":"🌙 ינשוף לילה","bullseye":"🎯 בול במטרה","we_meet_again":"🔁 נפגשים שוב","main_character":"🧑‍✈️ הדמות הראשית","heavy_lifter":"🏋️ מרים המשקולות","big_day":"📅 היום הגדול"},"descs":{"final_boss":"הספירה הארוכה ביותר לפי סך השעות.","speedrun":"הספירה המשמעותית המהירה ביותר בשעות ({threshold}).","forecast_wizard":"התחזית המדויקת ביותר, עם השגיאה היחסית הקטנה ביותר מול Pcs Dist Est.","creative_forecast":"התחזית עם השגיאה היחסית הגדולה ביותר מול Pcs Dist Est.","clown_car":"מספר אנשי הצוות הגדול ביותר בספירה אחת.","skeleton_crew":"הכי הרבה פריטים לאיש צוות בספירות משמעותיות ({threshold}).","night_owl":"הכי הרבה פריטים בספירות שהחלו מ־18:00 או לפני 06:00.","bullseye":"AAV הקרוב ביותר ל־100%.","we_meet_again":"הלקוח והחנות שנספרו בתדירות הגבוהה ביותר השנה.","main_character":"המפקח עם הכי הרבה ספירות.","heavy_lifter":"הספירה היחידה עם הכי הרבה פריטים.","big_day":"היום עם הכי הרבה פריטים שנספרו."},"fmt":{"hero":"מ־{a} עד {b} · {n} ספירות","peak":"יותר · שיא {n} פריטים ליום","empty":"מוצגות 0 מתוך {v} ספירות עם AAV תקין.","plot":"מוצגות {p} מתוך {v} ספירות עם AAV תקין (50–300%). הנתונים כוללים את כל {n} הספירות.","footer":"מחוז {d} · {y} · {n} ספירות · {c} לקוחות · נוצר מייצוא APICS. תקופה {a} → {b}.","assumption":"8 שעות/יום × 5 ימים/שבוע × 52 שבועות = 2080 שעות/שנה","unreadable":"ל־{n} ספירות תאריך לא קריא והן הוצאו מהנתונים לפי תאריך.","duplicates":"{n} שורות כפולות שונות זו מזו; נשמרה הראשונה לכל ספירה.","years":"שנ׳","weeks":"שב׳","days":"ימ׳","unit_hour":"ש׳","person":"אדם","employees":"עובדים","off":"סטייה","start":"התחלה","times":"פעמים","threshold":"הסף אינו זמין","district":"מחוז","title":"סיכום השנה במחוז","p0":"אלוף האלמוג","p1":"חוקר האוקיינוס","p2":"שעת הזהב","p3":"אס הזוהר הצפוני","p4":"אגדת האזמרגד","p5":"נוסע השקיעה","language":"שפה","date":"תאריך"}},"hu":{"text":{"✦ Palette unlocked":"✦ Feloldott színpaletta","Six palettes are in play. Ask your colleagues which one they unlocked!":"Hat színpaletta érhető el. Kérdezd meg kollégáidat, melyiket oldották fel!","RGIS Wrapped · District":"RGIS Wrapped · Körzet","The important KPIs. And some considerably less important ones.":"A fontos mutatók. És néhány jóval kevésbé fontos.","The Year at a Glance":"Az év röviden","Four big numbers. The spreadsheet would like a moment of silence.":"Négy nagy szám. A táblázat egy pillanat csendet kér.","The Year in Motion":"Az év mozgásban","A month-by-month pulse, then the whole year as a wall of days.":"Havi ritmus, majd az egész év napról napra.","Inventories":"Leltárak","Pieces":"Darabok","Hours":"Órák","Quarter heatmap":"Negyedéves hőtérkép","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Negyedévenként egy sor, cellánként egy nap. A szín a számolt darabokat jelzi. Mutass rá a részletekért.","Fewer":"Kevesebb","More":"Több","Plan vs Reality":"Terv és tény","Planned against actual.":"A terv és a tény összehasonlítása.","District Performance Snapshot":"Körzeti teljesítménykép","Five numbers that actually describe the year.":"Öt szám, amely jellemzi az évet.","The District Awards 🏆":"Körzeti díjak 🏆","Twelve honors. Entirely unofficial.":"Tizenkét elismerés. Teljesen hivatalon kívül.","Did You Know? 👀":"Tudtad? 👀","A few things the spreadsheet was quietly keeping to itself.":"Néhány dolog, amit a táblázat magában tartott.","Completely Unnecessary Statistics":"Teljesen felesleges statisztikák","Nobody asked. We did the maths anyway.":"Senki sem kérte. Azért kiszámoltuk.","Explore the Year":"Fedezd fel az évet","Clear / Reset":"Törlés / Alaphelyzet","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Minden buborék egy leltár: X = darab, Y = AAV (1,60 → 160%), méret = óra, szín = hónap. Keress vagy válassz hónapot.","Thank you for a great year with RGIS!":"Köszönjük ezt a remek évet a RGIS-szel!","Customers":"Ügyfelek","Pieces (compact)":"Darabok","Inventories Completed":"Befejezett leltárak","Pieces Counted":"Megszámolt darabok","Total Hours":"Összes óra","Customers Served":"Kiszolgált ügyfelek","Planned":"Tervezett","Actual":"Tényleges","Variance":"Eltérés","Variance %":"Eltérés %","Pieces forecast":"Darabszám-előrejelzés","Team size":"Csapatlétszám","APh target vs actual":"APH cél és tény","Planned (event avg)":"Terv (leltárátlag)","Actual (event avg)":"Tény (leltárátlag)","Status":"Állapot","Not comparable in a sound way":"Nem hasonlítható össze megbízhatóan","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"A tervezett és tényleges APH nem hasonlítható össze megbízhatóan.","APh / Productivity":"APH / Termelékenység","Quantity Accuracy":"Mennyiségi pontosság","Area Control":"Területellenőrzés","Saved Hours":"Megtakarított órák","Quantity Variance":"Mennyiségi eltérés","pieces/hour (event avg)":"darab/óra (leltárátlag)","total hours saved":"megtakarított órák összesen","mean Pcs Delta %":"Pcs Delta % átlaga","The clock has entered the chat.":"Az óra belépett a beszélgetésbe.","A cameo from the stopwatch.":"A stopper rövid szereplése.","Crystal balls are optional. Forecasts are not.":"A kristálygömb választható. Az előrejelzés nem.","The forecast took the scenic route.":"Az előrejelzés a festői útvonalat választotta.","When most calendars switch to moon mode.":"Amikor a naptárak hold üzemmódba váltanak.","No actual dumbbells were involved.":"Nem használtunk kézisúlyzókat.","One day, one very busy spreadsheet.":"Egy nap, egy nagyon elfoglalt táblázat.","Not available":"Nem elérhető","No eligible event in the export.":"Nincs megfelelő leltár az exportban.","No dated events.":"Nincs dátummal ellátott leltár.","No valid paired inputs available.":"Nincs érvényes adatpár.","No valid values in the export.":"Nincs érvényes érték az exportban.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"A Pcs Dist Est és a darabszám összege a mindkét értékkel rendelkező leltáraknál.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"A tervezett és tényleges létszám összege a mindkét értékkel rendelkező leltáraknál.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Az APH Dist Target és APH Event leltárátlaga pozitív értékpárokra.","Mean of Pcs Acc RGIS % across events.":"Pcs Acc RGIS % leltárankénti átlaga.","Mean of Area Ctrl RGIS % across events.":"Area Ctrl RGIS % leltárankénti átlaga.","Sum of Saved Hours.":"Megtakarított órák összege.","Mean of Pcs Delta % across events.":"Pcs Delta % leltárankénti átlaga.","Pcs Acc RGIS % is not in this export.":"A Pcs Acc RGIS % nincs az exportban.","Area Ctrl RGIS % is not in this export.":"Az Area Ctrl RGIS % nincs az exportban.","Mean of event APH Event (event average).":"APH Event leltárankénti átlaga.","Mean of event APH (event average).":"APH leltárankénti átlaga.","Busiest month — inventories":"Legforgalmasabb hónap — leltárak","Busiest month — pieces":"החודש העמוס ביותר — פריטים","Busiest calendar day":"Legforgalmasabb nap","Most-visited customer (count)":"Leggyakrabban látogatott ügyfél","Top customer by pieces":"Ügyfél darabszám szerint","Inventories per active week":"Leltárak aktív hetente","Largest substantial inventory":"Legnagyobb jelentős leltár","Smallest substantial inventory":"הספירה הקטנה המשמעותית ביותר","Biggest share from #1 inventory":"Legnagyobb leltár aránya","Top five inventories":"Az öt legnagyobb leltár","Longest active-day streak":"Leghosszabb aktív napsorozat","Active days this year":"Aktív napok idén","Most common weekday":"Leggyakoribb hétköznap","Most common start hour":"Leggyakoribb kezdési óra","Starts outside daytime":"Nappali időn kívüli kezdések","avg across active weeks":"aktív hetek átlaga","of all yearly pieces":"az éves darabszámból","consecutive days with counts":"egymást követő leltározási napok","out of the calendar year":"a naptári évből","One Person. One Mission.":"Egy ember. Egy küldetés.","The Never-Ending Inventory":"A végtelen leltár","The District In One Day":"A körzet egy nap alatt","Peak RGIS":"RGIS csúcs","Average pieces per active day across the whole year.":"Átlagos darabszám aktív naponként az évben."," — the single longest inventory.":" — a leghosszabb leltár."," — the highest single-day total (no substantial threshold).":" — a legnagyobb napi összeg (küszöb nélkül).","No points in this selection.":"Nincs pont ebben a kiválasztásban.","Pieces →":"Darab →","Search customer, store or supervisor…":"Ügyfél, üzlet vagy felügyelő keresése…","Search events":"Leltárak keresése","District palette":"Körzeti színpaletta","Unit: ":"Egység: ","inventories":"leltárak","pieces":"darab","hours":"órák"," events that month":" leltár abban a hónapban"," pieces":" darab"," inventories":" leltár"," days":" nap"," events":" leltár"," pieces · threshold ≥ ":" darab · küszöb ≥ "," events (before 08:00 or at/after 18:00)":" leltár (08:00 előtt vagy 18:00 után)"," hours ÷ ":" óra ÷ "," person-years.":" emberév.","Event ":"Leltár ","Supervisor ":"Felügyelő "," · start ":" · kezdet ","Section error: ":"Szakaszhiba: "},"titles":{"final_boss":"👹 Végső főnök","speedrun":"⚡ Villámfutam","forecast_wizard":"🔮 Előrejelző varázsló","creative_forecast":"🎲 Kreatív előrejelzés","clown_car":"👥 Teljes csapat","skeleton_crew":"🦴 Minimálcsapat","night_owl":"🌙 Éjjeli bagoly","bullseye":"🎯 Telitalálat","we_meet_again":"🔁 Újra találkozunk","main_character":"🧑‍✈️ Főszereplő","heavy_lifter":"🏋️ Erőemelő","big_day":"📅 A nagy nap"},"descs":{"final_boss":"A leghosszabb egyedi leltár az összes óra alapján.","speedrun":"Leggyorsabb jelentős leltár órában ({threshold}).","forecast_wizard":"Legpontosabb előrejelzés, a legkisebb relatív hibával a Pcs Dist Est értékéhez képest.","creative_forecast":"A legnagyobb relatív hibájú előrejelzés a Pcs Dist Est értékéhez képest.","clown_car":"A legtöbb csapattag egy leltáron.","skeleton_crew":"Legtöbb darab csapattagonként a jelentős leltáraknál ({threshold}).","night_owl":"Legtöbb darab a 18:00 után vagy 06:00 előtt kezdett leltáraknál.","bullseye":"A 100%-hoz legközelebbi AAV.","we_meet_again":"Az év leggyakrabban leltározott ügyfele és üzlete.","main_character":"A legtöbb leltárral rendelkező felügyelő.","heavy_lifter":"A legtöbb darabot tartalmazó egyedi leltár.","big_day":"A legtöbb megszámolt darabot hozó nap."},"fmt":{"hero":"{a} és {b} között · {n} leltár","peak":"Több · csúcs {n} darab/nap","empty":"0 / {v} érvényes AAV értékű leltár látható.","plot":"{p} / {v} érvényes AAV értékű leltár látható (50–300%). Az adatok mind a {n} leltárt tartalmazzák.","footer":"Körzet {d} · {y} · {n} leltár · {c} ügyfél · APICS exportból. Időszak {a} → {b}.","assumption":"8 óra/nap × 5 nap/hét × 52 hét = 2080 óra/év","unreadable":"{n} leltár dátuma olvashatatlan, ezért kimarad az időalapú adatokból.","duplicates":"{n} ismétlődő sor eltér; leltáranként az első maradt meg.","years":"év","weeks":"hét","days":"nap","unit_hour":"ó","person":"fő","employees":"munkatárs","off":"eltérés","start":"kezdet","times":"alkalom","threshold":"küszöb nem elérhető","district":"Körzet","title":"A körzet éves áttekintése","p0":"Korallbajnok","p1":"Óceánfelfedező","p2":"Aranyóra","p3":"Sarki fény ász","p4":"Smaragdlegenda","p5":"Naplemente utazó","language":"Nyelv","date":"Dátum"}},"ru":{"text":{"✦ Palette unlocked":"✦ Палитра открыта","Six palettes are in play. Ask your colleagues which one they unlocked!":"Доступны шесть палитр. Спросите коллег, какую они открыли!","RGIS Wrapped · District":"RGIS Wrapped · Округ","The important KPIs. And some considerably less important ones.":"Важные показатели. И ещё несколько заметно менее важных.","The Year at a Glance":"Год вкратце","Four big numbers. The spreadsheet would like a moment of silence.":"Четыре больших числа. Таблица просит минутку тишины.","The Year in Motion":"Год в движении","A month-by-month pulse, then the whole year as a wall of days.":"Ритм по месяцам, затем весь год день за днём.","Inventories":"Инвентаризации","Pieces":"Единицы","Hours":"Часы","Quarter heatmap":"Тепловая карта по кварталам","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Одна строка на квартал: каждая ячейка — день, цвет показывает число единиц. Наведите курсор для деталей.","Fewer":"Меньше","More":"Больше","Plan vs Reality":"План и факт","Planned against actual.":"Сравнение плана и факта.","District Performance Snapshot":"Обзор результатов округа","Five numbers that actually describe the year.":"Пять чисел, которые описывают год.","The District Awards 🏆":"Награды округа 🏆","Twelve honors. Entirely unofficial.":"Двенадцать наград. Совершенно неофициальных.","Did You Know? 👀":"Знаете ли вы? 👀","A few things the spreadsheet was quietly keeping to itself.":"Кое-что, о чём таблица молчала.","Completely Unnecessary Statistics":"Совершенно ненужная статистика","Nobody asked. We did the maths anyway.":"Никто не просил. Мы всё равно посчитали.","Explore the Year":"Исследуйте год","Clear / Reset":"Очистить / Сбросить","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Каждый пузырёк — инвентаризация: X = единицы, Y = AAV (1,60 → 160%), размер = часы, цвет = месяц. Ищите или выберите месяц.","Thank you for a great year with RGIS!":"Спасибо за прекрасный год с RGIS!","Customers":"Клиенты","Pieces (compact)":"Единицы","Inventories Completed":"Завершённые инвентаризации","Pieces Counted":"Посчитанные единицы","Total Hours":"Всего часов","Customers Served":"Обслуженные клиенты","Planned":"План","Actual":"Факт","Variance":"Отклонение","Variance %":"Отклонение %","Pieces forecast":"Прогноз единиц","Team size":"Размер команды","APh target vs actual":"Целевой и фактический APH","Planned (event avg)":"План (среднее по инвентаризациям)","Actual (event avg)":"Факт (среднее по инвентаризациям)","Status":"Статус","Not comparable in a sound way":"Нельзя надёжно сравнить","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"Плановый и фактический APH нельзя надёжно сравнить.","APh / Productivity":"APH / Производительность","Quantity Accuracy":"Точность количества","Area Control":"Контроль зоны","Saved Hours":"Сэкономленные часы","Quantity Variance":"Отклонение количества","pieces/hour (event avg)":"единиц/час (среднее по инвентаризациям)","total hours saved":"всего сэкономленных часов","mean Pcs Delta %":"среднее Pcs Delta %","The clock has entered the chat.":"Часы присоединились к чату.","A cameo from the stopwatch.":"Короткое появление секундомера.","Crystal balls are optional. Forecasts are not.":"Хрустальный шар необязателен. Прогнозы — обязательны.","The forecast took the scenic route.":"Прогноз выбрал живописный маршрут.","When most calendars switch to moon mode.":"Когда календари переходят в лунный режим.","No actual dumbbells were involved.":"Гантели не использовались.","One day, one very busy spreadsheet.":"Один день, очень занятая таблица.","Not available":"Нет данных","No eligible event in the export.":"В выгрузке нет подходящих инвентаризаций.","No dated events.":"Нет инвентаризаций с датой.","No valid paired inputs available.":"Нет допустимых пар данных.","No valid values in the export.":"В выгрузке нет допустимых значений.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Суммы Pcs Dist Est и единиц для инвентаризаций с обоими значениями.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Суммы планового и фактического числа сотрудников для инвентаризаций с обоими значениями.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Средние APH Dist Target и APH Event по инвентаризациям с положительными парами.","Mean of Pcs Acc RGIS % across events.":"Среднее Pcs Acc RGIS % по инвентаризациям.","Mean of Area Ctrl RGIS % across events.":"Среднее Area Ctrl RGIS % по инвентаризациям.","Sum of Saved Hours.":"Сумма сэкономленных часов.","Mean of Pcs Delta % across events.":"Среднее Pcs Delta % по инвентаризациям.","Pcs Acc RGIS % is not in this export.":"В выгрузке нет Pcs Acc RGIS %.","Area Ctrl RGIS % is not in this export.":"В выгрузке нет Area Ctrl RGIS %.","Mean of event APH Event (event average).":"Среднее APH Event по инвентаризациям.","Mean of event APH (event average).":"Среднее APH по инвентаризациям.","Busiest month — inventories":"Самый загруженный месяц — инвентаризации","Busiest month — pieces":"Самый загруженный месяц — единицы","Busiest calendar day":"Самый загруженный день","Most-visited customer (count)":"Самый посещаемый клиент","Top customer by pieces":"Клиент по числу единиц","Inventories per active week":"Инвентаризации за активную неделю","Largest substantial inventory":"Крупнейшая значительная инвентаризация","Smallest substantial inventory":"Наименьшая значительная инвентаризация","Biggest share from #1 inventory":"Доля крупнейшей инвентаризации","Top five inventories":"Пять крупнейших инвентаризаций","Longest active-day streak":"Самая длинная серия активных дней","Active days this year":"Активные дни в этом году","Most common weekday":"Самый частый день недели","Most common start hour":"Самый частый час начала","Starts outside daytime":"Начала вне дневного времени","avg across active weeks":"среднее за активные недели","of all yearly pieces":"всех единиц за год","consecutive days with counts":"дней подряд с инвентаризациями","out of the calendar year":"за календарный год","One Person. One Mission.":"Один человек. Одна миссия.","The Never-Ending Inventory":"Бесконечная инвентаризация","The District In One Day":"Округ за один день","Peak RGIS":"Пик RGIS","Average pieces per active day across the whole year.":"Среднее число единиц за активный день года."," — the single longest inventory.":" — самая долгая инвентаризация."," — the highest single-day total (no substantial threshold).":" — максимальная дневная сумма (без порога).","No points in this selection.":"В выборке нет точек.","Pieces →":"Единицы →","Search customer, store or supervisor…":"Поиск клиента, магазина или руководителя…","Search events":"Поиск инвентаризаций","District palette":"Палитра округа","Unit: ":"Единица: ","inventories":"инвентаризации","pieces":"единицы","hours":"часы"," events that month":" инвентаризаций за месяц"," pieces":" единиц"," inventories":" инвентаризаций"," days":" дней"," events":" инвентаризаций"," pieces · threshold ≥ ":" единиц · порог ≥ "," events (before 08:00 or at/after 18:00)":" инвентаризаций (до 08:00 или с 18:00)"," hours ÷ ":" часов ÷ "," person-years.":" человеко-лет.","Event ":"Инвентаризация ","Supervisor ":"Руководитель "," · start ":" · начало ","Section error: ":"Ошибка раздела: "},"titles":{"final_boss":"👹 Финальный босс","speedrun":"⚡ На скорость","forecast_wizard":"🔮 Волшебник прогнозов","creative_forecast":"🎲 Творческий прогноз","clown_car":"👥 Полная команда","skeleton_crew":"🦴 Минимальный состав","night_owl":"🌙 Ночная сова","bullseye":"🎯 В яблочко","we_meet_again":"🔁 Снова встречаемся","main_character":"🧑‍✈️ Главный герой","heavy_lifter":"🏋️ Тяжеловес","big_day":"📅 Большой день"},"descs":{"final_boss":"Самая долгая отдельная инвентаризация по часам.","speedrun":"Самая быстрая значительная инвентаризация в часах ({threshold}).","forecast_wizard":"Самый точный прогноз с наименьшей относительной ошибкой к Pcs Dist Est.","creative_forecast":"Прогноз с наибольшей относительной ошибкой к Pcs Dist Est.","clown_car":"Больше всего сотрудников на одной инвентаризации.","skeleton_crew":"Больше всего единиц на сотрудника среди значительных инвентаризаций ({threshold}).","night_owl":"Больше всего единиц в инвентаризациях с началом с 18:00 или до 06:00.","bullseye":"AAV ближе всего к 100%.","we_meet_again":"Клиент и магазин с наибольшим числом инвентаризаций за год.","main_character":"Руководитель с наибольшим числом инвентаризаций.","heavy_lifter":"Отдельная инвентаризация с наибольшим числом единиц.","big_day":"День с наибольшим числом единиц."},"fmt":{"hero":"С {a} по {b} · {n} инвентаризаций","peak":"Больше · пик {n} единиц/день","empty":"Показано 0 из {v} инвентаризаций с допустимым AAV.","plot":"Показано {p} из {v} инвентаризаций с допустимым AAV (50–300%). В данных все {n}.","footer":"Округ {d} · {y} · {n} инвентаризаций · {c} клиентов · Из выгрузки APICS. Период {a} → {b}.","assumption":"8 ч/день × 5 дней/неделю × 52 недели = 2080 ч/год","unreadable":"У {n} инвентаризаций дата не читается, они исключены из временной статистики.","duplicates":"{n} повторяющихся строк различаются; сохранена первая для каждой инвентаризации.","years":"г","weeks":"н","days":"д","unit_hour":"ч","person":"чел.","employees":"сотрудников","off":"отклонение","start":"начало","times":"раз","threshold":"порог недоступен","district":"Округ","title":"Итоги года округа","p0":"Коралловый чемпион","p1":"Исследователь океана","p2":"Золотой час","p3":"Ас сияния","p4":"Изумрудная легенда","p5":"Путник заката","language":"Язык","date":"Дата"}},"fr":{"text":{"✦ Palette unlocked":"✦ Palette débloquée","Six palettes are in play. Ask your colleagues which one they unlocked!":"Six palettes sont disponibles. Demandez à vos collègues laquelle ils ont débloquée !","RGIS Wrapped · District":"RGIS Wrapped · District","The important KPIs. And some considerably less important ones.":"Les indicateurs importants. Et quelques autres nettement moins indispensables.","The Year at a Glance":"L’année en un coup d’œil","Four big numbers. The spreadsheet would like a moment of silence.":"Quatre grands chiffres. Le tableur demande une minute de silence.","The Year in Motion":"L’année en mouvement","A month-by-month pulse, then the whole year as a wall of days.":"Le rythme mois par mois, puis l’année entière en une mosaïque de jours.","Inventories":"Inventaires","Pieces":"Pièces","Hours":"Heures","Quarter heatmap":"Carte d’activité trimestrielle","One row per quarter — each cell is a single calendar day, colored by pieces counted that day. Hover for detail.":"Une ligne par trimestre. Chaque case représente un jour, coloré selon le nombre de pièces comptées. Survolez-la pour voir le détail.","Fewer":"Moins","More":"Plus","Plan vs Reality":"Prévisions et réalisé","Planned against actual.":"Comparaison entre les prévisions et le réalisé.","District Performance Snapshot":"Aperçu des performances du district","Five numbers that actually describe the year.":"Cinq chiffres pour résumer l’année.","The District Awards 🏆":"Les trophées du district 🏆","Twelve honors. Entirely unofficial.":"Douze distinctions. Totalement officieuses.","Did You Know? 👀":"Le saviez-vous ? 👀","A few things the spreadsheet was quietly keeping to itself.":"Quelques chiffres que le tableur gardait pour lui.","Completely Unnecessary Statistics":"Statistiques parfaitement superflues","Nobody asked. We did the maths anyway.":"Personne ne l’a demandé. On a quand même fait les calculs.","Explore the Year":"Explorer l’année","Clear / Reset":"Effacer / Réinitialiser","Every inventory as a bubble: X = pieces, Y = AAV (1.60 → 160%), size = hours, color = month. Search to spotlight, click a month to filter.":"Chaque bulle représente un inventaire : X = pièces, Y = AAV (1,60 → 160 %), taille = heures, couleur = mois. Recherchez un élément ou cliquez sur un mois pour filtrer.","Thank you for a great year with RGIS!":"Merci pour cette belle année avec RGIS !","Customers":"Clients","Pieces (compact)":"Pièces","Inventories Completed":"Inventaires terminés","Pieces Counted":"Pièces comptées","Total Hours":"Heures totales","Customers Served":"Clients servis","Planned":"Prévu","Actual":"Réalisé","Variance":"Écart","Variance %":"Écart %","Pieces forecast":"Prévision de pièces","Team size":"Taille de l’équipe","APh target vs actual":"APH cible et réalisé","Planned (event avg)":"Prévu (moyenne par inventaire)","Actual (event avg)":"Réalisé (moyenne par inventaire)","Status":"Statut","Not comparable in a sound way":"Comparaison non fiable","Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.":"Les données ne permettent pas une comparaison fiable de l’APH prévu et réalisé.","APh / Productivity":"APH / Productivité","Quantity Accuracy":"Précision des quantités","Area Control":"Contrôle de zone","Saved Hours":"Heures économisées","Quantity Variance":"Écart de quantité","pieces/hour (event avg)":"pièces/heure (moyenne par inventaire)","total hours saved":"total des heures économisées","mean Pcs Delta %":"moyenne Pcs Delta %","The clock has entered the chat.":"L’horloge est entrée dans la conversation.","A cameo from the stopwatch.":"Le chronomètre fait une petite apparition.","Crystal balls are optional. Forecasts are not.":"La boule de cristal est facultative. Les prévisions, non.","The forecast took the scenic route.":"La prévision a pris le chemin des écoliers.","When most calendars switch to moon mode.":"Quand les calendriers passent en mode lune.","No actual dumbbells were involved.":"Aucun haltère n’a été utilisé.","One day, one very busy spreadsheet.":"Une journée, un tableur bien occupé.","Not available":"Indisponible","No eligible event in the export.":"Aucun inventaire admissible dans l’export.","No dated events.":"Aucun inventaire daté.","No valid paired inputs available.":"Aucune paire de données valide disponible.","No valid values in the export.":"Aucune valeur valide dans l’export.","Sum of Pcs Dist Est vs sum of Pieces, on events that have both.":"Somme de Pcs Dist Est et somme des pièces, sur les inventaires disposant des deux valeurs.","Sum of Scheduled Employees vs sum of Total TS Employees, on events that have both.":"Somme des effectifs planifiés et des effectifs réels, sur les inventaires disposant des deux valeurs.","Event average of APH Dist Target vs event average of APH Event, on events with both above 0.":"Moyennes par inventaire de l’APH cible et de l’APH réalisé, pour les paires strictement positives.","Mean of Pcs Acc RGIS % across events.":"Moyenne de Pcs Acc RGIS % par inventaire.","Mean of Area Ctrl RGIS % across events.":"Moyenne de Area Ctrl RGIS % par inventaire.","Sum of Saved Hours.":"Somme des heures économisées.","Mean of Pcs Delta % across events.":"Moyenne de Pcs Delta % par inventaire.","Pcs Acc RGIS % is not in this export.":"Pcs Acc RGIS % absent de cet export.","Area Ctrl RGIS % is not in this export.":"Area Ctrl RGIS % absent de cet export.","Mean of event APH Event (event average).":"Moyenne de APH Event par inventaire.","Mean of event APH (event average).":"Moyenne de APH par inventaire.","Busiest month — inventories":"Mois le plus chargé — inventaires","Busiest month — pieces":"Mois le plus chargé — pièces","Busiest calendar day":"Jour le plus chargé","Most-visited customer (count)":"Client le plus visité (nombre)","Top customer by pieces":"Client en tête par pièces","Inventories per active week":"Inventaires par semaine active","Largest substantial inventory":"Plus grand inventaire substantiel","Smallest substantial inventory":"Plus petit inventaire substantiel","Biggest share from #1 inventory":"Part du plus grand inventaire","Top five inventories":"Les cinq plus grands inventaires","Longest active-day streak":"Plus longue série de jours actifs","Active days this year":"Jours actifs cette année","Most common weekday":"Jour de semaine le plus fréquent","Most common start hour":"Heure de début la plus fréquente","Starts outside daytime":"Débuts hors plage de journée","avg across active weeks":"moyenne des semaines actives","of all yearly pieces":"de toutes les pièces de l’année","consecutive days with counts":"jours consécutifs avec inventaire","out of the calendar year":"sur l’année civile","One Person. One Mission.":"Une personne. Une mission.","The Never-Ending Inventory":"L’inventaire sans fin","The District In One Day":"Le district en une journée","Peak RGIS":"Pic RGIS","Average pieces per active day across the whole year.":"Moyenne des pièces par jour actif sur l’année."," — the single longest inventory.":" — l’inventaire le plus long."," — the highest single-day total (no substantial threshold).":" — le total journalier le plus élevé (sans seuil).","No points in this selection.":"Aucun point dans cette sélection.","Pieces →":"Pièces →","Search customer, store or supervisor…":"Rechercher un client, un magasin ou un superviseur…","Search events":"Rechercher des inventaires","District palette":"Palette du district","Unit: ":"Unité : ","inventories":"inventaires","pieces":"pièces","hours":"heures"," events that month":" inventaires ce mois-là"," pieces":" pièces"," inventories":" inventaires"," days":" jours"," events":" inventaires"," pieces · threshold ≥ ":" pièces · seuil ≥ "," events (before 08:00 or at/after 18:00)":" inventaires (avant 08:00 ou dès 18:00)"," hours ÷ ":" heures ÷ "," person-years.":" années-personnes.","Event ":"Inventaire ","Supervisor ":"Superviseur "," · start ":" · début ","Section error: ":"Erreur de section : "},"titles":{"final_boss":"👹 Boss final","speedrun":"⚡ Chrono express","forecast_wizard":"🔮 Magicien des prévisions","creative_forecast":"🎲 Prévisions créatives","clown_car":"👥 Équipe au complet","skeleton_crew":"🦴 Petite équipe","night_owl":"🌙 Oiseau de nuit","bullseye":"🎯 En plein dans le mille","we_meet_again":"🔁 On se retrouve","main_character":"🧑‍✈️ Personnage principal","heavy_lifter":"🏋️ Gros bras","big_day":"📅 Le grand jour"},"descs":{"final_boss":"Inventaire le plus long en heures totales.","speedrun":"Inventaire substantiel le plus court en heures ({threshold}).","forecast_wizard":"Prévision la plus précise, selon le plus faible écart relatif à Pcs Dist Est.","creative_forecast":"Prévision avec le plus grand écart relatif à Pcs Dist Est.","clown_car":"Plus grand nombre de membres d’équipe sur un inventaire.","skeleton_crew":"Le plus de pièces par équipier parmi les inventaires substantiels ({threshold}).","night_owl":"Le plus de pièces parmi les inventaires démarrant dès 18:00 ou avant 06:00.","bullseye":"AAV le plus proche de 100 %.","we_meet_again":"Client et magasin comptés le plus souvent cette année.","main_character":"Superviseur avec le plus d’inventaires.","heavy_lifter":"Inventaire avec le plus de pièces comptées.","big_day":"Jour avec le plus de pièces comptées."},"fmt":{"hero":"Du {a} au {b} · {n} inventaires","peak":"Plus · pic {n} pièces/jour","empty":"0 inventaire avec AAV valide affiché sur {v}.","plot":"{p} sur {v} inventaires avec AAV valide affichés (50–300 %). Les données contiennent les {n} inventaires.","footer":"District {d} · {y} · {n} inventaires · {c} clients · Généré depuis APICS. Période {a} → {b}.","assumption":"8 h/jour × 5 jours/semaine × 52 semaines = 2 080 h/an","unreadable":"{n} inventaires ont une date illisible et sont exclus des statistiques temporelles.","duplicates":"{n} lignes en double diffèrent ; la première ligne de chaque inventaire a été conservée.","years":"a","weeks":"sem.","days":"j","unit_hour":"h","person":"personne","employees":"équipiers","off":"d’écart","start":"début","times":"fois","threshold":"seuil indisponible","district":"District","title":"Bilan annuel du district","p0":"Champion corail","p1":"Explorateur des océans","p2":"Heure dorée","p3":"As de l’aurore","p4":"Légende émeraude","p5":"Voyageur du coucher de soleil","language":"Langue","date":"Date"}},"en":{"text":{},"titles":{},"descs":{},"fmt":{"hero":"From {a} to {b} · {n} inventories","peak":"More · peak {n} pieces/day","empty":"0 of {v} valid-AAV events plotted.","plot":"Plotting {p} of {v} valid-AAV events (50–300%). All {n} inventories are in the data.","footer":"District {d} · {y} · {n} inventories · {c} customers · Generated from APICS export. Data range {a} → {b}.","assumption":"8 h/day × 5 days/week × 52 weeks = 2,080 h/year","unreadable":"{n} events have an unreadable date and are left out of date-based figures.","duplicates":"{n} duplicate event rows differ; the first row of each was kept.","years":"y","weeks":"w","days":"d","unit_hour":"h","person":"person","employees":"employees","off":"off","start":"start","times":"times","threshold":"threshold unavailable","district":"District","title":"District Year in Review","p0":"Coral Champion","p1":"Ocean Explorer","p2":"Golden Hour","p3":"Aurora Ace","p4":"Emerald Legend","p5":"Sunset Voyager","language":"Language","date":"Date"}}};
+  const languageSelect=document.getElementById('yir-language');
+  const supported=Object.keys(L10N);
+  const normalizeLang=s=>{
+    const v=String(s||'').toLowerCase();
+    if(v.startsWith('pt')) return 'pt-BR';
+    const base=v.split('-')[0];
+    return supported.includes(base)?base:null;
+  };
+  const match=/(?:^#|&)yir-lang=([A-Za-z-]+)(?:&|$)/.exec(window.location.hash);
+  const reportLang=(match && normalizeLang(match[1])) || normalizeLang(navigator.language) || 'en';
+  const locale=reportLang==='en'?'en-US':reportLang==='fr'?'fr-FR':reportLang;
+  document.documentElement.lang=reportLang;
+  document.documentElement.dir=reportLang==='he'?'rtl':'ltr';
+  if(languageSelect){
+    languageSelect.value=reportLang;
+    languageSelect.addEventListener('change',function(){
+      const next=normalizeLang(this.value) || 'en';
+      window.location.hash='yir-lang='+next;
+      window.location.reload();
+    });
+  }
+  const L=L10N[reportLang];
+  document.getElementById('language-label').textContent='🌐 '+L.fmt.language;
+  if(languageSelect) languageSelect.setAttribute('aria-label',L.fmt.language);
+  function tr(s){ return Object.prototype.hasOwnProperty.call(L.text,s)?L.text[s]:s; }
+  function fmtText(k,vars){
+    return L.fmt[k].replace(/\{(\w+)\}/g,(_,name)=>String(vars[name]??''));
+  }
+  const enMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const enDays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  function displayDate(s){
+    if(typeof s!=='string') return s;
+    let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if(!m){
+      const x=/^([A-Za-z]+) (\d{1,2}), (\d{4})$/.exec(s);
+      if(x && enMonths.includes(x[1])) m=[null,x[3],String(enMonths.indexOf(x[1])+1),x[2]];
+    }
+    if(!m) return s;
+    const date=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+    return new Intl.DateTimeFormat(locale,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(date);
+  }
+  function displayMonth(s){
+    const i=enMonths.indexOf(s);
+    return i<0?s:new Intl.DateTimeFormat(locale,{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2020,i,1)));
+  }
+  function displayDay(s){
+    const i=enDays.indexOf(s);
+    return i<0?s:new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2020,5,1+i)));
+  }
+  function noteText(s){
+    if(typeof s!=='string') return s;
+    if(tr(s)!==s) return tr(s);
+    return s.replace(/(\d+) events have an unreadable date and are left out of date-based figures\./g,
+      (_,n)=>fmtText('unreadable',{n})).replace(/(\d+) duplicate event rows differ; the first row of each was kept\./g,
+      (_,n)=>fmtText('duplicates',{n}));
+  }
+  function awardDescription(k,original){
+    if(reportLang==='en' || !L.descs[k]) return original;
+    const threshold=DATA.metadata.sub_thr==null?L.fmt.threshold:'≥ '+fmtInt(DATA.metadata.sub_thr)+' '+tr('pieces');
+    return L.descs[k].replace('{threshold}',threshold);
+  }
+  function awardValue(s){
+    if(typeof s!=='string' || reportLang==='en') return s;
+    if(tr(s)!==s) return tr(s);
+    const units={pieces:tr('pieces'),hrs:L.fmt.unit_hour,employees:L.fmt.employees,person:L.fmt.person,
+      start:L.fmt.start,Actual:tr('Actual'),Est:tr('Planned'),off:L.fmt.off,times:L.fmt.times,events:tr('inventories')};
+    return s.replace(/\b(pieces|hrs|employees|person|start|Actual|Est|off|times|events)\b/g,x=>units[x]);
+  }
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=tr(el.textContent.trim()); });
+  document.title=L.fmt.title+' · RGIS';
+  const search=document.getElementById('scr-search');
+  search.placeholder=tr('Search customer, store or supervisor…');
+  search.setAttribute('aria-label',tr('Search events'));
+  document.getElementById('palette-unlock').setAttribute('aria-label',tr('District palette'));
+
+  // Stable district theme. No randomness or changes to report data.
+  const digits=String(DATA.metadata.district == null ? '' : DATA.metadata.district).match(/\d/g) || [];
+  const themeIndex=digits.reduce((sum,d)=>sum+Number(d),0)%6;
+  document.documentElement.dataset.yirTheme=String(themeIndex);
+  const PALETTE_NAMES=['Coral Champion','Ocean Explorer','Golden Hour','Aurora Ace','Emerald Legend','Sunset Voyager'];
+  document.getElementById('palette-name').textContent=L.fmt['p'+themeIndex]||PALETTE_NAMES[themeIndex];
+  document.getElementById('palette-count').textContent=(themeIndex+1)+' / '+PALETTE_NAMES.length;
+  document.getElementById('palette-unlock').hidden=false;
+  const themeStyle=getComputedStyle(document.documentElement);
+  const themeAccent=themeStyle.getPropertyValue('--accent-rgb').trim() || '255,77,94';
+  const themeMuted=themeStyle.getPropertyValue('--muted').trim() || '#9fb0d8';
+
+  const monthNames=(width)=>Array.from({length:12},(_,i)=>new Intl.DateTimeFormat(locale,{month:width,timeZone:'UTC'}).format(new Date(Date.UTC(2020,i,1))));
+  const MSHORT=monthNames('short'), MFULL=monthNames('long');
+  const MONTH_BASE=['#60a5fa','#818cf8','#a78bfa','#c084fc','#e879f9','#f472b6','#fb7185','#fb923c','#facc15','#a3e635','#34d399','#2dd4bf'];
+  const monthOffset=themeIndex*2;
+  const MONTH_COLORS=MONTH_BASE.slice(monthOffset).concat(MONTH_BASE.slice(0,monthOffset));
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s){ if(s==null) return ''; return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function fmtInt(n){ return n==null || !Number.isFinite(Number(n)) ? '—' : Math.round(n).toLocaleString(locale); }
+  function fmtExact(n){ return n==null || !Number.isFinite(Number(n)) ? '—' : Number(n).toLocaleString(locale,{maximumFractionDigits:3}); }
+  function label(v){ return v==null || v==='' ? '—' : String(v); }
+  function dec(n,d){ return Number(n).toLocaleString(locale,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function compact(n){
+    if(n==null||isNaN(n)) return '—';
+    const a=Math.abs(n);
+    if(a>=1e9) return (n/1e9).toFixed(a>=1e10?0:1)+'B';
+    if(a>=1e6) return (n/1e6).toFixed(a>=1e7?0:1)+'M';
+    if(a>=1e3) return (n/1e3).toFixed(a>=1e4?0:1)+'K';
+    return Math.round(n).toString();
+  }
+  function pct(x,d){ if(x==null||isNaN(x)) return '—'; return (x*100).toLocaleString(locale,{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})+(reportLang==='fr'?' %':'%'); }
+  function section(id,fn){
+    const sec=document.getElementById(id); if(!sec) return;
+    try{ fn(); }catch(e){ sec.insertAdjacentHTML('beforeend','<div class="err">'+esc(tr('Section error: '))+' '+esc(String(e.message||e))+'</div>'); }
+  }
+
+  // ---------- HERO ----------
+  (function hero(){
+    const m=DATA.metadata;
+    document.getElementById('hero-district').textContent = m.district;
+    document.getElementById('hero-title').textContent = L.fmt.district+' '+m.district+' · '+m.year;
+    document.getElementById('hero-cov').textContent = fmtText('hero',{a:label(displayDate(m.date_min)),b:label(displayDate(m.date_max)),n:fmtInt(m.events)});
+    const b=document.getElementById('hero-badges');
+    const items=[['Customers',DATA.kpi.customers],['Pieces (compact)',compact(DATA.kpi.pieces)],['Hours',compact(DATA.kpi.hours)]];
+    b.innerHTML='';
+    items.forEach(it=>{ const c=document.createElement('div'); c.className='chip'; c.innerHTML='<span>'+esc(tr(it[0]))+'</span> <b>'+esc(String(it[1]))+'</b>'; b.appendChild(c); });
+  })();
+
+  // ---------- KPI ----------
+  section('s-kpi', function(){
+    const g=document.getElementById('kpi-grid'); const k=DATA.kpi;
+    const cards=[
+      {l:'Inventories Completed',v:compact(k.inventories),x:fmtInt(k.inventories),i:'📦'},
+      {l:'Pieces Counted',v:compact(k.pieces),x:fmtExact(k.pieces),i:'🔢'},
+      {l:'Total Hours',v:compact(k.hours),x:fmtExact(k.hours),i:'⏱️'},
+      {l:'Customers Served',v:compact(k.customers),x:fmtInt(k.customers),i:'🤝'}
+    ];
+    g.innerHTML='';
+    cards.forEach(c=>{
+      const d=document.createElement('div'); d.className='kpi reveal';
+      d.innerHTML='<span class="k-ico">'+c.i+'</span><div class="k-label">'+esc(tr(c.l))+'</div>'+
+        '<div class="k-main">'+esc(c.v)+'</div><div class="k-exact">'+esc(c.x)+'</div>';
+      g.appendChild(d);
+    });
+  });
+
+  // ---------- MONTH BARS ----------
+  let barMetric='inv';
+  function drawBars(){
+    const g=document.getElementById('bars'); const unitEl=document.getElementById('bar-unit');
+    const months=Object.keys(DATA.monthly);
+    const data=months.map(k=>DATA.monthly[k][barMetric]);
+    const max=Math.max(1,...data);
+    const labels={inv:tr('inventories'),pieces:tr('pieces'),hours:tr('hours')};
+    g.innerHTML='';
+    months.forEach((mk,idx)=>{
+      const val=DATA.monthly[mk][barMetric];
+      const col=document.createElement('div'); col.className='bar-col';
+      const h=Math.max(2,(val/max)*190);
+      const bar=document.createElement('div'); bar.className='bar'; bar.style.height=h+'px';
+      const valEl=document.createElement('div'); valEl.className='bar-val'; valEl.textContent=compact(val);
+      const lab=document.createElement('div'); lab.className='bar-lab'; lab.textContent=MSHORT[idx];
+      col.appendChild(valEl); col.appendChild(bar); col.appendChild(lab);
+      col.title=MFULL[idx]+' — '+fmtInt(val)+' '+labels[barMetric];
+      g.appendChild(col);
+    });
+    unitEl.textContent=tr('Unit: ')+labels[barMetric];
+  }
+  section('s-motion', function(){
+    document.getElementById('bar-ctrls').addEventListener('click',function(e){
+      const b=e.target.closest('.btn'); if(!b) return;
+      this.querySelectorAll('.btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); barMetric=b.dataset.m; drawBars();
+    });
+    drawBars();
+    // quarters heatmap
+    const qmax=DATA.metadata.qmax||1;
+    const qwrap=document.getElementById('quarters');
+    const qorder=['Q1','Q2','Q3','Q4'];
+    qorder.forEach(qk=>{
+      const cells=DATA.quarters[qk]; const days=cells.length;
+      const row=document.createElement('div'); row.className='q-row';
+      const lab=document.createElement('div'); lab.className='q-label'; lab.textContent=reportLang==='fr'?qk.replace('Q','T'):qk;
+      const track=document.createElement('div'); track.className='q-track'; track.style.setProperty('--days',days);
+      cells.forEach(c=>{
+        const cell=document.createElement('div'); cell.className='q-cell';
+        const t=c.p<=0?0:Math.pow(c.p/qmax,0.5); // gentle intensity
+        cell.style.backgroundColor=heatColor(t);
+        cell.setAttribute('role','img');
+        const mo=MSHORT[c.m-1], da=c.d;
+        cell.title=(reportLang==='fr'?qk.replace('Q','T'):qk)+' · '+mo+' '+da+' · '+fmtInt(c.p)+tr(' pieces')+' · '+fmtInt(c.e)+tr(' inventories');
+        cell.setAttribute('aria-label', mo+' '+da+': '+fmtInt(c.p)+tr(' pieces')+', '+c.e+tr(' inventories'));
+        cell.addEventListener('mouseenter',function(){
+          this.style.boxShadow='0 0 0 2px #fff,0 6px 14px rgba(0,0,0,.5)';
+          showTip('<span class="tt-id">'+(reportLang==='fr'?qk.replace('Q','T'):qk)+' · '+mo+' '+da+'</span><br><span class="tt-r">'+tr('Pieces')+' <b>'+fmtInt(c.p)+'</b></span><br><span class="tt-r">'+tr('Inventories')+' <b>'+c.e+'</b></span>',null);
+        });
+        cell.addEventListener('mousemove',moveTip);
+        cell.addEventListener('mouseleave',hideTip);
+        track.appendChild(cell);
+      });
+      row.appendChild(lab); row.appendChild(track); qwrap.appendChild(row);
+    });
+    document.getElementById('leg-max').textContent=fmtText('peak',{n:compact(qmax)});
+  });
+  function heatColor(t){
+    // multi-stop: indigo -> teal -> green -> yellow -> orange (zero handled separately)
+    t=Math.max(0,Math.min(1,t));
+    const stops=[[67,56,202],[45,212,191],[74,222,128],[250,204,21],[251,146,60]];
+    if(t<=0) return '#1b2748';
+    const seg=t*(stops.length-1); const i=Math.floor(seg); const f=seg-i;
+    if(i>=stops.length-1) { const c=stops[stops.length-1]; return 'rgb('+c.join(',')+')'; }
+    const a=stops[i], b=stops[i+1];
+    const r=Math.round(a[0]+(b[0]-a[0])*f), g=Math.round(a[1]+(b[1]-a[1])*f), bl=Math.round(a[2]+(b[2]-a[2])*f);
+    return 'rgb('+r+','+g+','+bl+')';
+  }
+
+  // ---------- PLAN VS REALITY ----------
+  section('s-plan', function(){
+    const g=document.getElementById('plan-grid'); const P=DATA.plan_reality;
+    function card(title,rows,note){
+      const d=document.createElement('div'); d.className='card reveal';
+      let h='<h3>'+esc(tr(title))+'</h3>';
+      rows.forEach(r=>{
+        const v=r[1]; const cls=r[3]||'';
+        h+='<div class="row"><span class="lab">'+esc(tr(r[0]))+'</span><span class="val"><span class="pill '+cls+'">'+esc(v)+'</span></span></div>';
+      });
+      if(note) h+='<p class="dim" style="font-size:.78rem;margin:10px 0 0">'+esc(noteText(tr(note)))+'</p>';
+      d.innerHTML=h; return d;
+    }
+    function rowset(o,unit){
+      const vpct=o.variance_pct==null?'—':(o.variance_pct*100>=0?'+':'')+dec(o.variance_pct*100,1)+(reportLang==='fr'?' %':'%');
+      const vcls=o.variance==null?'':(o.variance>0?'pos':(o.variance<0?'neg':''));
+      return [
+        [tr('Planned'),unit?compact(o.planned):fmtInt(o.planned),''],
+        [tr('Actual'),unit?compact(o.actual):fmtInt(o.actual),''],
+        [tr('Variance'),fmtInt(o.variance), vcls],
+        [tr('Variance %'), vpct, vcls]
+      ];
+    }
+    g.innerHTML='';
+    if(P.pieces) g.appendChild(card(tr('Pieces forecast'), rowset(P.pieces,true), P.pieces.note));
+    if(P.employees) g.appendChild(card(tr('Team size'), rowset(P.employees,false), P.employees.note));
+    if(P.aph) g.appendChild(card(tr('APh target vs actual'), [
+        [tr('Planned (event avg)'),P.aph.planned==null?'—':dec(Number(P.aph.planned),1),''],[tr('Actual (event avg)'),P.aph.actual==null?'—':dec(Number(P.aph.actual),1),''],
+        [tr('Variance'),P.aph.variance==null?'—':(P.aph.variance>=0?'+':'')+dec(Number(P.aph.variance),1), P.aph.variance==null?'':P.aph.variance>0?'pos':'neg']
+      ], P.aph.note));
+    else g.appendChild(card(tr('APh target vs actual'),[[tr('Status'),'Not comparable in a sound way','']], tr('Planned vs actual APH could not be aggregated in a comparable way, so this metric is omitted.')));
+  });
+
+  // ---------- PERFORMANCE ----------
+  section('s-perf', function(){
+    const g=document.getElementById('perf-grid'); const P=DATA.performance;
+    const items=[
+      ['APh / Productivity', P.aph.value!=null?dec(P.aph.value,1):'—', 'pieces/hour (event avg)', P.aph.note],
+      ['Quantity Accuracy', pct(P.qty_acc.value), 'Pcs Acc RGIS %', P.qty_acc.note],
+      ['Area Control', pct(P.area_ctrl.value), 'Area Ctrl RGIS %', P.area_ctrl.note],
+      ['Saved Hours', fmtInt(P.saved_hours.value), 'total hours saved', P.saved_hours.note],
+      ['Quantity Variance', pct(P.qty_variance.value), 'mean Pcs Delta %', P.qty_variance.note]
+    ];
+    g.innerHTML='';
+    items.forEach(it=>{
+      const d=document.createElement('div'); d.className='m reveal';
+      d.innerHTML='<div class="mv">'+esc(it[1])+'</div><div class="ml">'+esc(tr(it[0]))+'</div><div class="mn" title="'+esc(noteText(it[3]))+'">'+esc(tr(it[2]))+'</div>';
+      g.appendChild(d);
+    });
+  });
+
+  // ---------- AWARDS ----------
+  section('s-awards', function(){
+    const g=document.getElementById('awards-grid');
+    // Editorial lines are static and never change the award criteria or winner.
+    const winks={
+      final_boss:'The clock has entered the chat.',
+      speedrun:'A cameo from the stopwatch.',
+      forecast_wizard:'Crystal balls are optional. Forecasts are not.',
+      creative_forecast:'The forecast took the scenic route.',
+      night_owl:'When most calendars switch to moon mode.',
+      heavy_lifter:'No actual dumbbells were involved.',
+      big_day:'One day, one very busy spreadsheet.'
+    };
+    Object.keys(DATA.awards).forEach(k=>{
+      const a=DATA.awards[k];
+      const d=document.createElement('div'); d.className='award reveal';
+      d.innerHTML='<div class="a-t">'+esc(L.titles[k]||a.title)+'</div><div class="a-d">'+esc(awardDescription(k,a.desc))+'</div>'+
+        '<div class="a-w">'+esc(a.win==='Not available'?tr(a.win):(k==='big_day'?displayDate(a.win):a.win))+'</div><div class="a-v">'+esc(awardValue(a.val))+'</div>';
+      if(winks[k] && a.win!=='Not available'){
+        const wink=document.createElement('p'); wink.className='a-wink'; wink.textContent=tr(winks[k]); d.appendChild(wink);
+      }
+      g.appendChild(d);
+    });
+  });
+
+  // ---------- DID YOU KNOW ----------
+  section('s-dyk', function(){
+    const g=document.getElementById('dyk-grid'); const D=DATA.did_you_know;
+    const f=DATA.metadata;
+    function fact(l,v,s){ const d=document.createElement('div'); d.className='fact reveal';
+      d.innerHTML='<div class="f-l">'+esc(tr(l))+'</div><div class="f-v">'+esc(v)+'</div><div class="f-s">'+esc(tr(s||''))+'</div>'; return d; }
+    g.innerHTML='';
+    g.appendChild(fact('Busiest month — inventories', label(displayMonth(D.busiest_month_inv.month)), fmtInt(D.busiest_month_inv.n)+tr(' events that month')));
+    g.appendChild(fact('Busiest month — pieces', label(displayMonth(D.busiest_month_pieces.month)), fmtInt(D.busiest_month_pieces.n)+tr(' pieces')));
+    g.appendChild(fact('Busiest calendar day', label(displayDate(D.busiest_day.date)), fmtInt(D.busiest_day.n)+tr(' inventories')));
+    g.appendChild(fact('Most-visited customer (count)', label(D.top_customer_inv.customer), fmtInt(D.top_customer_inv.n)+tr(' inventories')));
+    g.appendChild(fact('Top customer by pieces', label(D.top_customer_pieces.customer), fmtInt(D.top_customer_pieces.n)+tr(' pieces')));
+    g.appendChild(fact('Inventories per active week', (D.avg_per_week?dec(D.avg_per_week,1):'—'), 'avg across active weeks'));
+    g.appendChild(fact('Largest substantial inventory', D.largest_substantial.pieces==null?tr('Not available'):label(D.largest_substantial.customer)+' @ '+label(D.largest_substantial.store), fmtInt(D.largest_substantial.pieces)+tr(' pieces · threshold ≥ ')+fmtInt(D.sub_thr)));
+    g.appendChild(fact('Smallest substantial inventory', D.smallest_substantial.pieces==null?tr('Not available'):label(D.smallest_substantial.customer)+' @ '+label(D.smallest_substantial.store), fmtInt(D.smallest_substantial.pieces)+tr(' pieces · threshold ≥ ')+fmtInt(D.sub_thr)));
+    g.appendChild(fact('Biggest share from #1 inventory', pct(D.largest_share), 'of all yearly pieces'));
+    g.appendChild(fact('Top five inventories', pct(D.top5_share), 'of all yearly pieces'));
+    g.appendChild(fact('Longest active-day streak', fmtInt(D.max_streak)+tr(' days'), 'consecutive days with counts'));
+    g.appendChild(fact('Active days this year', fmtInt(D.active_days)+tr(' days'), 'out of the calendar year'));
+    g.appendChild(fact('Most common weekday', label(displayDay(D.top_weekday.day)), fmtInt(D.top_weekday.n)+tr(' inventories')));
+    g.appendChild(fact('Most common start hour', D.top_hour.hour==null?'—':String(D.top_hour.hour).padStart(2,'0')+':00', fmtInt(D.top_hour.n)+tr(' events')));
+    g.appendChild(fact('Starts outside daytime', pct(D.outside_daytime.pct), fmtInt(D.outside_daytime.n)+tr(' events (before 08:00 or at/after 18:00)')));
+  });
+
+  // ---------- UNNECESSARY ----------
+  section('s-unnec', function(){
+    const g=document.getElementById('unnec-grid'); const U=DATA.unnecessary_stats;
+    const pm=U.person_mission;
+    const u=(l,v,s)=>{ const d=document.createElement('div'); d.className='u reveal';
+      d.innerHTML='<div class="u-l">'+esc(tr(l))+'</div><div class="u-v">'+esc(v)+'</div><div class="u-s">'+esc(tr(s||''))+'</div>'; return d; };
+    g.innerHTML='';
+    g.appendChild(u('One Person. One Mission.', pm.years==null?'—':pm.years+L.fmt.years+' '+pm.weeks+L.fmt.weeks+' '+pm.days+L.fmt.days,
+      fmtInt(pm.hours)+tr(' hours ÷ ')+(L.fmt.assumption)+' = ~'+dec(pm.person_years,1)+tr(' person-years.')));
+    g.appendChild(u('The Never-Ending Inventory', U.never_ending_hrs==null?'—':U.never_ending_hrs+' '+L.fmt.unit_hour, label(U.never_ending)+tr(' — the single longest inventory.')));
+    g.appendChild(u('The District In One Day', fmtInt(U.district_one_day)+tr(' pieces'), tr('Average pieces per active day across the whole year.')));
+    g.appendChild(u('Peak RGIS', fmtInt(U.peak_rgis.pieces)+tr(' pieces'), label(displayDate(U.peak_rgis.date))+tr(' — the highest single-day total (no substantial threshold).')));
+  });
+
+  // ---------- EXPLORE (scatter canvas) ----------
+  section('s-explore', function(){
+    const canvas=document.getElementById('scatter');
+    const ctx=canvas.getContext('2d');
+    const all=DATA.events;
+    // valid aav in [0.5,3.0]
+    const validTotal=all.filter(e=>e.aav!=null && Number.isFinite(e.aav)).length;
+    const valid=all.filter(e=>e.aav!=null && Number.isFinite(e.aav) && e.aav>=0.5 && e.aav<=3.0);
+    // months present among valid
+    const monthSet=new Set(valid.map(e=>e.month).filter(m=>m!=null));
+    let activeMonths = Array.from({length:12},(_,i)=>i+1).filter(m=>monthSet.has(m));
+    let searchStr='';
+    const pills=document.getElementById('month-pills');
+    const note=document.getElementById('scr-note');
+    const legend=document.getElementById('scr-legend');
+
+    // legend
+    legend.innerHTML='';
+    for(let m=1;m<=12;m++){ const s=document.createElement('span'); s.className='lg';
+      s.innerHTML='<span class="sw" style="background:'+MONTH_COLORS[m-1]+'"></span>'+MSHORT[m-1]; legend.appendChild(s); }
+
+    // pills
+    pills.innerHTML='';
+    for(let m=1;m<=12;m++){ if(!monthSet.has(m)) continue;
+      const p=document.createElement('button'); p.className='mpill active'; p.textContent=MSHORT[m-1];
+      p.style.background=MONTH_COLORS[m-1]; p.dataset.m=m;
+      p.addEventListener('click',function(){
+        const mm=+this.dataset.m;
+        if(activeMonths.indexOf(mm)>=0){ activeMonths=activeMonths.filter(x=>x!==mm); this.classList.remove('active'); this.style.background=''; }
+        else { activeMonths.push(mm); this.classList.add('active'); this.style.background=MONTH_COLORS[mm-1]; }
+        if(activeMonths.length===0) activeMonths=Array.from({length:12},(_,i)=>i+1).filter(x=>monthSet.has(x));
+        render();
+      });
+      pills.appendChild(p);
+    }
+    const searchEl=document.getElementById('scr-search');
+    searchEl.addEventListener('input',function(){ searchStr=this.value.trim().toLowerCase(); render(); });
+    document.getElementById('scr-reset').addEventListener('click',function(){
+      searchStr=''; searchEl.value='';
+      activeMonths=Array.from({length:12},(_,i)=>i+1).filter(m=>monthSet.has(m));
+      pills.querySelectorAll('.mpill').forEach(p=>{ const m=+p.dataset.m; if(monthSet.has(m)){ p.classList.add('active'); p.style.background=MONTH_COLORS[m-1]; } });
+      render();
+    });
+
+    let pts=[];
+    let W=0,H=0;
+    function size(){
+      const rect=canvas.getBoundingClientRect();
+      const dpr=window.devicePixelRatio||1;
+      W=rect.width; H=rect.height;
+      canvas.width=W*dpr; canvas.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    // x range from pieces of valid (all, regardless of month filter for stable axes? use plotted subset per spec: derive axes from plotted subset)
+    function render(){
+      size();
+      const pad={l:64,r:18,t:18,b:44};
+      const plotted=valid.filter(e=>activeMonths.indexOf(e.month)>=0);
+      if(plotted.length===0){ pts=[]; ctx.clearRect(0,0,W,H); ctx.fillStyle=themeMuted; ctx.font='14px Segoe UI'; ctx.fillText(tr('No points in this selection.'),20,30); note.textContent=fmtText('empty',{v:fmtInt(validTotal)}); return; }
+      // axes from plotted subset
+      let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity,rmax=0;
+      plotted.forEach(e=>{ const x=e.pieces!=null?e.pieces:0; if(x<xmin)xmin=x; if(x>xmax)xmax=x; if(e.aav<ymin)ymin=e.aav; if(e.aav>ymax)ymax=e.aav; if(e.hrs&&e.hrs>rmax)rmax=e.hrs; });
+      if(xmin===xmax){xmin=0;xmax=1;} if(ymin===ymax){ymin=Math.max(0,ymin-0.5);ymax=ymin+1;}
+      const yLo=Math.min(ymin,0.9); const yHi=Math.max(ymax,1.1);
+      const sx=v=>pad.l+( (v-xmin)/(xmax-xmin) )*(W-pad.l-pad.r);
+      const sy=v=>H-pad.b-((v-yLo)/(yHi-yLo))*(H-pad.t-pad.b);
+      const sr= v=> rmax>0 ? 4+(v/rmax)*(Math.min(W,H)*0.05) : 4;
+      ctx.clearRect(0,0,W,H);
+      // grid + y ticks
+      ctx.strokeStyle='rgba(159,176,216,.14)'; ctx.fillStyle=themeMuted; ctx.font='11px Segoe UI'; ctx.lineWidth=1;
+      const yticks=5;
+      for(let i=0;i<=yticks;i++){ const val=yLo+(yHi-yLo)*i/yticks; const yy=sy(val);
+        ctx.beginPath(); ctx.moveTo(pad.l,yy); ctx.lineTo(W-pad.r,yy); ctx.stroke();
+        ctx.fillText((val*100).toFixed(0)+'%',8,yy+4);
+      }
+      const xticks=5;
+      for(let i=0;i<=xticks;i++){ const val=xmin+(xmax-xmin)*i/xticks; const xx=sx(val);
+        ctx.beginPath(); ctx.moveTo(xx,pad.t); ctx.lineTo(xx,H-pad.b); ctx.stroke();
+        ctx.fillText(compact(val),xx-16,H-pad.b+18);
+      }
+      // 100% reference line
+      const y100=sy(1.0);
+      ctx.save(); ctx.strokeStyle='rgba('+themeAccent+',.85)'; ctx.setLineDash([7,5]); ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.moveTo(pad.l,y100); ctx.lineTo(W-pad.r,y100); ctx.stroke(); ctx.restore();
+      ctx.fillStyle='rgba('+themeAccent+',.95)'; ctx.font='bold 11px Segoe UI'; ctx.fillText('100%',W-pad.r-34,y100-6);
+      // axis titles
+      ctx.fillStyle=themeMuted; ctx.font='11px Segoe UI';
+      ctx.fillText(tr('Pieces →'),W-pad.r-64,H-8);
+      ctx.save(); ctx.translate(14,pad.t+(H-pad.t)/2); ctx.rotate(-Math.PI/2); ctx.fillText('AAV %',0,0); ctx.restore();
+      // points
+      pts=[];
+      const dim=searchStr.length>0;
+      plotted.forEach(e=>{
+        const x=e.pieces!=null?e.pieces:0;
+        const X=sx(x), Y=sy(e.aav), R=sr(e.hrs||0);
+        let match=true;
+        if(dim){ const hay=((e.customer||'')+' '+(e.store||'')+' '+(e.supervisor||'')).toLowerCase(); match=hay.indexOf(searchStr)>=0; }
+        pts.push({X:X,Y:Y,e:e,R:R,match:match});
+        ctx.globalAlpha= match?0.82:0.12;
+        ctx.beginPath(); ctx.arc(X,Y,R,0,Math.PI*2);
+        ctx.fillStyle=MONTH_COLORS[(e.month-1)||0]; ctx.fill();
+        ctx.globalAlpha=1;
+      });
+      note.textContent=fmtText('plot',{p:fmtInt(plotted.length),v:fmtInt(validTotal),n:fmtInt(all.length)});
+    }
+    // hover hit test
+    function hit(mx,my){
+      let best=null,bd=1e9;
+      for(let i=pts.length-1;i>=0;i--){ const p=pts[i]; const dx=mx-p.X,dy=my-p.Y; const d=dx*dx+dy*dy; if(d<= (p.R+4)*(p.R+4)){ if(d<bd){bd=d;best=p;} } }
+      return best;
+    }
+    canvas.addEventListener('mousemove',function(ev){
+      const rect=canvas.getBoundingClientRect(); const mx=ev.clientX-rect.left,my=ev.clientY-rect.top;
+      const p=hit(mx,my);
+      if(p){ canvas.style.cursor='pointer';
+        const e=p.e;
+        showTip('<span class="tt-id">'+tr('Event ')+esc(e.id)+'</span>'+
+          (e.store?'<br><span class="tt-r">'+esc(e.customer)+' @ <b>'+esc(e.store)+'</b></span>':'')+
+          (e.supervisor?'<br><span class="tt-r">'+tr('Supervisor ')+'<b>'+esc(e.supervisor)+'</b></span>':'')+
+          '<br><span class="tt-r">'+esc(L.fmt.date)+' <b>'+esc(displayDate(e.date)||'—')+'</b>'+(e.start?tr(' · start ')+esc(e.start):'')+'</span>'+
+          '<br><span class="tt-r">'+tr('Pieces')+' <b>'+(e.pieces!=null?fmtInt(e.pieces):'—')+'</b> · '+tr('Hours')+' <b>'+(e.hrs!=null?e.hrs:'—')+'</b></span>'+
+          '<br><span class="tt-r">AAV <b>'+(e.aav!=null?dec(e.aav*100,1)+(reportLang==='fr'?' %':'%'):'—')+'</b></span>',ev);
+      } else { canvas.style.cursor='default'; hideTip(); }
+    });
+    canvas.addEventListener('mouseleave',hideTip);
+    let rt=null;
+    window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(render,150); });
+    render();
+  });
+
+  // ---------- TOOLTIP ----------
+  const tip=document.getElementById('tip');
+  function showTip(html,ev){ tip.innerHTML=html; tip.style.opacity='1'; if(ev) moveTip(ev); }
+  function moveTip(ev){ if(!ev) return; let x=ev.clientX+14,y=ev.clientY+14;
+    const tw=tip.offsetWidth,th=tip.offsetHeight;
+    if(x+tw>window.innerWidth) x=ev.clientX-tw-14; if(y+th>window.innerHeight) y=ev.clientY-th-14;
+    tip.style.left=x+'px'; tip.style.top=y+'px'; }
+  function hideTip(){ tip.style.opacity='0'; }
+
+  // ---------- FOOTER ----------
+  (function(){ const f=document.getElementById('foot'); const m=DATA.metadata;
+    f.textContent=fmtText('footer',{d:m.district,y:m.year,n:fmtInt(m.events),c:fmtInt(DATA.kpi.customers),a:label(displayDate(m.date_min)),b:label(displayDate(m.date_max))})+(m.notes?' '+noteText(m.notes):''); })();
+
+  // ---------- REVEAL OBSERVER (after all cards rendered) ----------
+  (function(){
+    const els=document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+    const io=new IntersectionObserver(function(entries){ entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(e=>io.observe(e));
+  })();
+
+  // ---------- SECTION SCROLL FADES ----------
+  (function(){
+    if(reduce || !('IntersectionObserver' in window)) return;
+    const sections=Array.from(document.querySelectorAll('.wrap > section'));
+    let observer;
+    function reveal(el){
+      el.classList.remove('section-waiting');
+      if(observer) observer.unobserve(el);
+    }
+    function revealAll(){
+      sections.forEach(el=>el.classList.remove('section-waiting'));
+      if(observer) observer.disconnect();
+    }
+    try{
+      observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{ if(entry.isIntersecting) reveal(entry.target); });
+      },{threshold:0,rootMargin:'0px 0px -24px 0px'});
+      sections.forEach(el=>{
+        // Keep anything already in view visible on first paint.
+        if(el.getBoundingClientRect().top <= window.innerHeight) return;
+        observer.observe(el);
+        el.classList.add('section-fade','section-waiting');
+        el.addEventListener('focusin',()=>reveal(el),{once:true});
+      });
+      // Printing and reduced-motion changes must never leave sections hidden.
+      window.addEventListener('beforeprint',revealAll,{once:true});
+      const motion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(motion && motion.addEventListener) motion.addEventListener('change',e=>{ if(e.matches) revealAll(); });
+    }catch(err){
+      revealAll();
+    }
+  })();
+
+  // ---------- END-OF-YEAR HEART ----------
+  (function(){
+    const farewell=document.getElementById('year-farewell');
+    if(!farewell || reduce || !('IntersectionObserver' in window)) return;
+    let observer;
+    function show(){
+      farewell.classList.remove('farewell-waiting');
+      farewell.classList.add('is-celebrated');
+      if(observer) observer.disconnect();
+    }
+    try{
+      observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)) show();
+      },{threshold:0.35});
+      observer.observe(farewell);
+      if(farewell.getBoundingClientRect().top > window.innerHeight){
+        farewell.classList.add('farewell-waiting');
+      }
+      window.addEventListener('beforeprint',show,{once:true});
+      const motion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(motion && motion.addEventListener) motion.addEventListener('change',e=>{ if(e.matches) show(); });
+    }catch(err){
+      farewell.classList.remove('farewell-waiting');
+      if(observer) observer.disconnect();
+    }
+  })();
+
+  // ---------- CURSOR GLOW ----------
+  if(!reduce){
+    const glow=document.getElementById('glow');
+    window.addEventListener('mousemove',function(e){
+      glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px';
+    },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>

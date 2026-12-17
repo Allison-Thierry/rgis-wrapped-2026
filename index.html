@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1429">
+<title>RGIS Wrapped · District Year in Review 2026</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1429;--panel:#13223d;--line:#293b5c;--ink:#f2f5ff;--muted:#a9bad5;--red:#f34358;--blue:#658aff;--cyan:#6be0ec;--radius:24px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}button,select{font:inherit}a:focus-visible,select:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--blue),var(--cyan));z-index:20}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(18px,5vw,76px);background:rgba(11,20,41,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(160,185,240,.12)}
+.brand{font-weight:850;letter-spacing:.12em;text-decoration:none;white-space:nowrap}.brand span{color:#ff6575}
+.language{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.85rem}
+select{max-width:180px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#172846;color:var(--ink)}
+.hero{min-height: min(760px,85vh);position:relative;overflow:hidden;display:grid;align-items:center;isolation:isolate;background:radial-gradient(ellipse at 70% 85%,#1a3265,transparent 58%),linear-gradient(135deg,#101d39,#0b1429 70%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#7997d215 1px,transparent 1px),linear-gradient(90deg,#7997d215 1px,transparent 1px);background-size:50px 50px;mask-image:linear-gradient(transparent,#000)}
+.orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(76px);pointer-events:none;opacity:.5;animation:drift 13s ease-in-out infinite alternate}
+.orb.red{width:320px;height:320px;background:#e9314d;left:-180px;top:12%}
+.orb.blue{width:410px;height:410px;background:#385dff;right:-110px;bottom:-60px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(35px,-22px) scale(1.13)}}
+.hero-inner{width:min(1240px,100%);margin:auto;padding:clamp(50px,8vw,110px) clamp(22px,5vw,70px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(30px,5vw,90px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid #f3435855;border-radius:99px;background:#f3435812;color:#ff9ba7;font-size:.74rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase}
+.year{font-size:clamp(6.5rem,15vw,13.5rem);font-weight:900;letter-spacing:-.09em;line-height:.95;margin:19px 0 15px;background:linear-gradient(105deg,#ff586a 4%,#fba0ab 36%,#b5c8ff 62%,#7195ff 94%);background-clip:text;-webkit-background-clip:text;color:transparent}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4.2vw,4.25rem);letter-spacing:-.055em;line-height:1.06;font-weight:850}
+.lead{font-size:clamp(1.02rem,1.7vw,1.23rem);color:var(--muted);margin:18px 0 25px;max-width:570px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 19px;border-radius:13px;font-weight:750;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
+.button:hover{transform:translateY(-3px)}.primary{background:linear-gradient(110deg,#df334b,#fc5c6e);color:white;box-shadow:0 10px 28px #f3435833}
+.secondary{background:#1b3053;border-color:#38537d;color:var(--ink)}
+.preview{position:relative;perspective:900px;min-width:0}
+.preview-glow{position:absolute;inset:15%;background:#5277ff66;filter:blur(60px);border-radius:50%;pointer-events:none}
+.mock{position:relative;transform:rotateY(-7deg) rotateX(4deg);border:1px solid #5270a0;border-radius:23px;background:linear-gradient(145deg,#1d3156,#101d36);box-shadow:0 30px 70px #0006,0 0 45px #536dff25;padding:clamp(16px,2.4vw,30px)}
+.mock-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:#5e7296}.dots i:first-child{background:var(--red)}
+.mock-tag{font-size:.63rem;letter-spacing:.14em;color:#aabedc;font-weight:800}
+.mock h2{font-size:clamp(1.2rem,2.4vw,2rem);letter-spacing:-.04em}.mock-line{height:5px;border-radius:9px;background:#314665;margin:8px 0 19px;width:62%}
+.mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini-card{border:1px solid #34496a;border-radius:11px;padding:10px;background:#203253}.mini-card i,.mini-card b{display:block;border-radius:5px;height:5px;background:#6785b3}.mini-card i{width:60%;margin-bottom:10px}.mini-card b{height:12px;width:75%;background:#d2e0ff}
+.mini-chart{height:110px;margin-top:16px;display:flex;align-items:end;gap:5px;padding:10px 7px;border-bottom:1px solid #405677;background:repeating-linear-gradient(to top,transparent 0 25px,#52688b30 25px 26px)}
+.mini-chart i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#7899ff,#435dcc)}.mini-chart i:nth-child(3n){background:linear-gradient(#ff8996,#d83f59)}
+.preview-pill{position:absolute;right:-8px;bottom:-18px;border:1px solid #f3435866;border-radius:99px;background:#182443;color:#ffacb5;padding:7px 13px;font-size:.7rem;font-weight:800;letter-spacing:.1em;box-shadow:0 8px 24px #0005}
+main{width:min(1120px,100%);margin:auto;padding:clamp(52px,7vw,100px) clamp(18px,4vw,42px) 65px}
+.section-intro{margin-bottom:34px;max-width:730px}.overline{color:#ff8291;font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em;margin-bottom:8px}
+.section-intro h2,.thanks h2{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.1;letter-spacing:-.05em}
+.section-intro p,.step p,.step li,.thanks p,.note{color:var(--muted)}
+.section-intro p{margin-top:12px;font-size:1.08rem}
+.steps{display:grid;gap:24px}
+.step{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,#172844,#101d35);padding:clamp(19px,3vw,34px);display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(22px,3vw,40px);align-items:center;box-shadow:0 16px 42px #0002}
+.step-content{min-width:0}.step-index{display:inline-grid;place-items:center;width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#e74057,#a42d4a);font-weight:850;margin-bottom:15px;box-shadow:0 6px 20px #f3435833}
+.step:nth-child(2) .step-index{background:linear-gradient(135deg,#647bff,#344baf)}.step:nth-child(3) .step-index{background:linear-gradient(135deg,#258fa8,#365cb3)}
+.step h3{font-size:clamp(1.45rem,2.7vw,2.15rem);line-height:1.15;letter-spacing:-.04em}
+.step p{margin:9px 0 0}.step ol{padding-inline-start:22px;margin:17px 0}.step li{margin:8px 0;padding-inline-start:3px}.step .button{margin-top:5px}
+.video{margin:0;min-width:0;border:1px solid #34496b;background:#0b1429;border-radius:17px;overflow:hidden;box-shadow:0 10px 28px #0003}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#080e1a}
+figcaption{padding:10px 13px;font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.file{border:1px solid #49618c;border-radius:13px;background:#22375c66;padding:13px 15px;margin-top:17px}
+.file code{display:block;color:var(--cyan);font-size:.86rem;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.file p{font-size:.88rem;margin:5px 0 0}
+.thanks{margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(30px,5vw,65px) 20px;text-align:center;background:radial-gradient(ellipse at top,#f3435825,transparent 65%),#14233e}
+.heart{display:block;font-size:2.5rem;margin-bottom:8px}.thanks p{max-width:650px;margin:12px auto 0}
+.note{max-width:780px;text-align:center;margin:26px auto 0;padding:16px;font-size:.9rem;border-top:1px solid var(--line)}
+footer{text-align:center;color:#8396b8;font-size:.78rem;letter-spacing:.1em;padding:0 20px 28px}
+.reveal{transition:opacity .65s ease,transform .65s ease}.reveal.waiting{opacity:0;transform:translateY(22px)}.reveal:focus-within{opacity:1;transform:none}
+[dir="rtl"] .mock{transform:rotateY(7deg) rotateX(4deg)}[dir="rtl"] .mini-chart{direction:ltr}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.preview{max-width:440px;margin:0 auto;width:90%}.hero{min-height:auto}.step{grid-template-columns:1fr}.video{width:100%}}
+@media(max-width:460px){.nav{padding:10px 14px}.brand{font-size:.85rem}.language>span{display:none}.hero-inner{padding:42px 18px 55px}.year{font-size:clamp(5.5rem,25vw,8rem)}select{max-width:145px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal.waiting{opacity:1;transform:none}}
+
+/* Launch edition — large, full-width tutorials and a one-time welcome. */
+main{width:min(1440px,100%)}
+.step{display:block}
+.step-content{max-width:1000px}
+.step .video{margin-top:24px;width:100%}
+.video video{aspect-ratio:auto;height:auto;min-height:0}
+.step:nth-child(4) .step-index{background:linear-gradient(135deg,#b14fc9,#6947ba)}
+.download-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.download-links .button{margin:0}
+.hero-inner{position:relative;z-index:1}
+.hero:after{content:"";position:absolute;inset:-35%;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 32% 38%,#ff647344,transparent 35%),radial-gradient(ellipse at 70% 55%,#658aff44,transparent 38%);opacity:0;animation:welcome-light 2.8s ease-out both}
+@keyframes welcome-light{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.celebration{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.celebration i{position:absolute;top:-20px;left:var(--x);width:7px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:confetti-fall var(--dur) var(--delay) ease-in both}
+@keyframes confetti-fall{0%{opacity:0;transform:translate(0,-12px) rotate(0)}12%{opacity:.9}80%{opacity:.65}100%{opacity:0;transform:translate(var(--drift),min(75vh,650px)) rotate(510deg)}}
+@media(prefers-reduced-motion:reduce){.celebration,.hero:after{display:none}}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="#top">RGIS <span>WRAPPED</span></a>
+  <label class="language"><span data-t="language">Language</span><select id="language" aria-label="Language"></select></label>
+</header>
+<section class="hero" id="top">
+  <div class="orb red"></div><div class="orb blue"></div>
+  <div class="celebration" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">✦ RGIS Wrapped</div>
+      <div class="year" aria-hidden="true">2026</div>
+      <h1 data-t="hero">Ready to generate your District Year in Review?</h1>
+      <p class="lead" data-t="intro">Your district. Your year. Your numbers, with a little Wrapped magic.</p>
+      <a class="button primary" href="#guide"><span data-t="begin">Explore the guide</span> ↓</a>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="preview-glow"></div>
+      <div class="mock">
+        <div class="mock-top"><span class="mock-tag">RGIS · WRAPPED</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <h2>District Year in Review</h2><div class="mock-line"></div>
+        <div class="mini-cards"><div class="mini-card"><i></i><b></b></div><div class="mini-card"><i></i><b></b></div><div class="mini-card"><i></i><b></b></div></div>
+        <div class="mini-chart">
+          <i style="height:34%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:65%"></i>
+          <i style="height:58%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:92%"></i>
+          <i style="height:67%"></i><i style="height:78%"></i><i style="height:88%"></i><i style="height:100%"></i>
+        </div>
+      </div>
+      <div class="preview-pill">✦ 2026</div>
+    </div>
+  </div>
+</section>
+<main id="guide">
+  <div class="section-intro reveal">
+    <div class="overline">RGIS Wrapped · 2026</div>
+    <h2 data-t="guide">Your Year in Review in 4 steps</h2>
+    <p data-t="three">Follow the guide to create your interactive report.</p>
+  </div>
+  <div class="steps">
+    <article class="step reveal">
+      <div class="step-content">
+        <div class="step-index">01</div>
+        <h3 data-t="s1">Open the Tableau view</h3>
+        <a class="button secondary" href="https://tableau.rgis.com/t/RGISInternal/views/APICSSheffandPT/APICSSheffieldDetails/f0283baf-9a72-4975-a356-6a10059bb529/0DistrictYearinReview" target="_blank" rel="noopener noreferrer"><span data-t="tableau">Open Tableau</span> ↗</a>
+        <p data-t="s1intro">Start with your district's APICS data.</p>
+        <ol><li data-t="s1b">Make sure the view is 0 District Year in Review.</li>
+        <li data-t="s1c">Select your district in the District filter, apply it and wait for the data to load.</li></ol>
+
+      </div>
+      <figure class="video">
+        <video controls muted loop playsinline preload="metadata" poster="assets/tableau-select.jpg" aria-label="Video 1">
+          <source src="assets/tableau-select.mp4" type="video/mp4">
+        </video>
+        <figcaption><span>▶</span><span data-t="video1">Video 1 · Select your district</span></figcaption>
+      </figure>
+    </article>
+    <article class="step reveal">
+      <div class="step-content">
+        <div class="step-index">02</div>
+        <h3 data-t="s2">Download the Excel export</h3>
+        <p data-t="s2intro">Export the data from the detail sheet.</p>
+        <ol><li data-t="s2a">In Tableau, click Download in the top-right corner.</li>
+        <li data-t="s2b">Choose Crosstab and select the Detail sheet.</li>
+        <li data-t="s2c">Keep Excel as the format, then click Download.</li></ol>
+      </div>
+      <figure class="video">
+        <video controls muted loop playsinline preload="metadata" poster="assets/tableau-export.jpg" aria-label="Video 2">
+          <source src="assets/tableau-export.mp4" type="video/mp4">
+        </video>
+        <figcaption><span>▶</span><span data-t="video2">Video 2 · Export the crosstab</span></figcaption>
+      </figure>
+    </article>
+    <article class="step reveal">
+      <div class="step-content">
+        <div class="step-index">03</div>
+        <h3 data-t="s3">Download the template and prompt</h3>
+        <p data-t="s3intro">Save both files to your computer. You will need them in ChatRGIS.</p>
+        <div class="download-links">
+          <a class="button secondary" href="downloads/District-Year-in-Review-Template.html" download="District Year in Review - TEMPLATE.html"><span aria-hidden="true">↓</span><span data-t="templateBtn">Download template</span></a>
+          <a class="button secondary" href="downloads/Year-in-Review-Prompt.txt" download="Year in Review - Prompt.txt"><span aria-hidden="true">↓</span><span data-t="promptBtn">Download prompt</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="step reveal">
+      <div class="step-content">
+        <div class="step-index">04</div>
+        <h3 data-t="s4">Generate with ChatRGIS</h3>
+        <a class="button secondary" href="https://open-webui.rgis.dev/?model=rgis-tier2" target="_blank" rel="noopener noreferrer"><span data-t="chat">Open ChatRGIS</span> ↗</a>
+        <p data-t="s4intro">Open ChatRGIS using RGIS Tier 2.</p>
+        <ol><li data-t="s4a">Click + to upload the downloaded template and your APICS Excel export.</li>
+        <li data-t="s4b">Open the downloaded prompt text file, copy its contents, paste them into the message box and send.</li>
+        <li data-t="s4c">Wait a few minutes. Once ChatRGIS confirms the report is ready, open Files in the top-right corner.</li></ol>
+        <div class="file"><b data-t="ready">Your report is ready!</b><code>District Year in Review.html</code>
+          <p data-t="download">Download the HTML file and double-click it to open it in your browser.</p></div>
+      </div>
+      <figure class="video">
+        <video controls muted loop playsinline preload="metadata" poster="assets/chatrgis-generate.jpg" aria-label="Video 3">
+          <source src="assets/chatrgis-generate.mp4" type="video/mp4">
+        </video>
+        <figcaption><span>▶</span><span data-t="video3">Video 3 · Generate in ChatRGIS</span></figcaption>
+      </figure>
+    </article>
+  </div>
+  <section class="thanks reveal">
+    <span class="heart" aria-hidden="true">❤️</span>
+    <h2 data-t="thanks">Thank you for this year!</h2>
+    <p data-t="share">Share your results with your colleagues. We'd love to see what your district achieved.</p>
+  </section>
+  <aside class="note reveal" data-t="note">This year's Wrapped covers one district per report. In future editions, we'd love to include multi-district roles and other responsibilities too.</aside>
+</main>
+<footer>RGIS Wrapped · 2026</footer>
+<script>
+const locales={"en":["English",["Language","Ready to generate your District Year in Review?","Your district. Your year. Your numbers, with a little Wrapped magic.","Explore the guide","Your Year in Review in 4 steps","Follow the guide to create your interactive report.","Open the Tableau view","Use this button to go straight to the correct Tableau view.","Open APICS Sheffield Details using the button below.","Make sure the view is 0 District Year in Review.","Select your district in the District filter, apply it and wait for the data to load.","Open the correct Tableau view","Video 1 · Select your district","Download the Excel export","Export the data from the detail sheet.","In Tableau, click Download in the top-right corner.","Choose Crosstab and select the Detail sheet.","Keep Excel as the format, then click Download.","Video 2 · Export the crosstab","Download the template and prompt","Save both files to your computer. You will need them in ChatRGIS.","Open ChatRGIS","Click + to upload files. Attach your APICS Excel export and the template from the launch email.","Paste the prompt from the launch email into the message box and send it.","Wait a few minutes. Once ChatRGIS confirms the report is ready, open Files in the top-right corner.","Your report is ready!","Download District Year in Review.html and double-click it to open it in your browser.","Video 3 · Generate in ChatRGIS","That’s a wrap. Thank you!","Share your results with your colleagues. We’d love to celebrate what your district achieved together.","We ran a little short on time this year, so each Wrapped covers one district. Next year and beyond, we’d love to go further, make it even more exciting and include colleagues with several districts or other responsibilities. This is just the beginning!","Download template","Download prompt","Generate with ChatRGIS","Open ChatRGIS using RGIS Tier 2.","Click + to upload the downloaded template and your APICS Excel export.","Open the downloaded prompt text file, copy its contents, paste them into the message box and send.","Wait a few minutes. Once ChatRGIS confirms the report is ready, open Files in the top-right corner."]],"fr":["Français",["Langue","Prêts à générer votre District Year in Review ?","Votre district. Votre année. Vos chiffres, avec une touche de Wrapped.","Découvrir le guide","Votre bilan en 4 étapes","Suivez ce guide pour créer votre rapport interactif.","Ouvrir la vue Tableau","Utilisez ce bouton pour accéder directement à la bonne vue Tableau.","Ouvrez APICS Sheffield Details avec le bouton ci-dessous.","Vérifiez que la vue sélectionnée est 0 District Year in Review.","Sélectionnez votre district dans le filtre District, appliquez le filtre et attendez le chargement.","Ouvrir la bonne vue Tableau","Vidéo 1 · Sélectionner le district","Télécharger le fichier Excel","Exportez les données de la feuille de détail.","Dans Tableau, cliquez sur Download en haut à droite.","Choisissez Crosstab et sélectionnez la feuille Detail.","Conservez le format Excel, puis cliquez sur Download.","Vidéo 2 · Exporter le crosstab","Télécharger le template et le prompt","Enregistrez les deux fichiers sur votre ordinateur. Vous en aurez besoin dans ChatRGIS.","Ouvrir ChatRGIS","Cliquez sur + pour joindre votre export APICS Excel et le template du mail de lancement.","Collez le prompt du mail dans le champ de message et envoyez-le.","Laissez ChatRGIS travailler quelques minutes. Une fois le rapport prêt, ouvrez Files en haut à droite.","Votre rapport est prêt !","Téléchargez District Year in Review.html et double-cliquez dessus pour l’ouvrir dans votre navigateur.","Vidéo 3 · Générer dans ChatRGIS","Et voilà, merci pour cette année !","Partagez vos résultats avec vos collègues. On aimerait célébrer avec vous les réussites de votre district !","Le temps nous a un peu manqué cette année, alors chaque Wrapped couvre un district. Pour les prochaines éditions, on aimerait aller plus loin, créer quelque chose d’encore plus stimulant et inclure les collègues qui gèrent plusieurs districts ou d’autres responsabilités. Ce n’est que le début !","Télécharger le template","Télécharger le prompt","Générer avec ChatRGIS","Ouvrez ChatRGIS sur RGIS Tier 2.","Cliquez sur + pour joindre le template téléchargé et votre export APICS Excel.","Ouvrez le fichier texte du prompt téléchargé, copiez son contenu, collez-le dans le chat et envoyez le message.","Attendez quelques minutes. Lorsque ChatRGIS confirme que le rapport est prêt, ouvrez Files en haut à droite."]],"it":["Italiano",["Lingua","Pronti a generare il vostro District Year in Review?","Il vostro distretto. Il vostro anno. I vostri numeri, con un tocco di Wrapped.","Scopri la guida","Il bilancio in 4 passaggi","Seguite la guida per creare il vostro rapporto interattivo.","Aprire la vista Tableau","Usate il pulsante per accedere direttamente alla vista Tableau corretta.","Aprite APICS Sheffield Details con il pulsante qui sotto.","Verificate che la vista sia 0 District Year in Review.","Selezionate il distretto nel filtro District, applicatelo e attendete il caricamento.","Apri la vista Tableau corretta","Video 1 · Selezionare il distretto","Scaricare il file Excel","Esportate i dati del foglio di dettaglio.","In Tableau fate clic su Download in alto a destra.","Scegliete Crosstab e selezionate il foglio Detail.","Lasciate il formato Excel e fate clic su Download.","Video 2 · Esportare il crosstab","Scaricare il template e il prompt","Salvate entrambi i file sul computer. Serviranno in ChatRGIS.","Apri ChatRGIS","Fate clic su + e allegate l’export APICS Excel e il template dell’email.","Incollate il prompt dell’email nel messaggio e inviatelo.","Attendete qualche minuto. Quando ChatRGIS conferma, aprite Files in alto a destra.","Il rapporto è pronto!","Scaricate District Year in Review.html e fate doppio clic per aprirlo nel browser.","Video 3 · Generare in ChatRGIS","E con questo, grazie!","Condividete i risultati con i colleghi. Ci piacerebbe celebrare insieme i successi del distretto!","Quest’anno abbiamo avuto poco tempo, quindi ogni Wrapped copre un distretto. In futuro vorremmo andare oltre, rendere il tutto ancora più coinvolgente e includere chi segue più distretti o altre responsabilità. È solo l’inizio!","Scarica il template","Scarica il prompt","Generare con ChatRGIS","Aprite ChatRGIS con RGIS Tier 2.","Fate clic su + e allegate il template scaricato e il vostro export APICS Excel.","Aprite il file di testo del prompt, copiate il contenuto, incollatelo nel messaggio e inviatelo.","Attendete qualche minuto. Quando ChatRGIS conferma, aprite Files in alto a destra."]],"de":["Deutsch",["Sprache","Bereit für Ihren District Year in Review?","Ihr Distrikt. Ihr Jahr. Ihre Zahlen mit etwas Wrapped-Zauber.","Anleitung entdecken","Ihr Jahresrückblick in 4 Schritten","Erstellen Sie Ihren interaktiven Bericht mit dieser Anleitung.","Tableau-Ansicht öffnen","Über diese Schaltfläche gelangen Sie direkt zur richtigen Tableau-Ansicht.","Öffnen Sie APICS Sheffield Details über die Schaltfläche.","Prüfen Sie, ob 0 District Year in Review ausgewählt ist.","Wählen Sie Ihren Distrikt im Filter District, wenden Sie ihn an und warten Sie auf die Daten.","Richtige Tableau-Ansicht öffnen","Video 1 · Distrikt auswählen","Excel-Datei herunterladen","Exportieren Sie die Daten des Detailblatts.","Klicken Sie in Tableau oben rechts auf Download.","Wählen Sie Crosstab und das Blatt Detail.","Belassen Sie das Format auf Excel und klicken Sie auf Download.","Video 2 · Crosstab exportieren","Vorlage und Prompt herunterladen","Speichern Sie beide Dateien auf Ihrem Computer. Sie benötigen sie in ChatRGIS.","ChatRGIS öffnen","Klicken Sie auf + und laden Sie den APICS-Excel-Export und die Vorlage aus der E-Mail hoch.","Fügen Sie den Prompt aus der E-Mail in die Nachricht ein und senden Sie sie.","Warten Sie einige Minuten. Öffnen Sie nach der Bestätigung Files oben rechts.","Ihr Bericht ist fertig!","Laden Sie District Year in Review.html herunter und öffnen Sie die Datei per Doppelklick im Browser.","Video 3 · In ChatRGIS erstellen","Das war’s. Vielen Dank!","Teilen Sie Ihre Ergebnisse mit den Kollegen. Wir möchten die Erfolge Ihres Distrikts gemeinsam feiern!","Dieses Jahr war die Zeit knapp, daher umfasst jeder Wrapped einen Distrikt. Künftig möchten wir weitergehen, den Rückblick noch spannender machen und Kollegen mit mehreren Distrikten oder anderen Aufgaben einbeziehen. Das ist erst der Anfang!","Vorlage herunterladen","Prompt herunterladen","Mit ChatRGIS erstellen","Öffnen Sie ChatRGIS mit RGIS Tier 2.","Klicken Sie auf + und laden Sie die Vorlage sowie Ihren APICS-Excel-Export hoch.","Öffnen Sie die heruntergeladene Prompt-Textdatei, kopieren Sie den Inhalt, fügen Sie ihn in die Nachricht ein und senden Sie sie.","Warten Sie einige Minuten. Öffnen Sie nach der Bestätigung Files oben rechts."]],"pl":["Polski",["Język","Gotowi na District Year in Review?","Wasz dystrykt. Wasz rok. Wasze liczby w stylu Wrapped.","Poznaj instrukcję","Podsumowanie w 4 krokach","Skorzystajcie z instrukcji, aby utworzyć interaktywny raport.","Otwórz widok Tableau","Ten przycisk prowadzi bezpośrednio do właściwego widoku Tableau.","Otwórzcie APICS Sheffield Details przyciskiem poniżej.","Upewnijcie się, że wybrano 0 District Year in Review.","Wybierzcie dystrykt w filtrze District, zastosujcie filtr i poczekajcie na dane.","Otwórz właściwy widok Tableau","Film 1 · Wybór dystryktu","Pobierz plik Excel","Wyeksportujcie dane z arkusza szczegółowego.","W Tableau kliknijcie Download w prawym górnym rogu.","Wybierzcie Crosstab i arkusz Detail.","Pozostawcie format Excel i kliknijcie Download.","Film 2 · Eksport crosstab","Pobierz szablon i prompt","Zapiszcie oba pliki na komputerze. Będą potrzebne w ChatRGIS.","Otwórz ChatRGIS","Kliknijcie + i dołączcie plik APICS Excel oraz szablon z wiadomości.","Wklejcie prompt z wiadomości i wyślijcie go.","Poczekajcie kilka minut. Po potwierdzeniu otwórzcie Files w prawym górnym rogu.","Raport jest gotowy!","Pobierzcie District Year in Review.html i otwórzcie plik dwukrotnym kliknięciem w przeglądarce.","Film 3 · Generowanie w ChatRGIS","To już wszystko. Dziękujemy!","Podzielcie się wynikami ze współpracownikami. Chcemy wspólnie świętować sukcesy waszego dystryktu!","W tym roku zabrakło nam trochę czasu, więc każdy Wrapped obejmuje jeden dystrykt. W przyszłości chcemy pójść dalej, stworzyć coś jeszcze ciekawszego i uwzględnić osoby odpowiedzialne za kilka dystryktów lub inne zadania. To dopiero początek!","Pobierz szablon","Pobierz prompt","Generowanie w ChatRGIS","Otwórzcie ChatRGIS z modelem RGIS Tier 2.","Kliknijcie + i dołączcie pobrany szablon oraz plik APICS Excel.","Otwórzcie pobrany plik tekstowy promptu, skopiujcie treść, wklejcie ją do wiadomości i wyślijcie.","Poczekajcie kilka minut. Po potwierdzeniu otwórzcie Files w prawym górnym rogu."]],"es":["Español",["Idioma","¿Listos para generar su District Year in Review?","Su distrito. Su año. Sus cifras con un toque de Wrapped.","Explorar la guía","Su resumen en 4 pasos","Sigan la guía para crear su informe interactivo.","Abrir la vista de Tableau","Este botón abre directamente la vista correcta de Tableau.","Abran APICS Sheffield Details con el botón.","Comprueben que la vista sea 0 District Year in Review.","Seleccionen el distrito en el filtro District, apliquen el filtro y esperen la carga.","Abrir la vista correcta de Tableau","Vídeo 1 · Seleccionar distrito","Descargar el Excel","Exporten los datos de la hoja de detalle.","En Tableau, pulsen Download arriba a la derecha.","Elijan Crosstab y la hoja Detail.","Mantengan el formato Excel y pulsen Download.","Vídeo 2 · Exportar crosstab","Descargar la plantilla y el prompt","Guarden ambos archivos en el equipo. Los necesitarán en ChatRGIS.","Abrir ChatRGIS","Pulsen + y adjunten el Excel de APICS y la plantilla del correo.","Pegen el prompt del correo y envíen el mensaje.","Esperen unos minutos. Cuando se confirme el resultado, abran Files arriba a la derecha.","¡Su informe está listo!","Descarguen District Year in Review.html y ábranlo con doble clic en el navegador.","Vídeo 3 · Generar en ChatRGIS","¡Y con esto, gracias!","Compartan sus resultados con sus compañeros. ¡Nos encantará celebrar los logros de su distrito!","Este año nos faltó algo de tiempo, así que cada Wrapped cubre un distrito. En futuras ediciones queremos ir más allá, hacerlo aún más emocionante e incluir a quienes gestionan varios distritos u otras responsabilidades. ¡Esto es solo el comienzo!","Descargar plantilla","Descargar prompt","Generar con ChatRGIS","Abran ChatRGIS en RGIS Tier 2.","Pulsen + y adjunten la plantilla descargada y su Excel de APICS.","Abran el archivo de texto del prompt, copien su contenido, péguenlo en el mensaje y envíenlo.","Esperen unos minutos. Cuando ChatRGIS confirme que está listo, abran Files arriba a la derecha."]],"pt-BR":["Português (Brasil)",["Idioma","Prontos para gerar seu District Year in Review?","Seu distrito. Seu ano. Seus números com um toque de Wrapped.","Explorar o guia","Seu resumo em 4 etapas","Siga o guia para criar seu relatório interativo.","Abrir a visualização Tableau","Este botão leva direto à visualização correta do Tableau.","Abra APICS Sheffield Details pelo botão abaixo.","Confira se a visualização é 0 District Year in Review.","Selecione o distrito no filtro District, aplique e aguarde o carregamento.","Abrir a visualização correta do Tableau","Vídeo 1 · Selecionar distrito","Baixar o Excel","Exporte os dados da planilha de detalhes.","No Tableau, clique em Download no canto superior direito.","Escolha Crosstab e selecione a planilha Detail.","Mantenha o formato Excel e clique em Download.","Vídeo 2 · Exportar crosstab","Baixar o template e o prompt","Salve os dois arquivos no computador. Você vai usá-los no ChatRGIS.","Abrir ChatRGIS","Clique em + e anexe o Excel do APICS e o template do e-mail.","Cole o prompt do e-mail e envie a mensagem.","Aguarde alguns minutos. Quando o ChatRGIS confirmar, abra Files no canto superior direito.","Seu relatório está pronto!","Baixe District Year in Review.html e dê um clique duplo para abrir no navegador.","Vídeo 3 · Gerar no ChatRGIS","E assim encerramos. Obrigado!","Compartilhe os resultados com os colegas. Vamos celebrar as conquistas do seu distrito!","Este ano o tempo ficou um pouco curto, então cada Wrapped cobre um distrito. Nas próximas edições, queremos ir além, deixar tudo ainda mais empolgante e incluir quem cuida de vários distritos ou de outras responsabilidades. É só o começo!","Baixar template","Baixar prompt","Gerar com ChatRGIS","Abra o ChatRGIS no RGIS Tier 2.","Clique em + e anexe o template baixado e o Excel do APICS.","Abra o arquivo de texto do prompt, copie o conteúdo, cole na mensagem e envie.","Aguarde alguns minutos. Quando o ChatRGIS confirmar, abra Files no canto superior direito."]],"cs":["Čeština",["Jazyk","Jste připraveni vytvořit District Year in Review?","Váš okres. Váš rok. Vaše čísla ve stylu Wrapped.","Prohlédnout návod","Přehled ve 4 krocích","Podle návodu vytvoříte interaktivní report.","Otevřít zobrazení Tableau","Tlačítko vás zavede přímo do správného zobrazení Tableau.","Otevřete APICS Sheffield Details pomocí tlačítka.","Ověřte, že je vybráno 0 District Year in Review.","Vyberte okres ve filtru District, použijte filtr a počkejte na načtení.","Otevřít správné zobrazení Tableau","Video 1 · Výběr okresu","Stáhnout Excel","Exportujte data z listu s detaily.","V Tableau klikněte vpravo nahoře na Download.","Vyberte Crosstab a list Detail.","Ponechte formát Excel a klikněte na Download.","Video 2 · Export crosstab","Stáhnout šablonu a prompt","Uložte oba soubory do počítače. Budete je potřebovat v ChatRGIS.","Otevřít ChatRGIS","Klikněte na + a přiložte Excel APICS a šablonu z e-mailu.","Vložte prompt z e-mailu do zprávy a odešlete ji.","Počkejte několik minut. Po potvrzení otevřete Files vpravo nahoře.","Report je připraven!","Stáhněte District Year in Review.html a dvojklikem jej otevřete v prohlížeči.","Video 3 · Vytvoření v ChatRGIS","A je to. Děkujeme!","Sdílejte výsledky s kolegy. Rádi s vámi oslavíme úspěchy vašeho okresu!","Letos nám trochu chyběl čas, takže každý Wrapped pokrývá jeden okres. Příště chceme jít dál, vytvořit něco ještě zajímavějšího a zahrnout kolegy, kteří mají více okresů či jiné povinnosti. Tohle je teprve začátek!","Stáhnout šablonu","Stáhnout prompt","Vytvořit pomocí ChatRGIS","Otevřete ChatRGIS s modelem RGIS Tier 2.","Klikněte na + a přiložte staženou šablonu a Excel APICS.","Otevřete stažený textový soubor promptu, zkopírujte obsah, vložte jej do zprávy a odešlete.","Počkejte několik minut. Po potvrzení otevřete Files vpravo nahoře."]],"he":["עברית",["שפה","מוכנים ליצור את District Year in Review?","המחוז שלכם. השנה שלכם. המספרים שלכם בסגנון Wrapped.","גילוי המדריך","סיכום השנה ב־4 שלבים","עקבו אחר המדריך ליצירת דוח אינטראקטיבי.","פתיחת תצוגת Tableau","הכפתור מוביל ישירות לתצוגת Tableau הנכונה.","פתחו את APICS Sheffield Details באמצעות הכפתור.","ודאו שהתצוגה היא 0 District Year in Review.","בחרו מחוז במסנן District, הפעילו אותו והמתינו לטעינה.","פתיחת תצוגת Tableau הנכונה","סרטון 1 · בחירת מחוז","הורדת קובץ Excel","ייצאו את הנתונים מגיליון הפרטים.","ב־Tableau לחצו על Download בפינה הימנית העליונה.","בחרו Crosstab ואת גיליון Detail.","השאירו את פורמט Excel ולחצו Download.","סרטון 2 · ייצוא crosstab","הורדת התבנית וההנחיה","שמרו את שני הקבצים במחשב. תצטרכו אותם ב־ChatRGIS.","פתיחת ChatRGIS","לחצו על + וצרפו את קובץ Excel של APICS ואת התבנית מהמייל.","הדביקו את ההנחיה מהמייל ושלחו את ההודעה.","המתינו כמה דקות. לאחר האישור פתחו Files בפינה הימנית העליונה.","הדוח מוכן!","הורידו את District Year in Review.html ולחצו עליו פעמיים כדי לפתוח בדפדפן.","סרטון 3 · יצירה ב־ChatRGIS","וזהו. תודה!","שתפו את התוצאות עם העמיתים. נשמח לחגוג יחד את הישגי המחוז!","השנה הזמן היה קצר, ולכן כל Wrapped מכסה מחוז אחד. במהדורות הבאות נרצה להתקדם, ליצור משהו מרגש עוד יותר ולכלול עמיתים שאחראים לכמה מחוזות או לתפקידים נוספים. זו רק ההתחלה!","הורדת תבנית","הורדת ההנחיה","יצירה ב־ChatRGIS","פתחו את ChatRGIS עם RGIS Tier 2.","לחצו על + וצרפו את התבנית שהורדתם ואת קובץ Excel של APICS.","פתחו את קובץ הטקסט של ההנחיה, העתיקו את תוכנו, הדביקו בהודעה ושלחו.","המתינו כמה דקות. לאחר ש־ChatRGIS מאשר שהדוח מוכן, פתחו Files בפינה הימנית העליונה."]],"hu":["Magyar",["Nyelv","Készen álltok a District Year in Review elkészítésére?","A körzetetek. Az évetek. A számaitok Wrapped stílusban.","Útmutató megnyitása","Éves összefoglaló 4 lépésben","Az útmutatóval elkészíthetitek az interaktív jelentést.","Tableau nézet megnyitása","A gomb közvetlenül a megfelelő Tableau nézetre visz.","Nyissátok meg az APICS Sheffield Details nézetet a gombbal.","Ellenőrizzétek, hogy a 0 District Year in Review nézet aktív.","Válasszatok körzetet a District szűrőben, alkalmazzátok és várjátok meg a betöltést.","A megfelelő Tableau nézet megnyitása","1. videó · Körzet kiválasztása","Excel letöltése","Exportáljátok a részletes munkalap adatait.","A Tableau jobb felső sarkában kattintsatok a Download gombra.","Válasszátok a Crosstab lehetőséget és a Detail lapot.","Maradjon az Excel formátum, majd kattintsatok a Download gombra.","2. videó · Crosstab export","Sablon és prompt letöltése","Mentsétek mindkét fájlt a gépetekre. A ChatRGIS-ben szükség lesz rájuk.","ChatRGIS megnyitása","A + gombbal csatoljátok az APICS Excel-fájlt és az e-mailben kapott sablont.","Másoljátok be az e-mail promptját, majd küldjétek el.","Várjatok néhány percet. A visszaigazolás után nyissátok meg a Files panelt jobb felül.","A jelentés elkészült!","Töltsétek le a District Year in Review.html fájlt, és dupla kattintással nyissátok meg a böngészőben.","3. videó · Generálás ChatRGIS-ben","Ennyi volt. Köszönjük!","Osszátok meg az eredményeket a kollégákkal. Ünnepeljük együtt a körzet sikereit!","Idén szűkös volt az idő, ezért minden Wrapped egy körzetet fed le. A következő években tovább mennénk, még izgalmasabbá tennénk, és bevonnánk a több körzetért vagy más feladatokért felelős kollégákat is. Ez még csak a kezdet!","Sablon letöltése","Prompt letöltése","Generálás ChatRGIS-szel","Nyissátok meg a ChatRGIS RGIS Tier 2 modelljét.","A + gombbal csatoljátok a letöltött sablont és az APICS Excel-fájlt.","Nyissátok meg a prompt szövegfájlját, másoljátok a tartalmát az üzenetbe, majd küldjétek el.","Várjatok néhány percet. A visszaigazolás után nyissátok meg a Files panelt jobb felül."]],"ru":["Русский",["Язык","Готовы создать District Year in Review?","Ваш округ. Ваш год. Ваши цифры в стиле Wrapped.","Открыть руководство","Итоги года за 4 шага","Следуйте инструкции, чтобы создать интерактивный отчёт.","Открыть представление Tableau","Кнопка ведёт прямо к нужному представлению Tableau.","Откройте APICS Sheffield Details кнопкой ниже.","Убедитесь, что выбрано 0 District Year in Review.","Выберите округ в фильтре District, примените его и дождитесь загрузки.","Открыть нужное представление Tableau","Видео 1 · Выбор округа","Скачать Excel","Экспортируйте данные листа с деталями.","В Tableau нажмите Download вверху справа.","Выберите Crosstab и лист Detail.","Оставьте формат Excel и нажмите Download.","Видео 2 · Экспорт crosstab","Скачать шаблон и промпт","Сохраните оба файла на компьютере. Они понадобятся в ChatRGIS.","Открыть ChatRGIS","Нажмите + и прикрепите Excel APICS и шаблон из письма.","Вставьте промпт из письма и отправьте сообщение.","Подождите несколько минут. После подтверждения откройте Files вверху справа.","Отчёт готов!","Скачайте District Year in Review.html и откройте файл двойным щелчком в браузере.","Видео 3 · Создание в ChatRGIS","Вот и всё. Спасибо!","Поделитесь результатами с коллегами. Давайте вместе отпразднуем успехи вашего округа!","В этом году нам немного не хватило времени, поэтому каждый Wrapped охватывает один округ. В следующих выпусках мы хотим пойти дальше, сделать их ещё интереснее и учесть коллег, отвечающих за несколько округов или другие задачи. Это только начало!","Скачать шаблон","Скачать промпт","Создать в ChatRGIS","Откройте ChatRGIS с моделью RGIS Tier 2.","Нажмите + и прикрепите скачанный шаблон и Excel из APICS.","Откройте текстовый файл промпта, скопируйте его содержимое, вставьте в сообщение и отправьте.","Подождите несколько минут. После подтверждения откройте Files вверху справа."]]};
+const keys=["language","hero","intro","begin","guide","three","s1","s1intro","s1a","s1b","s1c","tableau","video1","s2","s2intro","s2a","s2b","s2c","video2","s3","s3intro","chat","s3a","s3b","s3c","ready","download","video3","thanks","share","note","templateBtn","promptBtn","s4","s4intro","s4a","s4b","s4c"];
+const select=document.getElementById("language");
+for(const [code,entry] of Object.entries(locales)){
+  if(entry[1].length!==keys.length) throw Error("Translation length: "+code);
+  select.add(new Option(entry[0],code));
+}
+function normalize(s){
+  const v=String(s||"").toLowerCase();
+  if(v.startsWith("pt")) return "pt-BR";
+  const base=v.split("-")[0];
+  return Object.prototype.hasOwnProperty.call(locales,base)?base:"en";
+}
+function render(code){
+  const values=locales[code][1];
+  document.documentElement.lang=code;
+  document.documentElement.dir=code==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    const i=keys.indexOf(el.dataset.t);
+    if(i>=0) el.textContent=values[i];
+  });
+  select.value=code;
+  select.setAttribute("aria-label",values[0]);
+  document.title=values[1]+" · RGIS Wrapped 2026";
+  document.querySelectorAll("figure.video").forEach(figure=>{
+    const video=figure.querySelector("video"), caption=figure.querySelector("figcaption");
+    if(video&&caption) video.setAttribute("aria-label",caption.textContent.trim());
+  });
+}
+render(normalize(navigator.language));
+select.addEventListener("change",()=>render(select.value));
+const progress=document.getElementById("progress");
+function updateProgress(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%";
+}
+addEventListener("scroll",updateProgress,{passive:true});
+addEventListener("resize",updateProgress);
+updateProgress();
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("waiting");observer.unobserve(e.target);}});
+  },{threshold:.06});
+  document.querySelectorAll(".reveal").forEach(el=>{el.classList.add("waiting");observer.observe(el);});
+  addEventListener("beforeprint",()=>document.querySelectorAll(".waiting").forEach(el=>el.classList.remove("waiting")));
+}
+
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+if(!reducedMotion.matches){
+  const confetti=document.querySelector(".celebration");
+  const colors=["#f34358","#658aff","#6be0ec","#f4c867"];
+  for(let i=0;i<32;i++){
+    const bit=document.createElement("i");
+    bit.style.setProperty("--x",((i*37)%101)+"%");
+    bit.style.setProperty("--c",colors[i%colors.length]);
+    bit.style.setProperty("--dur",(2.3+(i%5)*.24)+"s");
+    bit.style.setProperty("--delay",((i%8)*.10)+"s");
+    bit.style.setProperty("--drift",((i%3-1)*65)+"px");
+    confetti.appendChild(bit);
+  }
+  setTimeout(()=>confetti.replaceChildren(),4500);
+}
+const videos=[...document.querySelectorAll(".video video")];
+function playVideo(video){video.muted=true;const p=video.play();if(p&&p.catch)p.catch(()=>{});}
+if("IntersectionObserver" in window){
+  const videoObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting&&!reducedMotion.matches) playVideo(entry.target);
+      else if(!entry.isIntersecting) entry.target.pause();
+    });
+  },{threshold:0.15});
+  videos.forEach(video=>videoObserver.observe(video));
+}else if(!reducedMotion.matches){
+  videos.forEach(playVideo);
+}
+
+</script>
+</body>
+</html>
